@@ -1,0 +1,36 @@
+'use strict';
+const form = document.getElementById('requestForm');
+form.hidden = false;
+const params = new URLSearchParams(location.search);
+const model = Array.from(document.querySelectorAll('#models option')).find(option => option.dataset.id === params.get('model'));
+if (model) {
+  form.elements.brand.value = model.dataset.brand;
+  form.elements.model.value = model.value;
+  form.elements.fuel.value = model.dataset.fuel;
+  form.elements.body.value = model.dataset.body;
+} else {
+  const brand = params.get('brand');
+  if (brand && Array.from(form.elements.brand.options).some(option => option.value === brand)) form.elements.brand.value = brand;
+  form.elements.model.value = (params.get('query') || '').slice(0,100);
+}
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  const lines = ['درخواست اطلاعات واردات خودرو از تجارت گستر روژمان'];
+  for (const field of form.querySelectorAll('[name]')) {
+    if (!field.value.trim()) continue;
+    const value = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value.trim();
+    lines.push(field.labels[0].textContent + ': ' + value);
+  }
+  const body = encodeURIComponent(lines.join('\n'));
+  const channel = document.getElementById('channel').value;
+  const feedback = document.getElementById('formFeedback');
+  const email = channel === 'mail';
+  const destination = email ? 'mailto:' + form.dataset.email
+    + '?subject=' + encodeURIComponent(lines[0]) + '&body=' + body
+    : 'https://wa.me/' + channel + '?text=' + body;
+  const link = document.createElement('a');
+  link.href = destination;
+  link.textContent = email ? 'باز کردن ایمیل' : 'باز کردن واتساپ';
+  feedback.replaceChildren('پیام شما آماده است. ', link);
+  link.click();
+});
