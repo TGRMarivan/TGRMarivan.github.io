@@ -34,3 +34,7 @@ form.addEventListener('submit', event => {
   feedback.replaceChildren('پیام شما آماده است. ', link);
   link.click();
 });
+form.elements.model.addEventListener('change', () => {
+  const match=Array.from(document.querySelectorAll('#models option')).find(option=>option.value===form.elements.model.value);
+  if(match){form.elements.brand.value=match.dataset.brand;form.elements.body.value=match.dataset.body;form.elements.fuel.value=match.dataset.fuel;}
+});
