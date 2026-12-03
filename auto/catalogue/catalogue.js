@@ -2,6 +2,8 @@
 const brandFilter = document.getElementById('brandfilter');
 const fuelFilter = document.getElementById('fuel');
 const bodyFilter = document.getElementById('bodyfilter');
+const category = document.getElementById("category");
+category.value = new URLSearchParams(location.search).get("category") || "";
 const search = document.getElementById('search');
 const cards = Array.from(document.querySelectorAll('.car'));
 const brandTiles = Array.from(document.querySelectorAll('[data-filter-brand]'));
@@ -27,7 +29,17 @@ function filterCars() {
     const show = (!brandFilter.value || card.dataset.brand === brandFilter.value)
       && (!fuelFilter.value || card.dataset.fuel === fuelFilter.value)
       && (!bodyFilter.value || card.dataset.body === bodyFilter.value)
+      && (category.value !== 'pickup' || card.dataset.body === 'پیکاپ')
+      && (category.value !== 'luxury' || card.dataset.brand === 'lexus' || card.id === 'land-cruiser')
+      && (category.value !== 'new' || card.dataset.body !== 'پیکاپ')
       && searchTerms[index].includes(term);
+    const order = card.querySelector('[data-model]');
+    if (order) {
+      const target = new URL(order.href);
+      if (category.value) target.searchParams.set('category',category.value);
+      else target.searchParams.delete('category');
+      order.href = target.href;
+    }
     card.hidden = !show;
     if (show) matches++;
   });
@@ -38,6 +50,13 @@ function filterCars() {
     else tile.removeAttribute('aria-current');
   });
 }
+category.addEventListener('change', () => {
+  const url = new URL(location.href);
+  if (category.value) url.searchParams.set('category',category.value);
+  else url.searchParams.delete('category');
+  history.replaceState(null,'',url);
+  filterCars();
+});
 search.addEventListener('input', filterCars);
 brandFilter.addEventListener('change', () => {
   const url = new URL(location.href);
@@ -66,9 +85,11 @@ brandTiles.forEach(tile => tile.addEventListener('click', event => {
   document.getElementById('cars').scrollIntoView();
 }));
 document.getElementById('resetFilters').addEventListener('click', () => {
+  category.value='';
   selectBrand('');
   const url = new URL(location.href);
   url.searchParams.delete('brand');
+  url.searchParams.delete('category');
   history.replaceState(null, '', url);
 });
 filterCars();

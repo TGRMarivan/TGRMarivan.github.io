@@ -2122,16 +2122,3 @@ window.TGR_NEWS = [
   ------------------------------------------------------------------ */
   applyLang(saved);
 })();
-
-
-if (location.protocol === 'https:' || location.protocol === 'http:') {
-  var qrAddress = new URL('index.html', document.baseURI).href;
-  var code = qrcode(0, 'M');
-  code.addData(qrAddress);
-  code.make();
-  document.getElementById('site-qr-code').src = code.createDataURL(5, 20);
-  var qrLink = document.getElementById('site-qr-url');
-  qrLink.href = qrAddress;
-  qrLink.textContent = qrAddress;
-  document.getElementById('site-qr').hidden = false;
-}

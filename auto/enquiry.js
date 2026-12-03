@@ -17,7 +17,7 @@ form.addEventListener('submit', event => {
   event.preventDefault();
   const lines = ['درخواست اطلاعات واردات خودرو از تجارت گستر روژمان'];
   for (const field of form.querySelectorAll('[name]')) {
-    if (!field.value.trim()) continue;
+    if (field.disabled || !field.value.trim()) continue;
     const value = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value.trim();
     lines.push(field.labels[0].textContent + ': ' + value);
   }
@@ -38,3 +38,29 @@ form.elements.model.addEventListener('change', () => {
   const match=Array.from(document.querySelectorAll('#models option')).find(option=>option.value===form.elements.model.value);
   if(match){form.elements.brand.value=match.dataset.brand;form.elements.body.value=match.dataset.body;form.elements.fuel.value=match.dataset.fuel;}
 });
+const requestTypes = {new:'صفر', used:'کارکرده', luxury:'لوکس', pickup:'پیکاپ'};
+if (requestTypes[params.get('category')]) form.elements.requestType.value = requestTypes[params.get('category')];
+function updateFields(){
+  form.elements.mileage.disabled = form.elements.requestType.value !== 'کارکرده';
+  form.elements.mileage.closest('.field').hidden = form.elements.mileage.disabled;
+  form.elements.customBrand.disabled = form.elements.brand.value !== 'other';
+  form.elements.customBrand.required = !form.elements.customBrand.disabled;
+  form.elements.customBrand.closest('.field').hidden = form.elements.customBrand.disabled;
+}
+form.addEventListener('change',updateFields);
+updateFields();
+form.addEventListener('invalid', event=>{
+  const field=event.target;
+  field.setCustomValidity(field.validity.valueMissing?'لطفاً این فیلد ضروری را تکمیل کنید.':'لطفاً مقدار واردشده را بررسی کنید.');
+},true);
+form.addEventListener('input',event=>event.target.setCustomValidity(''));
+const clock=document.getElementById('localClock');
+const solar=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'long'});
+const gregorian=new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{dateStyle:'long'});
+const localTime=new Intl.DateTimeFormat('fa-IR',{timeStyle:'short'});
+function showTime(){
+  const now=new Date();
+  clock.textContent=solar.format(now)+' · '+gregorian.format(now)+' · '+localTime.format(now)+' (ساعت محلی)';
+}
+showTime();
+setInterval(showTime,15000);

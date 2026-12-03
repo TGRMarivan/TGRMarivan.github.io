@@ -577,3 +577,4 @@ main section[id] { scroll-margin-top: 1rem; }
 .nav .nav-cta {background:#f4d781;color:#473812}
 .film-wrap {width:min(100%,48rem);margin-inline:auto}
 html[dir="ltr"] .nav .wrap {flex-direction:row-reverse}
+.brand img,.foot-brand img {box-shadow:none;background:transparent;border-radius:0;object-fit:contain}
