@@ -1,0 +1,20 @@
+.identity-stack {display:grid;justify-items:start;gap:.45rem;min-width:0}
+.lang-picker {position:relative;z-index:65;font-size:.88rem;color:var(--ink)}
+.lang-picker summary {cursor:pointer;background:white;border:1px solid var(--line);border-radius:.5rem;padding:.38rem .85rem;font-weight:650}
+.lang-picker .langs {position:absolute;top:calc(100% + .2rem);right:0;display:grid;min-width:9rem;background:white;border:1px solid var(--line);padding:.4rem;border-radius:.6rem;box-shadow:0 .4rem 1rem #19364315}
+.lang-picker:not([open]) .langs {display:none}
+.lang-picker button {justify-content:start}
+.topbar,.mast {background-image:linear-gradient(#f7fbfcf4,#f7fbfcf4),url('home/global-trade.jpg');background-size:cover;background-position:center}
+.topbar {position:relative;z-index:65}
+.nav .wrap {position:relative;justify-content:space-between}
+.nav .nav-toggle {display:block}
+.nav #mainmenu {display:none}
+.nav #mainmenu.open {display:grid;position:absolute;top:100%;right:1rem;width:min(19rem,94vw);max-height:62vh;overflow:auto;background:white;border:1px solid var(--line);padding:.5rem;border-radius:.6rem;box-shadow:var(--shadow)}
+.nav #mainmenu a {padding:.45rem .8rem}
+.mast .identity-stack {order:0}
+.mast .section-menu {margin-inline-start:auto}
+.pending-photo {display:grid;place-items:center;aspect-ratio:16/9;background:var(--wash);color:var(--muted)}
+html[dir=ltr] .topbar .wrap,html[dir=ltr] .mast-inner {direction:rtl}
+@media(max-width:620px){.mast-inner {gap:.4rem}.topbar .wrap {align-items:start}}
+.pending-photo {aspect-ratio:auto;min-height:3rem;padding:.65rem}
+.brandbar .brands {grid-template-columns:repeat(auto-fit,minmax(6rem,1fr))}

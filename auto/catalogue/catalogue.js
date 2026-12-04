@@ -30,7 +30,7 @@ function filterCars() {
       && (!fuelFilter.value || card.dataset.fuel === fuelFilter.value)
       && (!bodyFilter.value || card.dataset.body === bodyFilter.value)
       && (category.value !== 'pickup' || card.dataset.body === 'پیکاپ')
-      && (category.value !== 'luxury' || card.dataset.brand === 'lexus' || card.id === 'land-cruiser')
+      && (category.value !== 'luxury' || ['lexus','bmw','mercedes'].includes(card.dataset.brand) || ['land-cruiser','lc300'].includes(card.id))
       && (category.value !== 'new' || card.dataset.body !== 'پیکاپ')
       && searchTerms[index].includes(term);
     const order = card.querySelector('[data-model]');

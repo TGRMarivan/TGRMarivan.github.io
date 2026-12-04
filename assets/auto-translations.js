@@ -17,7 +17,7 @@ window.autoTranslations = {
   "Choose language",
   "Выбрать язык"
  ],
- "تجارت گستر روژمان": [
+ "شرکت تجارت گستر روژمان": [
   "تیجارەت گۆستەر ڕۆژمان",
   "تجارة گستر روژمان",
   "Tejarat Gostar Rozhman",
