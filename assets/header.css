@@ -14,7 +14,7 @@
 .mast .identity-stack {order:0}
 .mast .section-menu {margin-inline-start:auto}
 .pending-photo {display:grid;place-items:center;aspect-ratio:16/9;background:var(--wash);color:var(--muted)}
-html[dir=ltr] .topbar .wrap,html[dir=ltr] .mast-inner {direction:rtl}
+html[dir=ltr] .mast-inner {direction:rtl}
 @media(max-width:620px){.mast-inner {gap:.4rem}.topbar .wrap {align-items:start}}
 .pending-photo {aspect-ratio:auto;min-height:3rem;padding:.65rem}
 .brandbar .brands {grid-template-columns:repeat(auto-fit,minmax(6rem,1fr))}
