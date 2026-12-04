@@ -13,7 +13,10 @@
     for (const [key, quote] of Object.entries(quotes)) {
       const field = document.getElementById(key);
       if (!field) continue;
-      field.textContent = format(quote.price) + ' ' + text('ریال');
+      const unit = document.createElement('span');
+      unit.className = 'quote-unit';
+      unit.textContent = ' ' + text('ریال');
+      field.replaceChildren(format(quote.price), unit);
       const time = new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'short', timeStyle:'short', timeZone:'Asia/Tehran'}).format(new Date(quote.timestamp));
       document.getElementById(key+'Time').textContent = time + (quote.stale || Date.now()-Date.parse(quote.timestamp)>3600000 ? ' · '+text('آخرین نرخ ثبت‌شده') : '');
     }
