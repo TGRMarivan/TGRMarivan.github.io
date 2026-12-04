@@ -99,7 +99,7 @@ const initialBrand = new URLSearchParams(location.search).get('brand');
 if (brandTiles.some(tile => tile.dataset.filterBrand === initialBrand)) selectBrand(initialBrand);
 const askBrand = document.getElementById('askBrand');
 askBrand.addEventListener('click', () => {
-  const url = new URL('../',location.href);
+  const url = new URL('../../forms/',location.href);
   if (brandFilter.value) url.searchParams.set('brand',brandFilter.value);
   if (search.value.trim()) url.searchParams.set('query',search.value.trim());
   url.hash = 'request';

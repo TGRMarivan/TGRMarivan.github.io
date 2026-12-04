@@ -54,13 +54,3 @@ form.addEventListener('invalid', event=>{
   field.setCustomValidity(field.validity.valueMissing?'لطفاً این فیلد ضروری را تکمیل کنید.':'لطفاً مقدار واردشده را بررسی کنید.');
 },true);
 form.addEventListener('input',event=>event.target.setCustomValidity(''));
-const clock=document.getElementById('localClock');
-const solar=new Intl.DateTimeFormat('fa-IR-u-ca-persian',{dateStyle:'long'});
-const gregorian=new Intl.DateTimeFormat('fa-IR-u-ca-gregory',{dateStyle:'long'});
-const localTime=new Intl.DateTimeFormat('fa-IR',{timeStyle:'short'});
-function showTime(){
-  const now=new Date();
-  clock.textContent=solar.format(now)+' · '+gregorian.format(now)+' · '+localTime.format(now)+' (ساعت محلی)';
-}
-showTime();
-setInterval(showTime,15000);

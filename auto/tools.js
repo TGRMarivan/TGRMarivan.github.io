@@ -7,40 +7,48 @@
   const status = document.getElementById('rateStatus');
   const text = s => window.autoText ? window.autoText(s) : s;
   const format = n => new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 0}).format(n);
-  let quotes = null;
+  let quotes = {};
   let busy = false;
   function showQuotes() {
-    if (!quotes) return;
-    for (const [key, q] of Object.entries(quotes)) {
-      document.getElementById(key).textContent = format(q.price * 10) + ' ' + text('ریال');
-      const time = new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'short',timeStyle:'short',timeZone:'Asia/Tehran'}).format(new Date(q.timestamp));
-      document.getElementById(key + 'Time').textContent = time + (q.stale || Date.now()-Date.parse(q.timestamp)>3600000 ? ' · '+text('آخرین نرخ ثبت‌شده') : '');
+    for (const [key, quote] of Object.entries(quotes)) {
+      const field = document.getElementById(key);
+      if (!field) continue;
+      field.textContent = format(quote.price) + ' ' + text('ریال');
+      const time = new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'short', timeStyle:'short', timeZone:'Asia/Tehran'}).format(new Date(quote.timestamp));
+      document.getElementById(key+'Time').textContent = time + (quote.stale || Date.now()-Date.parse(quote.timestamp)>3600000 ? ' · '+text('آخرین نرخ ثبت‌شده') : '');
     }
   }
   async function load() {
     if (busy) return;
     busy = true;
-    refresh.disabled = true;
+    if (refresh) refresh.disabled = true;
     const controller = new AbortController();
     const timeout = setTimeout(()=>controller.abort(),12000);
     try {
-      const response = await fetch('https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/popular.json', {cache:'no-cache',signal:controller.signal});
+      const response = await fetch('https://raw.githubusercontent.com/iran-market/iran-market.github.io/main/data/latest.json', {cache:'no-cache',signal:controller.signal});
       if (!response.ok) throw Error();
       const {data} = await response.json();
-      const next = {};
-      for (const key of ['usd','eur']) {
-        const q = data.find(row => row.symbol === key.toUpperCase()+'_IRR_FREE' && row.currency==='IRT' && row.market==='iran_free' && row.unit_size===1);
-        if (!q || !(q.price>0) || !Number.isFinite(Date.parse(q.timestamp))) throw Error();
-        next[key]=q;
+      const rates = data.categories.currency;
+      let found = 0;
+      for (const key of ['usd','eur','iqd']) {
+        const q = rates.find(row => row.symbol === key.toUpperCase()+'_IRR_FREE' && row.market==='iran_free');
+        if (!q || !['IRT','IRR'].includes(q.currency) || !(q.unit_size>0) || !(q.price>0) || !Number.isFinite(Date.parse(q.timestamp))) continue;
+        quotes[key] = {price:q.price*(q.currency==='IRT'?10:1)/q.unit_size,timestamp:q.timestamp,stale:q.stale};
+        found++;
       }
-      quotes=next;
+      if (!found) throw Error();
       showQuotes();
-      if (!box.elements.usdRate.value && !box.dataset.edited) box.elements.usdRate.value=String(next.usd.price*10);
-      status.textContent=text('زمان نمایش، زمان اعلام منبع است. بررسی خودکار هر یک دقیقه انجام می‌شود.');
+      if (quotes.usd && box && !box.dataset.edited) box.elements.usdRate.value = String(quotes.usd.price);
+      if (status) status.textContent = text(found===3 ? 'زمان نمایش، زمان اعلام منبع است. بررسی خودکار هر یک دقیقه انجام می‌شود.' : 'برخی نرخ‌ها هنوز از منبع دریافت نشده‌اند.');
     } catch {
-      status.textContent=text('ارتباط با منبع نرخ برقرار نشد. برای محاسبه می‌توانید نرخ را دستی وارد کنید.');
-    } finally {clearTimeout(timeout); refresh.disabled=false; busy=false;}
+      if (status) status.textContent=text('ارتباط با منبع نرخ برقرار نشد. برای محاسبه می‌توانید نرخ را دستی وارد کنید.');
+    } finally {clearTimeout(timeout); if(refresh) refresh.disabled=false; busy=false;}
   }
+  refresh?.addEventListener('click',load);
+  window.addEventListener('auto-language-change',showQuotes);
+  load();
+  if (refresh) setInterval(()=>{if(!document.hidden)load();},60000);
+  if (!box) return;
   function number(field) {
     const raw=field.value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,]/g,'').replace(/٫/g,'.');
     return !raw && !field.required ? 0 : /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
@@ -66,8 +74,5 @@
     print.hidden=false;
   });
   print.addEventListener('click',()=>window.print());
-  refresh.addEventListener('click',load);
-  window.addEventListener('auto-language-change',()=>{showQuotes();clear();});
-  load();
-  setInterval(()=>{if(!document.hidden)load();},60000);
+  window.addEventListener('auto-language-change',clear);
 })();

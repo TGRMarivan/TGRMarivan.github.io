@@ -1879,6 +1879,7 @@ window.TGR_NEWS = [
   /* ------------------------------------------------------------------
      ۵) گالری — با فیلتر دسته‌بندی
   ------------------------------------------------------------------ */
+  var galleryIndex = 0;
   var galGrid = $('#gal-grid'), galFilters = $('#gal-filters'), galCount = $('#gal-count');
   var all = window.TGR_GALLERY || [];
   var view = all.slice();          // لیست فیلترشدهٔ فعلی (لایت‌باکس روی همین کار می‌کند)
@@ -1902,11 +1903,18 @@ window.TGR_NEWS = [
       b.className = 'chip' + (c === activeCat ? ' is-on' : '');
       b.textContent = (c === 'all') ? t('gal.all') : (t('gal.c.' + c) || c);
       b.setAttribute('aria-pressed', String(c === activeCat));
-      b.addEventListener('click', function () { activeCat = c; renderGallery(); });
+      b.addEventListener('click', function () { activeCat = c; galleryIndex=0; renderGallery(); });
       galFilters.appendChild(b);
     });
   }
 
+  function stepGallery(delta) {
+    if (!view.length) return;
+    galleryIndex = (galleryIndex + delta + view.length) % view.length;
+    renderGallery();
+  }
+  document.getElementById('gallery-prev').addEventListener('click', function(){stepGallery(-1);});
+  document.getElementById('gallery-next').addEventListener('click', function(){stepGallery(1);});
   function renderGallery() {
     if (!galGrid) return;
     renderFilters();
@@ -1914,7 +1922,8 @@ window.TGR_NEWS = [
     view = (activeCat === 'all') ? all.slice() : all.filter(function (i) { return i.cat === activeCat; });
 
     galGrid.innerHTML = '';
-    view.forEach(function (it, i) {
+    view.slice(galleryIndex, galleryIndex + 1).forEach(function (it) {
+      var i = galleryIndex;
       var fig = document.createElement('figure');
       fig.className = 'gal-item';
       fig.tabIndex = 0;
@@ -1940,7 +1949,7 @@ window.TGR_NEWS = [
       galGrid.appendChild(fig);
     });
 
-    if (galCount) galCount.textContent = view.length + ' ' + t('gal.count');
+    if (galCount) galCount.textContent = new Intl.NumberFormat(document.documentElement.lang).format(galleryIndex + 1) + ' / ' + new Intl.NumberFormat(document.documentElement.lang).format(view.length);
   }
 
   /* ------------------------------------------------------------------

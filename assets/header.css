@@ -18,3 +18,65 @@ html[dir=ltr] .mast-inner {direction:rtl}
 @media(max-width:620px){.mast-inner {gap:.4rem}.topbar .wrap {align-items:start}}
 .pending-photo {aspect-ratio:auto;min-height:3rem;padding:.65rem}
 .brandbar .brands {grid-template-columns:repeat(auto-fit,minmax(6rem,1fr))}
+
+.trade-utility,.mast,.topbar,.nav {
+  background-image:linear-gradient(100deg,#f6f9fcdf,#f5f8fbe6),url('trade-earth.webp');
+  background-size:cover;background-position:center 64%;
+}
+.trade-utility {background-position:center 24%;border-bottom:1px solid #d5dfe6}
+.utility-inner {direction:rtl;display:flex;align-items:center;justify-content:space-between;gap:.8rem;padding-block:.55rem}
+.utility-inner .market-flags {display:flex;flex-flow:row wrap;gap:.34rem;align-items:center;max-width:56%;margin:0}
+.utility-inner .market-flags img {width:23px;height:17px;border-radius:2px;box-shadow:0 0 0 1px #33455722;object-fit:cover}
+.trade-clock {display:flex;align-items:center;justify-content:end;flex-wrap:wrap;gap:.35rem .65rem;font-size:.81rem;color:#203744}
+.trade-clock time {font-variant-numeric:tabular-nums;font-weight:650}
+.trade-clock button,.gallery-controls button,.gallery-filter summary {font:inherit;background:#fff;color:#2e414a;border:1px solid #aebac1;border-radius:.45rem;padding:.25rem .65rem;cursor:pointer}
+.quick-paths {display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;justify-content:center;align-items:center;padding-block:.85rem;border-bottom:1px solid var(--line)}
+.quick-paths a,.action-link {display:inline-flex;align-items:center;gap:.42rem;color:var(--accent);font-weight:650}
+.quick-paths svg {width:1.15rem;height:1.15rem;fill:none;stroke:currentColor;stroke-width:1.6}
+section:has(> .wrap > .section-fold) {padding-block:.45rem}
+.section-fold,.form-panel {border:1px solid #c9d2d6;border-radius:.65rem;background:#fff;color:var(--ink);padding:.2rem 1.1rem}
+.section-fold>summary,.form-panel>summary {padding:.72rem .1rem;font-weight:700;cursor:pointer}
+.section-fold[open]>summary,.form-panel[open]>summary {border-bottom:1px solid #d8dfe2;margin-bottom:.75rem}
+.section-fold[open] {padding-bottom:1.15rem}
+.section-fold .sec-head {margin-block:1rem}
+.section-fold .sec-head .rule {display:none}
+#gallery .gal-grid {display:block;max-width:52rem;margin:auto}
+#gallery .gal-item {margin:0}
+#gallery .gal-item img {display:block;aspect-ratio:16/8;width:100%;height:auto;object-fit:contain;background:#f2f4f4}
+.gallery-filter {width:fit-content;max-width:100%;margin:auto}
+.gallery-filter summary {width:fit-content;margin:auto}
+.gallery-controls {display:flex;align-items:center;justify-content:center;gap:1rem;margin:.5rem auto;font-variant-numeric:tabular-nums}
+.gallery-controls p {margin:0;direction:ltr}
+#rates {padding-block:1.4rem}
+#rates>.wrap {border:1px solid #c1d0d0;border-radius:.85rem;background:linear-gradient(115deg,#edf4f3,#fff 68%);padding:clamp(1rem,3vw,2rem)}
+#rates .quotes {grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid #cbd6d6}
+#rates .quotes article {background:transparent;padding:.85rem clamp(.35rem,2vw,1.3rem);border:0;border-radius:0}
+#rates .quotes article+article {border-inline-start:1px solid #cbd6d6}
+#rates .quotes output {font-size:clamp(1rem,2.4vw,1.65rem);color:#144f50}
+.illustration-note {display:block;color:#535d64;font-size:.75rem}
+.forms-page {max-width:55rem;padding-block:1.5rem 3rem}
+.forms-page h1 {margin:.75rem 0}.forms-page>p {margin-bottom:1.25rem}
+.breadcrumbs {font-size:.875rem;color:#52636d}
+.form-panel {margin-block:.62rem}
+.form-panel .panel-content {padding-block:.5rem 1rem}
+.forms-page .field {display:grid;align-content:start;gap:.3rem;min-width:0;margin-block:.38rem}
+.forms-page .field[hidden] {display:none}
+.forms-page .fgrid,.forms-page .formgrid,.forms-page .cost-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem 1rem}
+.forms-page :is(.form,#costForm,fieldset) {background:white;box-shadow:none;border:0;padding:0;min-width:0}
+.forms-page fieldset {margin:.9rem 0;padding:.6rem 0;border-top:1px solid #c8cdd0}
+.forms-page :is(input,textarea,select) {box-sizing:border-box;width:100%;min-width:0;min-height:2.7rem;border:1px solid #80898e;border-radius:.4rem;padding:.55rem .65rem;background:#fff;color:#202729;font:inherit}
+.forms-page :is(input,textarea,select):focus-visible {outline:2px solid #37484e;outline-offset:2px}
+.forms-page textarea {min-height:5rem}
+.forms-page form button {font:inherit;cursor:pointer;border:1px solid #78878c;border-radius:.4rem;background:#fff;color:#263b41;padding:.5rem .85rem}
+.forms-page form button[type=submit] {background:#354a50;color:white}
+@media(max-width:640px){
+ .utility-inner{align-items:flex-start;gap:.65rem}.utility-inner .market-flags{max-width:49%;gap:.3rem}
+ .trade-clock{display:grid;justify-items:end;gap:.1rem;text-align:left;font-size:.75rem}
+ .trade-clock button {font-size:.74rem;min-height:1.65rem}
+ .forms-page .fgrid,.forms-page .formgrid,.forms-page .cost-grid {grid-template-columns:1fr}
+ #rates .quotes small {font-size:.68rem}
+}
+@media print{
+ .forms-page>:not(#calculator),.forms-page #calculator>summary {display:none!important}
+ .forms-page #calculator {border:0}
+}
