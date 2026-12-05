@@ -44,7 +44,10 @@
       if (quotes.usd && box && !box.dataset.edited) box.elements.usdRate.value = String(quotes.usd.price);
       if (status) status.textContent = text(found===3 ? 'زمان نمایش، زمان اعلام منبع است. بررسی خودکار هر یک دقیقه انجام می‌شود.' : 'برخی نرخ‌ها هنوز از منبع دریافت نشده‌اند.');
     } catch {
-      if (status) status.textContent=text('ارتباط با منبع نرخ برقرار نشد. برای محاسبه می‌توانید نرخ را دستی وارد کنید.');
+      if (status) {
+        status.textContent=text('ارتباط با منبع نرخ برقرار نشد. برای محاسبه می‌توانید نرخ را دستی وارد کنید.');
+        if (!Object.keys(quotes).length) status.closest('details').open = true;
+      }
     } finally {clearTimeout(timeout); if(refresh) refresh.disabled=false; busy=false;}
   }
   refresh?.addEventListener('click',load);

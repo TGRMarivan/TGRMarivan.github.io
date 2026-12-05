@@ -886,3 +886,4 @@ Object.assign(window.autoTranslations,{
  ]
 });
 window.autoTranslations['زمان اعلام نرخ‌ها به وقت تهران'] = ['کاتی بڵاوکردنەوە بە کاتی تاران','وقت إعلان الأسعار بتوقيت طهران','Quote times in Tehran','Время котировок по Тегерану'];
+window.autoTranslations['مشاوره واردات خودرو'] = ['ڕاوێژکاری هاوردەی ئۆتۆمبێل','استشارة لاستيراد السيارات','Vehicle import consultation','Консультация по импорту автомобиля'];
