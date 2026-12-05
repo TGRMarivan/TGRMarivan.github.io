@@ -40,10 +40,8 @@ document.addEventListener('click', event => {
 });
 const header = document.querySelector('.trade-header');
 const pinned = header?.querySelector(':scope > .nav,:scope > .mast');
-if (header) {
+if (pinned) {
   function measureHeader() {
-    header.parentElement.style.setProperty('--panorama-height', header.offsetHeight+'px');
-    if (!pinned) return;
     const hiddenHeight = header.offsetHeight - pinned.offsetHeight;
     header.style.setProperty('--header-offset', -hiddenHeight+'px');
     document.documentElement.style.scrollPaddingTop = (pinned.offsetHeight+12)+'px';
@@ -51,7 +49,7 @@ if (header) {
   measureHeader();
   const observer = new ResizeObserver(measureHeader);
   observer.observe(header);
-  if (pinned) observer.observe(pinned);
+  observer.observe(pinned);
 }
 const clockBar = document.querySelector('.trade-clock');
 if (clockBar) {
