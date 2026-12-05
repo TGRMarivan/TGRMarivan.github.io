@@ -41,7 +41,12 @@ document.addEventListener('click', event => {
 const header = document.querySelector('.trade-header');
 const pinned = header?.querySelector(':scope > .nav,:scope > .mast');
 if (pinned) {
+  const languageButton = pinned.matches('.mast') && pinned.querySelector('.lang-picker > summary');
   function measureHeader() {
+    if (languageButton) {
+      const depth = languageButton.getBoundingClientRect().bottom - header.getBoundingClientRect().top + 2;
+      header.style.setProperty('--earth-depth', depth + 'px');
+    }
     const hiddenHeight = header.offsetHeight - pinned.offsetHeight;
     header.style.setProperty('--header-offset', -hiddenHeight+'px');
     document.documentElement.style.scrollPaddingTop = (pinned.offsetHeight+12)+'px';
@@ -50,6 +55,7 @@ if (pinned) {
   const observer = new ResizeObserver(measureHeader);
   observer.observe(header);
   observer.observe(pinned);
+  if (languageButton) observer.observe(languageButton);
 }
 const clockBar = document.querySelector('.trade-clock');
 if (clockBar) {

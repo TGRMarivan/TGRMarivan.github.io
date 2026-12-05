@@ -28,7 +28,7 @@ html[dir=ltr] .mast-inner {direction:rtl}
 .trade-utility .utility-inner {
   box-sizing:border-box;width:min(94%,1240px);max-width:1240px;margin-inline:auto;direction:rtl;
   display:flex;align-items:center;justify-content:space-between;gap:.45rem;
-  padding:.2rem .65rem;background:linear-gradient(90deg,#fbfcfef7 15%,#f8fafbaf 45%,#fbfcfef7 80%);border:1px solid #b6c3cc;border-radius:.35rem;
+  padding:.2rem .65rem;background:linear-gradient(100deg,#f9e5a9,#fff1ce 55%,#f6df9e);border:1px solid #c6a85b;border-radius:.35rem;
 }
 .utility-inner .market-flags {display:flex;flex-flow:row wrap;gap:.25rem;align-items:center;max-width:55%;margin:0}
 .utility-inner .market-flags img {width:21px;height:15px;border-radius:2px;box-shadow:0 0 0 1px #33455722;object-fit:cover}
@@ -150,3 +150,16 @@ body :is(details>summary,.section-menu nav a,#mainmenu a,.nav-toggle,.reading-na
 body :is(summary,nav a,.nav-toggle,.langs button,.brandtile):focus-visible {
   outline:2px solid #3d4851;outline-offset:2px;
 }
+
+.illustrated-header {isolation:isolate}
+.illustrated-header > .trade-panorama {
+  position:absolute;inset:0 auto auto 0;z-index:-1;
+  height:var(--earth-depth,100%);object-position:center 12%;pointer-events:none;
+}
+.illustrated-header :is(.brand .btxt,.identity > span) {
+  color:#fff;background:#142937dc;border-radius:.32rem;
+  padding:.15rem .5rem;box-shadow:none;
+}
+.illustrated-header :is(.wordmark,.bsub,.identity small) {color:#fff}
+.illustrated-header .nav {border-block-color:rgb(255 255 255 / 28%)}
+.trade-clock button {background:#fff8e4;color:#463a20;border-color:#af934d}
