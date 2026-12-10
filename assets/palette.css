@@ -1,18 +1,18 @@
 :root {
   color-scheme: light;
-  --page: #f8fbfc;
+  --page: #faf9f6;
   --surface: #fff;
-  --wash: #e9f4f6;
-  --line: #cfdee3;
-  --field-line: #819ba5;
-  --ink: #203d4b;
-  --muted: #465e68;
-  --accent: #21626c;
+  --wash: #edf4f8;
+  --line: #d0dde4;
+  --field-line: #82949e;
+  --ink: #243b4c;
+  --muted: #455d6d;
+  --accent: #295875;
   --bronze: #81591d;
-  --action-fill: #cfebeb;
-  --action-line: #81afb2;
-  --action-ink: #174e57;
-  --action-hover: #bddfe1;
+  --action-fill: #dfedf4;
+  --action-line: #9db6c6;
+  --action-ink: #23465c;
+  --action-hover: #cbdfea;
 }
 .langs { display: flex; align-items: center; flex-wrap: wrap; gap: .38rem; }
 .langs button {

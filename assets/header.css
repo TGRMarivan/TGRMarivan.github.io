@@ -24,11 +24,11 @@ html[dir=ltr] .mast-inner {direction:rtl}
 }
 .trade-header.reading-header {position:relative}
 .trade-header :is(.mast,.topbar,.nav) {position:relative;top:auto;background:transparent;backdrop-filter:none}
-.trade-utility {padding-top:.32rem;background:#f6f7f5}
+.trade-utility {padding-top:.32rem;background:var(--page)}
 .trade-utility .utility-inner {
   box-sizing:border-box;width:min(94%,1240px);max-width:1240px;margin-inline:auto;direction:rtl;
   display:flex;align-items:center;justify-content:space-between;gap:.45rem;
-  padding:.2rem .65rem;background:linear-gradient(100deg,#f9e5a9,#fff1ce 55%,#f6df9e);border:1px solid #c6a85b;border-radius:.35rem;
+  padding:.2rem .65rem;background:var(--wash);border:1px solid var(--line);border-radius:.35rem;
 }
 .utility-inner .market-flags {display:flex;flex-flow:row wrap;gap:.25rem;align-items:center;max-width:55%;margin:0}
 .utility-inner .market-flags img {width:21px;height:15px;border-radius:2px;box-shadow:0 0 0 1px #33455722;object-fit:cover}
@@ -122,16 +122,16 @@ section:has(> .wrap > .section-fold) {padding-block:.45rem}
 @media(max-width:480px) {#rates>.wrap {width:96%} #rates .quotes article+article {padding-inline-start:.15rem}}
 
 :root {
-  --menu-yellow:#f8df8d;
-  --menu-yellow-active:#f2ca5e;
-  --menu-edge:#cdae62;
-  --menu-text:#352d1b;
+  --menu-fill:#e5f0f6;
+  --menu-active:#cbdfea;
+  --menu-edge:#acc1ce;
+  --menu-text:#233e51;
 }
-body {background-color:#f9faf7}
-.trade-header {background:linear-gradient(110deg,#f7f6f0,#fff 70%);border-bottom:1px solid #d6d9d3}
+body {background-color:var(--page)}
+.trade-header {background:var(--page);border-bottom:1px solid #d6d9d3}
 .trade-header .nav,.trade-header .mast {box-shadow:none}
 body :is(details > summary,.nav-toggle,.nav-cta,.ask-button,.section-menu nav a,#mainmenu a,.langs button,.reading-nav a,.quick-paths a,.breadcrumbs a,.brandtile,.category-grid a,.gallery-filter .chip) {
-  background:var(--menu-yellow);color:var(--menu-text);border:1px solid var(--menu-edge);
+  background:var(--menu-fill);color:var(--menu-text);border:1px solid var(--menu-edge);
   border-radius:.35rem;text-decoration:none;
 }
 body :is(.reading-nav a,.quick-paths a,.breadcrumbs a,.gallery-filter summary,.quote-times summary,.car details summary,.guide summary) {
@@ -145,10 +145,10 @@ body :is(.section-menu nav,#mainmenu.open) {gap:.22rem}
 body :is(.section-menu nav a,#mainmenu a) {display:block}
 body :is(#mainmenu a.active,details[open]>summary,.langs button[aria-pressed=true],.brandtile[aria-current=true],.gallery-filter .chip.is-on),
 body :is(details>summary,.section-menu nav a,#mainmenu a,.nav-toggle,.reading-nav a,.quick-paths a,.brandtile,.category-grid a):hover {
-  background:var(--menu-yellow-active);color:var(--menu-text);border-color:#9c7e37;
+  background:var(--menu-active);color:var(--menu-text);border-color:#67889e;
 }
 body :is(summary,nav a,.nav-toggle,.langs button,.brandtile):focus-visible {
-  outline:2px solid #3d4851;outline-offset:2px;
+  outline:2px solid #335e7c;outline-offset:2px;
 }
 
 .illustrated-header {isolation:isolate}
@@ -162,4 +162,47 @@ body :is(summary,nav a,.nav-toggle,.langs button,.brandtile):focus-visible {
 }
 .illustrated-header :is(.wordmark,.bsub,.identity small) {color:#fff}
 .illustrated-header .nav {border-block-color:rgb(255 255 255 / 28%)}
-.trade-clock button {background:#fff8e4;color:#463a20;border-color:#af934d}
+.trade-clock button {background:#fafcfd;color:var(--ink);border-color:var(--menu-edge)}
+
+/* Shared surfaces and interaction states */
+.trade-utility .utility-inner {min-height:2.5rem;font:500 .85rem/1.5 Vazirmatn,Tahoma,sans-serif}
+#mainmenu ~ .nav-cta,body .trade-header .mast .ask-button,.forms-page form button[type=submit] {
+  --menu-fill:#284e67;--menu-text:#fff;--menu-edge:#284e67;
+  background:#284e67;color:#fff;border-color:#284e67;
+}
+footer,.end {background-color:var(--wash);border-block-start:1px solid var(--line);color:var(--ink)}
+.forms-page .form-panel[open] {background:var(--page);border-color:var(--line);box-shadow:0 .2rem .8rem #263f5010}
+.forms-page .panel-content {padding-inline:clamp(.15rem,1.8vw,1.2rem)}
+.forms-page :is(.form,#costForm,fieldset) {background:transparent}
+.forms-page :is(input,textarea,select),#cars .filters :is(input,select) {
+  color:var(--ink);background-color:#fff;border-color:var(--field-line);border-radius:.5rem;
+  transition:border-color .15s,box-shadow .15s;
+}
+.forms-page :is(input,textarea,select).has-value:valid {border-color:#788f9e}
+.forms-page ::placeholder {color:#576976;opacity:1}
+.forms-page :is(input,textarea,select):focus-visible,#cars .filters :is(input,select):focus-visible {
+  border-color:#335e7c;outline:2px solid #335e7c;outline-offset:2px;box-shadow:0 0 0 .22rem #dfedf4;
+}
+.forms-page :is(input,textarea,select):user-invalid {border-color:#9c4438;box-shadow:inset 3px 0 #9c4438}
+.form-panel .field label,.forms-page legend {font-weight:650;line-height:1.55}
+.form-panel :is(input,textarea,select) {scroll-margin-block:1rem}
+.reading>.reading-topic,.forms-page>.form-panel {margin-block:.65rem}
+.reading>h1,.forms-page>h1 {line-height:1.45;margin-block:.6rem 1rem}
+body :is(.btn,.goldbtn,.outline,.gallery-controls button,.trade-clock button,#refreshRates,#resetFilters,.to-top,.slider-btn,.lb-close,.lb-nav) {
+  color:var(--action-ink);background-color:var(--action-fill);border-color:var(--action-line);
+}
+body :is(button,summary,a) {transition:background-color .15s,color .15s,border-color .15s,box-shadow .15s}
+@media (hover:hover) {
+  body :is(button:not(:disabled),summary,.btn,.goldbtn,.ask-button,.action-link,.brandtile,.category-grid a):hover {box-shadow:0 2px 6px #27445a1c}
+  body :is(.btn,.goldbtn,.outline,.gallery-controls button,.trade-clock button,#refreshRates,#resetFilters,.to-top,.slider-btn,.lb-close,.lb-nav):hover {background-color:var(--action-hover)}
+  .forms-page form button[type=submit]:hover,#mainmenu ~ .nav-cta:hover,body .trade-header .mast .ask-button:hover {background-color:#1b3d54;color:white}
+  .car:focus-within,.car:hover,.poster-gallery a:hover,.gal-item:hover {box-shadow:0 .2rem .85rem #203e5318}
+}
+@media (prefers-reduced-motion:no-preference) {
+  details[open] > :is(nav,.langs,.panel-content,dl) {animation:reveal-content .14s ease-out}
+  @keyframes reveal-content {from{opacity:.55}to{opacity:1}}
+}
+@media (prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto}
+  *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
+}

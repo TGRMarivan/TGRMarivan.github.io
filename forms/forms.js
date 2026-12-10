@@ -19,3 +19,14 @@ for (const form of document.querySelectorAll('form[data-mailto]')) {
     link.click();
   });
 }
+
+function markEnteredValues() {
+  for (const field of document.querySelectorAll('form input,form textarea,form select')) {
+    field.classList.toggle('has-value', Boolean(field.value.trim()));
+  }
+}
+markEnteredValues();
+document.addEventListener('input',markEnteredValues);
+document.addEventListener('change',markEnteredValues);
+document.addEventListener('reset',()=>requestAnimationFrame(markEnteredValues));
+window.addEventListener('pageshow',markEnteredValues);

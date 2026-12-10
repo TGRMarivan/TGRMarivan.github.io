@@ -52,8 +52,23 @@
   }
   refresh?.addEventListener('click',load);
   window.addEventListener('auto-language-change',showQuotes);
-  load();
-  if (refresh) setInterval(()=>{if(!document.hidden)load();},60000);
+  const target = refresh ? document.getElementById('rates') : box;
+  if (target) {
+    let visible = false;
+    let lastAttempt = 0;
+    function loadWhenVisible() {
+      if (!visible || document.hidden || Date.now() - lastAttempt < 60000) return;
+      lastAttempt = Date.now();
+      load();
+    }
+    const observer = new IntersectionObserver(entries => {
+      visible = entries[0].isIntersecting;
+      loadWhenVisible();
+    }, {rootMargin:'100px'});
+    observer.observe(target);
+    document.addEventListener('visibilitychange',loadWhenVisible);
+    if (refresh) setInterval(loadWhenVisible,15000);
+  }
   if (!box) return;
   function number(field) {
     const raw=field.value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,]/g,'').replace(/٫/g,'.');
