@@ -907,6 +907,11 @@ Object.assign(window.autoTranslations, {
     "Инвестиции и партнёрство"
   ]
 });
-window.autoTranslations["پوسترها و گالری تصاویر"] = ["پۆستەر و گەلەری وێنە", "الملصقات ومعرض الصور", "Posters and gallery", "Плакаты и галерея"];
+window.autoTranslations["گالری تصاویر"] = ["گەلەری وێنە", "معرض الصور", "Photo gallery", "Фотогалерея"];
 window.autoTranslations["معرفی شرکت"] = ["ناساندنی کۆمپانیا", "نبذة عن الشركة", "Company profile", "О компании"];
 window.autoTranslations["تماس با شرکت"] = ["پەیوەندی بە کۆمپانیا", "الاتصال بالشركة", "Company phones", "Телефоны компании"];
+window.autoTranslations["پوسترهای راهنمای واردات خودرو"] = ["پۆستەرەکانی هاوردەی ئۆتۆمبێل", "ملصقات استيراد السيارات", "Vehicle import posters", "Плакаты об импорте автомобилей"];
+window.autoTranslations["مراحل ورود و ترخیص خودرو"] = ["قۆناغەکانی هاوردە و گومرگ", "مراحل الاستيراد والتخليص", "Vehicle import and clearance", "Этапы ввоза и оформления"];
+window.autoTranslations["راهنمای منطقه آزاد"] = ["ڕێبەری ناوچەی ئازاد", "دليل المنطقة الحرة", "Free zone guide", "Памятка о свободной зоне"];
+window.autoTranslations["واردات خودرو و خدمات پس از فروش"] = ["هاوردەی ئۆتۆمبێل و خزمەتگوزاریی دوای فرۆشتن", "استيراد السيارات وخدمات ما بعد البيع", "Vehicle imports and after-sales service", "Импорт и послепродажное обслуживание"];
+window.autoTranslations["معرفی شرکت و شماره ثبت"] = ["ناساندن و تۆماری کۆمپانیا", "تعريف الشركة ورقم تسجيلها", "Company profile and registration", "Компания и регистрация"];

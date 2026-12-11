@@ -12,7 +12,8 @@ window.TGR_I18N = {};
 
 /* ============================== فارسی ============================== */
 window.TGR_I18N.fa = {
-  "mediaHub": "پوسترها و گالری تصاویر",
+  "posterLink": "پوسترهای راهنمای واردات خودرو",
+  "mediaHub": "گالری تصاویر",
   "profileTitle": "معرفی شرکت",
   "mediaDesc": "راهنمای تصویری واردات، خدمات پس از فروش و حوزه‌های فعالیت شرکت",
   "profileDesc": "اطلاعات ثبتی، اهداف و اخبار شرکت تجارت گستر روژمان",
@@ -323,7 +324,8 @@ window.TGR_I18N.fa = {
 
 /* ============================== English ============================== */
 window.TGR_I18N.en = {
-  "mediaHub": "Posters and gallery",
+  "posterLink": "Vehicle import posters",
+  "mediaHub": "Photo gallery",
   "profileTitle": "Company profile",
   "mediaDesc": "Import guides, after-sales support and business activities",
   "profileDesc": "Registration, mission and company news",
@@ -634,7 +636,8 @@ window.TGR_I18N.en = {
 
 /* ============================== کوردی ============================== */
 window.TGR_I18N.ku = {
-  "mediaHub": "پۆستەر و گەلەری وێنە",
+  "posterLink": "پۆستەرەکانی هاوردەی ئۆتۆمبێل",
+  "mediaHub": "گەلەری وێنە",
   "profileTitle": "ناساندنی کۆمپانیا",
   "mediaDesc": "ڕێنمای وێنەیی هاوردە و خزمەتگوزارییەکان",
   "profileDesc": "تۆمار، ئامانج و هەواڵەکانی کۆمپانیا",
@@ -945,7 +948,8 @@ window.TGR_I18N.ku = {
 
 /* ============================== العربية ============================== */
 window.TGR_I18N.ar = {
-  "mediaHub": "الملصقات ومعرض الصور",
+  "posterLink": "ملصقات استيراد السيارات",
+  "mediaHub": "معرض الصور",
   "profileTitle": "نبذة عن الشركة",
   "mediaDesc": "دليل الاستيراد وخدمات ما بعد البيع ومجالات العمل",
   "profileDesc": "بيانات التسجيل والأهداف وأخبار الشركة",
@@ -1256,7 +1260,8 @@ window.TGR_I18N.ar = {
 
 /* ============================== Русский ============================== */
 window.TGR_I18N.ru = {
-  "mediaHub": "Плакаты и галерея",
+  "posterLink": "Плакаты об импорте автомобилей",
+  "mediaHub": "Фотогалерея",
   "profileTitle": "О компании",
   "mediaDesc": "Импорт, обслуживание и направления работы",
   "profileDesc": "Регистрация, цели и новости компании",

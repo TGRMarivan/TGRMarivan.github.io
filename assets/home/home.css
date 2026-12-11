@@ -616,9 +616,4 @@ html[dir="ltr"] .nav .wrap {flex-direction:row-reverse}
 .resource-links a:hover {background:var(--wash);border-color:var(--accent)}
 #company-media .film-wrap {display:grid;grid-template-columns:1.55fr 1fr;width:100%;gap:clamp(1rem,4vw,3rem)}
 #company-media {padding-block:1.8rem}
-#posters {grid-template-columns:repeat(2,minmax(0,1fr));margin:0 auto 1rem;max-width:70rem}
-#posters figure {background:white;padding:.75rem;border-radius:.9rem;border:1px solid var(--line);text-align:center}
-#posters a {background:#f4f7fa;aspect-ratio:1.85}
-#posters img {min-height:0;min-width:0}
-#posters figcaption {color:#0c203b;font-weight:700;font-size:1rem}
-@media(max-width:700px){#posters,#company-media .film-wrap{grid-template-columns:1fr}.resource-links a{padding:.55rem .85rem}}
+@media(max-width:700px){#company-media .film-wrap{grid-template-columns:1fr}.resource-links a{padding:.55rem .85rem}}
