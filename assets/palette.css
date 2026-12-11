@@ -1,17 +1,17 @@
 :root {
   color-scheme: light;
-  --page: #faf9f6;
+  --page: #f7f5f0;
   --surface: #fff;
   --wash: #edf4f8;
   --line: #d0dde4;
   --field-line: #82949e;
-  --ink: #243b4c;
+  --ink: #263445;
   --muted: #455d6d;
   --accent: #295875;
   --bronze: #81591d;
   --action-fill: #dfedf4;
   --action-line: #9db6c6;
-  --action-ink: #23465c;
+  --action-ink: #0c203b;
   --action-hover: #cbdfea;
 }
 .langs { display: flex; align-items: center; flex-wrap: wrap; gap: .38rem; }

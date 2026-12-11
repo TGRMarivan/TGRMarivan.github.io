@@ -12,6 +12,15 @@ window.TGR_I18N = {};
 
 /* ============================== فارسی ============================== */
 window.TGR_I18N.fa = {
+  "formsLink": "درخواست‌ها و فرم‌ها", "guidesLink": "راهنماهای بازرگانی", "langLabel": "انتخاب زبان",
+  "trade": "خدمات و تأمین کالا",
+  "partnerships": "سرمایه‌گذاری و همکاری",
+  "tradeText": "برای استعلام تأمین، نوع کالا، مشخصات فنی، مقدار و مقصد تحویل را اعلام کنید.",
+  "partnershipsText": "برای بررسی همکاری، حوزه فعالیت، محل اجرای طرح و نقش پیشنهادی خود را معرفی کنید.",
+  "source": "استعلام تأمین کالا",
+  "pause": "مکث اسلایدها",
+  "guide": "راهنمای کار با سایت",
+
   "nav.cars": "واردات خودرو",
   "hero.lead": "واردات خودرو، تأمین کالا و خدمات گمرکی در منطقه آزاد بانه و مریوان",
   "cars.lead": "مدل‌ها و مشخصات فنی را ببینید و شرایط ورود خودروی موردنظر به منطقه آزاد بانه و مریوان را استعلام کنید.",
@@ -307,6 +316,15 @@ window.TGR_I18N.fa = {
 
 /* ============================== English ============================== */
 window.TGR_I18N.en = {
+  "formsLink": "Enquiries and forms", "guidesLink": "Trade guides", "langLabel": "Language",
+  "trade": "Trade and sourcing",
+  "partnerships": "Investment and partnerships",
+  "tradeText": "For a sourcing enquiry, specify the product, technical requirements, quantity and delivery destination.",
+  "partnershipsText": "To discuss cooperation, describe your sector, project location and proposed role.",
+  "source": "Request sourcing",
+  "pause": "Pause slideshow",
+  "guide": "Site guide",
+
   "nav.cars": "Vehicle imports",
   "hero.lead": "Vehicle imports, sourcing and customs services in the Baneh and Marivan Free Zone.",
   "cars.lead": "Explore models and specifications, then ask about importing your chosen vehicle into the Baneh and Marivan Free Zone.",
@@ -602,6 +620,15 @@ window.TGR_I18N.en = {
 
 /* ============================== کوردی ============================== */
 window.TGR_I18N.ku = {
+  "formsLink": "داواکاری و فۆرمەکان", "guidesLink": "ڕێنمای بازرگانی", "langLabel": "زمان",
+  "trade": "خزمەتگوزاری و دابینکردنی کاڵا",
+  "partnerships": "وەبەرهێنان و هاوکاری",
+  "tradeText": "بۆ داواکاریی دابینکردن، جۆری کاڵا، تایبەتمەندییە تەکنیکییەکان، بڕ و شوێنی گەیاندن دیاری بکە.",
+  "partnershipsText": "بۆ باسکردنی هاوکاری، بوارەکە، شوێنی پڕۆژە و ڕۆڵی پێشنیارکراوت بناسێنە.",
+  "source": "داوای دابینکردنی کاڵا",
+  "pause": "وەستاندنی سلایدەکان",
+  "guide": "ڕێنمای بەکارهێنان",
+
   "nav.cars": "هاوردەی ئۆتۆمبێل",
   "hero.lead": "هاوردەی ئۆتۆمبێل، دابینکردنی کاڵا و خزمەتگوزارییە گومرگییەکان لە ناوچەی ئازادی بانە و مەریوان.",
   "cars.lead": "مۆدێلەکان و تایبەتمەندییە تەکنیکییەکان ببینە و دەربارەی مەرجەکانی هاوردەی ئۆتۆمبێلەکەت بپرسە.",
@@ -897,6 +924,15 @@ window.TGR_I18N.ku = {
 
 /* ============================== العربية ============================== */
 window.TGR_I18N.ar = {
+  "formsLink": "الطلبات والنماذج", "guidesLink": "أدلة التجارة", "langLabel": "اللغة",
+  "trade": "الخدمات وتوريد السلع",
+  "partnerships": "الاستثمار والشراكات",
+  "tradeText": "لطلب التوريد، حدّد السلعة والمواصفات الفنية والكمية ووجهة التسليم.",
+  "partnershipsText": "لبحث التعاون، عرّف بمجال النشاط وموقع المشروع والدور المقترح.",
+  "source": "طلب توريد",
+  "pause": "إيقاف العرض مؤقتاً",
+  "guide": "دليل الموقع",
+
   "nav.cars": "استيراد السيارات",
   "hero.lead": "استيراد السيارات وتوريد السلع والخدمات الجمركية في المنطقة الحرة لبانه ومريوان.",
   "cars.lead": "اطّلع على الطرازات والمواصفات الفنية واستفسر عن شروط دخول سيارتك إلى المنطقة الحرة لبانه ومريوان.",
@@ -1192,6 +1228,15 @@ window.TGR_I18N.ar = {
 
 /* ============================== Русский ============================== */
 window.TGR_I18N.ru = {
+  "formsLink": "Запросы и формы", "guidesLink": "Торговые руководства", "langLabel": "Язык",
+  "trade": "Торговля и снабжение",
+  "partnerships": "Инвестиции и партнёрство",
+  "tradeText": "Для запроса укажите товар, технические требования, количество и место доставки.",
+  "partnershipsText": "Для обсуждения сотрудничества укажите сферу, место реализации проекта и предлагаемую роль.",
+  "source": "Запрос на поставку",
+  "pause": "Приостановить показ",
+  "guide": "Помощь по сайту",
+
   "nav.cars": "Импорт автомобилей",
   "hero.lead": "Импорт автомобилей, поставка товаров и таможенные услуги в свободной зоне Бане и Меривана.",
   "cars.lead": "Изучите модели и характеристики и узнайте условия ввоза выбранного автомобиля в свободную зону Бане и Меривана.",
@@ -1686,9 +1731,10 @@ window.TGR_NEWS = [
       });
     });
 
-    document.title = t('meta.title');
+    var division = document.body.dataset.division;
+    document.title = division ? t(division) + ' | ' + t('brand.name') : t('meta.title');
     var md = $('meta[name="description"]');
-    if (md) md.setAttribute('content', t('meta.desc'));
+    if (md) md.setAttribute('content', t(division ? division + 'Text' : 'meta.desc'));
 
     $$('.langs button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === code));
@@ -1801,8 +1847,16 @@ window.TGR_NEWS = [
     }
     function next() { go(idx + 1); }
     function prev() { go(idx - 1); }
+    var pause = $('.slideshow-pause');
+    var paused = false;
+    pause.addEventListener('click', function () {
+      paused = !paused;
+      pause.setAttribute('aria-pressed', String(paused));
+      pause.textContent = paused ? '▶' : 'Ⅱ';
+      if (paused) stop(); else start();
+    });
     function start() {
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       stop(); timer = setInterval(next, DELAY);
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
@@ -1913,8 +1967,8 @@ window.TGR_NEWS = [
     galleryIndex = (galleryIndex + delta + view.length) % view.length;
     renderGallery();
   }
-  document.getElementById('gallery-prev').addEventListener('click', function(){stepGallery(-1);});
-  document.getElementById('gallery-next').addEventListener('click', function(){stepGallery(1);});
+  document.getElementById('gallery-prev')?.addEventListener('click', function(){stepGallery(-1);});
+  document.getElementById('gallery-next')?.addEventListener('click', function(){stepGallery(1);});
   function renderGallery() {
     if (!galGrid) return;
     renderFilters();

@@ -74,7 +74,7 @@
   ]
 }
 </script>
-<link rel="canonical" href="https://tgrmarivan.github.io/"><link rel="stylesheet" href="assets/header.css"><script defer src="assets/header.js"></script></head>
+<link rel="canonical" href="https://tgrmarivan.github.io/"><link rel="stylesheet" href="assets/header.css"><script defer src="assets/header.js"></script><script defer src="assets/home/section-routes.js"></script></head>
 <body>
 
 <a class="skip-link" href="#main" data-i18n="skip">رفتن به محتوای اصلی</a>
@@ -128,7 +128,7 @@
       </span>
     </a>
 
-    <details class="lang-picker"><summary>انتخاب زبان</summary><div class="langs" role="group" aria-label="انتخاب زبان"><button type="button" lang="fa" dir="auto" data-lang="fa" aria-pressed="true"><img src="assets/flags/ir.svg" alt="" width="24" height="18"><span>فارسی</span></button>
+    <details class="lang-picker"><summary data-i18n="langLabel">انتخاب زبان</summary><div class="langs" role="group" aria-label="انتخاب زبان"><button type="button" lang="fa" dir="auto" data-lang="fa" aria-pressed="true"><img src="assets/flags/ir.svg" alt="" width="24" height="18"><span>فارسی</span></button>
 <button type="button" lang="ckb" dir="auto" data-lang="ku" aria-pressed="false"><img src="assets/flags/kurdistan.svg" alt="" width="24" height="18"><span>کوردی</span></button>
 <button type="button" lang="ar" dir="auto" data-lang="ar" aria-pressed="false"><img src="assets/flags/iq.svg" alt="" width="24" height="18"><span>العربية</span></button>
 <button type="button" lang="en" dir="auto" data-lang="en" aria-pressed="false"><img src="assets/flags/gb.svg" alt="" width="24" height="18"><span>English</span></button>
@@ -148,19 +148,17 @@
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mainmenu">
       ☰ <span data-i18n="nav.menu">فهرست</span>
     </button>
-    <ul id="mainmenu"><li><a href="auto/" data-i18n="nav.cars">واردات خودرو</a></li>
-      <li><a href="#home"     class="active" data-i18n="nav.home">صفحه اصلی</a></li>
-      <li><a href="forms/">درخواست‌ها و فرم‌ها</a></li><li><a href="forms/#services" data-i18n="nav.order">پرسش دربارهٔ خدمات</a></li>
-      <li><a href="#company">اطلاعات شرکت</a></li><li><a href="#about"    data-i18n="nav.about">درباره ما</a></li>
-      <li><a href="#services" data-i18n="nav.services">خدمات</a></li>
-      <li><a href="#fields"   >حوزه فعالیت شرکت</a></li>
-      <li><a href="#projects" data-i18n="nav.projects">پروژه‌ها</a></li>
-      <li><a href="#invest"   data-i18n="nav.invest">فرصت‌های سرمایه‌گذاری</a></li>
-      <li><a href="#agency"   data-i18n="nav.agency">نمایندگی‌ها</a></li>
-      <li><a href="#gallery"  data-i18n="nav.gallery">گالری تصاویر</a></li>
-      <li><a href="#news"     data-i18n="nav.news">اخبار و رویدادها</a></li>
-      <li><a href="#contact"  data-i18n="nav.contact">تماس با ما</a></li>
-    <li><a href="help/">راهنمای کار با سایت</a></li></ul>
+    <ul id="mainmenu">
+<li><a href="auto/"><svg width="20" height="20" aria-hidden="true"><use href="#i-truck"/></svg><span data-i18n="nav.cars">واردات خودرو</span></a></li>
+<li><a href="trade/"><svg width="20" height="20" aria-hidden="true"><use href="#i-box"/></svg><span data-i18n="trade">خدمات و تأمین کالا</span></a></li>
+<li><a href="partnerships/"><svg width="20" height="20" aria-hidden="true"><use href="#i-hands"/></svg><span data-i18n="partnerships">سرمایه‌گذاری و همکاری</span></a></li>
+<li><a href="forms/"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="formsLink">درخواست‌ها و فرم‌ها</span></a></li>
+<li><a href="guides/"><svg width="20" height="20" aria-hidden="true"><use href="#i-news"/></svg><span data-i18n="guidesLink">راهنماهای بازرگانی</span></a></li>
+<li><a href="#about"><svg width="20" height="20" aria-hidden="true"><use href="#i-badge"/></svg><span data-i18n="nav.about">درباره ما</span></a></li>
+<li><a href="#contact"><svg width="20" height="20" aria-hidden="true"><use href="#i-phone"/></svg><span data-i18n="nav.contact">تماس با ما</span></a></li>
+<li><a href="help/"><svg width="20" height="20" aria-hidden="true"><use href="#i-support"/></svg><span data-i18n="guide">راهنمای کار با سایت</span></a></li>
+</ul>
+    <div class="desktop-paths"><a href="trade/"><svg width="20" height="20" aria-hidden="true"><use href="#i-box"/></svg><span data-i18n="trade">خدمات و تأمین کالا</span></a><a href="partnerships/"><svg width="20" height="20" aria-hidden="true"><use href="#i-hands"/></svg><span data-i18n="partnerships">سرمایه‌گذاری و همکاری</span></a><a href="forms/"><svg width="20" height="20" aria-hidden="true"><use href="#i-doc"/></svg><span data-i18n="formsLink">درخواست‌ها و فرم‌ها</span></a></div>
     <a class="nav-cta" href="auto/" data-i18n="nav.cars">واردات خودرو</a>
   </div>
 </nav>
@@ -171,11 +169,12 @@
 <section id="home" class="hero-company"><div class="wrap hero-grid"><div class="hero-copy">
       <h1 data-i18n="intro.title">از مریوان تا جهان</h1>
       <p data-i18n="hero.lead">واردات خودرو، تأمین کالا و خدمات گمرکی در منطقه آزاد بانه و مریوان</p>
-      <div class="hero-actions"><a href="#services" class="hero-link" data-i18n="nav.services">خدمات</a></div>
+      <div class="hero-actions"><a class="primary-route" href="auto/catalogue/" data-i18n="cars.catalogue">مشاهده کاتالوگ خودروها</a><a class="secondary-route" href="forms/#services" data-i18n="source">استعلام تأمین کالا</a></div>
     </div>
 <div class="slider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="تصاویر شرکت">
   <div class="slides">
-    <div class="slide is-active"><img src="assets/home/trade-centre.jpg" srcset="assets/home/trade-centre-small.webp 600w, assets/home/trade-centre.jpg 1000w" sizes="(max-width:700px) 94vw, 58vw" alt="شرکت تجارت گستر روژمان — توسعه تجارت، ایجاد ارزش، فرصت‌های پایدار" fetchpriority="high"></div>
+    <div class="slide is-active"><img src="assets/home/freight-640.webp" srcset="assets/home/freight-640.webp 640w, assets/home/freight-1120.webp 1120w" sizes="(max-width:700px) 94vw, 58vw" width="1120" height="560" alt="تصویرسازی حمل‌ونقل جاده‌ای کانتینر" fetchpriority="high"></div>
+    <div class="slide"><img src="assets/home/trade-centre.jpg" srcset="assets/home/trade-centre-small.webp 600w, assets/home/trade-centre.jpg 1000w" sizes="(max-width:700px) 94vw, 58vw" alt="شرکت تجارت گستر روژمان — توسعه تجارت، ایجاد ارزش، فرصت‌های پایدار" loading="lazy"></div>
     <div class="slide"><img src="assets/home/marivan.jpg" alt="مریوان — واردات و صادرات در منطقه آزاد بانه و مریوان" loading="lazy"></div>
     <div class="slide"><img src="assets/home/baneh.jpg" alt="بانه — همراه شما در مسیر توسعه و تجارت جهانی" loading="lazy"></div>
     <div class="slide"><img src="assets/home/cross-border-trade.jpg" alt="واردات و صادرات از مرزهای بانه و مریوان" loading="lazy"></div>
@@ -183,24 +182,13 @@
   </div>
   <button class="slider-btn prev" type="button" data-i18n-attr="aria-label:slider.prev" aria-label="اسلاید قبلی">‹</button>
   <button class="slider-btn next" type="button" data-i18n-attr="aria-label:slider.next" aria-label="اسلاید بعدی">›</button>
-  <div class="dots" role="group" aria-label="انتخاب اسلاید"></div>
+  <button class="slideshow-pause" type="button" aria-pressed="false" aria-label="مکث اسلایدها" data-i18n-attr="aria-label:pause">Ⅱ</button><div class="dots" role="group" aria-label="انتخاب اسلاید"></div>
 </div></div></section>
 
 <!-- ================= نوار خدمات سریع ================= -->
-<nav class="quick-paths wrap" aria-label="دسترسی سریع"><a href="#services"><svg><use href="#i-box"/></svg>خدمات شرکت</a><a href="#fields"><svg><use href="#i-globe"/></svg>حوزه‌های فعالیت</a><a href="forms/"><svg><use href="#i-doc"/></svg>درخواست‌ها و فرم‌ها</a></nav>
+<nav class="division-links wrap" aria-label="حوزه‌های فعالیت"><a href="trade/"><img class="division-cover" src="assets/home/trade-card.webp" alt="" width="410" height="190" loading="lazy"><svg aria-hidden="true"><use href="#i-box"/></svg><strong data-i18n="trade">خدمات و تأمین کالا</strong><span aria-hidden="true">‹</span></a><a href="partnerships/"><img class="division-cover" src="assets/home/partnership-card.webp" alt="" width="235" height="135" loading="lazy"><svg aria-hidden="true"><use href="#i-hands"/></svg><strong data-i18n="partnerships">سرمایه‌گذاری و همکاری</strong><span aria-hidden="true">‹</span></a><a href="auto/"><img class="division-cover" src="assets/home/vehicle-card.webp" alt="" width="600" height="337" loading="lazy"><svg aria-hidden="true"><use href="#i-truck"/></svg><strong data-i18n="nav.cars">واردات خودرو</strong><span aria-hidden="true">‹</span></a></nav>
 
-<section id="company-media" aria-label="رسانه شرکت">
-  <div class="wrap">
-    <div class="film-wrap">
 
-      <figure class="video-card"><video controls playsinline preload="none" poster="assets/video-preview.webp" width="1280" height="720" aria-labelledby="video-caption"><source src="assets/company-intro.mp4" type="video/mp4"></video><figcaption id="video-caption" data-i18n="media.video">فیلم معرفی شرکت</figcaption></figure>
-    </div>
-    <div class="poster-gallery"><figure><a href="assets/import-process.jpg"><img src="assets/import-process-360.webp" srcset="assets/import-process-360.webp 360w, assets/import-process-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="270" loading="lazy" decoding="async" alt="مراحل ورود و ترخیص خودرو"></a><figcaption data-i18n="media.process">مراحل ورود و ترخیص خودرو</figcaption></figure>
-<figure><a href="assets/freezone-conditions.jpg"><img src="assets/freezone-conditions-360.webp" srcset="assets/freezone-conditions-360.webp 360w, assets/freezone-conditions-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="405" loading="lazy" decoding="async" alt="راهنمای منطقه آزاد"></a><figcaption data-i18n="media.freezone">راهنمای منطقه آزاد</figcaption></figure>
-<figure><a href="assets/after-sales.jpg"><img src="assets/after-sales-360.webp" srcset="assets/after-sales-360.webp 360w, assets/after-sales-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="360" loading="lazy" decoding="async" alt="واردات خودرو و خدمات پس از فروش"></a><figcaption data-i18n="media.after">واردات خودرو و خدمات پس از فروش</figcaption></figure>
-<figure><a href="assets/company-map.jpg"><img src="assets/company-map-360.webp" srcset="assets/company-map-360.webp 360w, assets/company-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="500" loading="lazy" decoding="async" alt="معرفی شرکت و شماره ثبت"></a><figcaption data-i18n="media.company">معرفی شرکت و شماره ثبت</figcaption></figure></div>
-  </div>
-</section>
 
 <!-- ================= معرفی کوتاه ================= -->
 <section id="intro" class="intro">
@@ -214,8 +202,8 @@
       <p data-i18n="intro.p2">با تکیه بر ظرفیت‌های تجاری منطقه آزاد بانه و مریوان، TGR در مسیر ایجاد ارتباط میان بازارهای داخلی و بین‌المللی و توسعه فرصت‌های اقتصادی حرکت می‌کند.</p>
     </div>
     <div class="btn-row center">
-      <a class="btn" href="#order" data-i18n="intro.cta1">پرسش دربارهٔ خدمات</a>
-      <a class="btn ghost" href="#invest" data-i18n="intro.cta2">فرصت‌های سرمایه‌گذاری</a>
+      <a class="btn" href="trade/#order" data-i18n="intro.cta1">پرسش دربارهٔ خدمات</a>
+      <a class="btn ghost" href="partnerships/#invest" data-i18n="intro.cta2">فرصت‌های سرمایه‌گذاری</a>
       <a class="btn ghost" href="#contact" data-i18n="intro.cta3">ارتباط با ما</a>
     </div>
   </div>
@@ -272,114 +260,36 @@
 </section>
 
 <!-- ================= خدمات ================= -->
-<section id="services">
-  <div class="wrap"><details class="section-fold" name="page-sections"><summary><span data-i18n="srv.title">خدمات</span></summary>
-    <div class="sec-head">
 
-      <div class="rule"></div>
-      <p data-i18n="srv.lead">مجموعه خدمات بازرگانی، گمرکی، لجستیکی و سرمایه‌گذاری شرکت.</p>
-    </div>
-    <div class="grid g4">
-      <article class="card"><svg><use href="#i-box"/></svg><h3 data-i18n="srv.1.t">واردات</h3><p data-i18n="srv.1.d">انجام امور مرتبط با واردات انواع کالاهای مجاز بازرگانی و تأمین کالا از بازارهای بین‌المللی.</p></article>
-      <article class="card"><svg><use href="#i-ship"/></svg><h3 data-i18n="srv.2.t">صادرات</h3><p data-i18n="srv.2.d">ارائه خدمات مرتبط با صادرات کالاهای مجاز و شناسایی بازارهای هدف.</p></article>
-      <article class="card"><svg><use href="#i-cart"/></svg><h3 data-i18n="srv.3.t">خرید و فروش کالا</h3><p data-i18n="srv.3.d">انجام فعالیت‌های تجاری در زمینه خرید، فروش و توزیع انواع کالاهای مجاز بازرگانی.</p></article>
-      <article class="card"><svg><use href="#i-search"/></svg><h3 data-i18n="srv.4.t">تأمین کالا</h3><p data-i18n="srv.4.d">شناسایی منابع تأمین و فراهم‌کردن کالاهای موردنیاز مشتریان و شرکای تجاری.</p></article>
-      <article class="card"><svg><use href="#i-globe"/></svg><h3 data-i18n="srv.5.t">ترانزیت کالا</h3><p data-i18n="srv.5.d">ارائه خدمات مرتبط با ترانزیت کالا و تسهیل جابه‌جایی در مسیرهای داخلی و بین‌المللی.</p></article>
-      <article class="card"><svg><use href="#i-doc"/></svg><h3 data-i18n="srv.6.t">خدمات گمرکی</h3><p data-i18n="srv.6.d">حق‌العمل‌کاری گمرکی و ترخیص کالا در چارچوب قوانین و مقررات.</p></article>
-      <article class="card"><svg><use href="#i-crane"/></svg><h3 data-i18n="srv.7.t">انبارداری و بسته‌بندی</h3><p data-i18n="srv.7.d">نگهداری، آماده‌سازی، بسته‌بندی و مدیریت کالا در زنجیره تأمین.</p></article>
-      <article class="card"><svg><use href="#i-truck"/></svg><h3 data-i18n="srv.8.t">لجستیک و حمل‌ونقل</h3><p data-i18n="srv.8.d">خدمات لجستیکی و حمل‌ونقل داخلی و بین‌المللی در ارتباط با عملیات تجاری.</p></article>
-      <article class="card"><svg><use href="#i-users"/></svg><h3 data-i18n="srv.9.t">نمایندگی</h3><p data-i18n="srv.9.d">اخذ و اعطای نمایندگی از شرکت‌های داخلی و خارجی و توسعه شبکه همکاری.</p></article>
-      <article class="card"><svg><use href="#i-money"/></svg><h3 data-i18n="srv.10.t">سرمایه‌گذاری و مشارکت</h3><p data-i18n="srv.10.d">مشارکت و سرمایه‌گذاری در پروژه‌های تجاری، صنعتی و خدماتی.</p></article>
-      <article class="card"><svg><use href="#i-chart"/></svg><h3 data-i18n="srv.11.t">مناقصات و مزایدات</h3><p data-i18n="srv.11.d">شرکت در مناقصات و مزایدات دولتی و خصوصی در چارچوب قوانین.</p></article>
-      <article class="card"><svg><use href="#i-support"/></svg><h3 data-i18n="srv.12.t">خدمات پس از فروش</h3><p data-i18n="srv.12.d">پشتیبانی، گارانتی و تأمین قطعات اصلی برای کالاها و ماشین‌آلات واردشده.</p></article>
-    </div>
-  </details></div></section>
 
 <!-- ================= حوزه فعالیت ================= -->
-<section id="fields"><div class="wrap"><details class="section-fold" name="page-sections"><summary><span data-i18n="fld.title">حوزه فعالیت</span></summary><details class="guide"><summary>متن کامل حوزه فعالیت شرکت</summary><p>کلیه فعالیت‌های بازرگانی شامل واردات، صادرات، خرید و فروش و توزیع انواع کالاهای مجاز بازرگانی؛ واردات و صادرات انواع خودروهای سواری و برقی، ماشین‌آلات سبک و سنگین، قطعات یدکی خودرو و تجهیزات وابسته؛ واردات و صادرات مواد اولیه صنعتی، محصولات پتروشیمی، مواد شیمیایی مجاز، پلیمرها و فرآورده‌های وابسته؛ واردات و صادرات لوازم خانگی، تجهیزات الکترونیکی، تجهیزات صنعتی و کالاهای مصرفی مجاز.</p><p>صادرات، واردات و توزیع انواع کالاهای اساسی و مصرفی خانوار شامل مواد غذایی، بهداشتی و آشامیدنی.</p><p>صادرات و واردات انواع تجهیزات پزشکی، دارویی و سلامت‌محور.</p><p>صادرات و واردات انواع مصالح ساختمانی، تجهیزات عمرانی و مواد مورد نیاز در پروژه‌های عمرانی، صنعتی و پروژه‌های مرتبط.</p><p>واردات و صادرات ماشین‌آلات کشاورزی و نهاده‌ها و ادوات کشاورزی شامل انواع کود، بذر، سموم مجاز و تجهیزات مرتبط.</p><p>انجام امور مربوط به ترانزیت کالا، حق‌العمل‌کاری گمرکی، ترخیص کالا، انبارداری، بسته‌بندی، لجستیک و حمل‌ونقل داخلی و بین‌المللی؛ اخذ و اعطای نمایندگی از شرکت‌های داخلی و خارجی؛ مشارکت و سرمایه‌گذاری در پروژه‌های تجاری، صنعتی و خدماتی در داخل و خارج از کشور؛ شرکت در مناقصات و مزایدات دولتی و خصوصی؛ ایجاد شعب و نمایندگی در داخل و خارج از کشور؛ نمایندگی فروش و خدمات پس از فروش خودرو و قطعات آن؛ واردات و صادرات انواع کالاهای خوراکی مجاز.</p></details></div>
-  <div class="wrap">
-    <div class="sec-head">
 
-      <div class="rule"></div>
-      <p data-i18n="fld.lead">گروه‌های کالایی و خدماتی که TGR در آن‌ها تأمین، واردات، صادرات و توزیع انجام می‌دهد.</p>
-    </div>
-    <div class="grid g4">
-      <article class="card"><svg><use href="#i-truck"/></svg><h3 data-i18n="fld.1.t">خودرو و ماشین‌آلات</h3><p data-i18n="fld.1.d">خودروهای سواری و برقی، ماشین‌آلات سبک و سنگین، قطعات یدکی، نمایندگی فروش و خدمات پس از فروش.</p></article>
-      <article class="card"><svg><use href="#i-gear"/></svg><h3 data-i18n="fld.2.t">صنایع و مواد اولیه</h3><p data-i18n="fld.2.d">مواد اولیه صنعتی، محصولات پتروشیمی، مواد شیمیایی مجاز، پلیمرها و فرآورده‌های وابسته.</p></article>
-      <article class="card"><svg><use href="#i-cart"/></svg><h3 data-i18n="fld.3.t">لوازم خانگی و تجهیزات</h3><p data-i18n="fld.3.d">لوازم خانگی، تجهیزات الکترونیکی، تجهیزات صنعتی و کالاهای مصرفی مجاز.</p></article>
-      <article class="card"><svg><use href="#i-box"/></svg><h3 data-i18n="fld.4.t">کالاهای اساسی و مصرفی</h3><p data-i18n="fld.4.d">مواد غذایی، محصولات بهداشتی، نوشیدنی‌ها و سایر کالاهای اساسی خانوار.</p></article>
-      <article class="card"><svg><use href="#i-med"/></svg><h3 data-i18n="fld.5.t">تجهیزات پزشکی و سلامت</h3><p data-i18n="fld.5.d">تجهیزات پزشکی و آزمایشگاهی، محصولات دارویی و کالاهای سلامت‌محور.</p></article>
-      <article class="card"><svg><use href="#i-crane"/></svg><h3 data-i18n="fld.6.t">ساختمان و عمران</h3><p data-i18n="fld.6.d">مصالح ساختمانی، تجهیزات عمرانی و مواد موردنیاز پروژه‌های صنعتی و عمرانی.</p></article>
-      <article class="card"><svg><use href="#i-seed"/></svg><h3 data-i18n="fld.7.t">کشاورزی</h3><p data-i18n="fld.7.d">ماشین‌آلات و ادوات کشاورزی، کود، بذر، سموم و تجهیزات مرتبط.</p></article>
-      <article class="card"><svg><use href="#i-net"/></svg><h3 data-i18n="fld.8.t">تجارت و زنجیره تأمین</h3><p data-i18n="fld.8.d">واردات، صادرات، توزیع، ترانزیت، ترخیص، انبارداری، بسته‌بندی و حمل‌ونقل.</p></article>
-    </div>
-  </details></div></section>
 
 <!-- ================= فهرست واردات خودرو ================= -->
 
 
 <!-- ================= پروژه‌ها ================= -->
-<section id="projects">
-  <div class="wrap"><details class="section-fold" name="page-sections"><summary><span data-i18n="prj.title">پروژه‌ها</span></summary>
-    <div class="sec-head">
 
-      <div class="rule"></div>
-      <p data-i18n="prj.lead">پروژه‌های شرکت بر اساس وضعیت اجرایی دسته‌بندی شده‌اند.</p>
-    </div>
-    <div class="grid g4">
-      <article class="card"><svg><use href="#i-gear"/></svg><h3 data-i18n="prj.1.t">پروژه‌های جاری</h3><p data-i18n="prj.1.d">پروژه‌هایی که در حال حاضر توسط شرکت در حال اجرا، توسعه یا پیگیری هستند.</p></article>
-      <article class="card"><svg><use href="#i-shield"/></svg><h3 data-i18n="prj.2.t">پروژه‌های اجراشده</h3><p data-i18n="prj.2.d">پروژه‌هایی که شرکت در آن‌ها مشارکت داشته یا مراحل اجرایی آن‌ها به پایان رسیده است.</p></article>
-      <article class="card"><svg><use href="#i-chart"/></svg><h3 data-i18n="prj.3.t">پروژه‌های در حال توسعه</h3><p data-i18n="prj.3.d">طرح‌هایی که در مرحله برنامه‌ریزی، تکمیل مطالعات یا جذب شریک و سرمایه‌گذار قرار دارند.</p></article>
-      <article class="card"><svg><use href="#i-star"/></svg><h3 data-i18n="prj.4.t">پروژه‌های آینده</h3><p data-i18n="prj.4.d">طرح‌ها و برنامه‌های توسعه‌ای آینده شرکت و فرصت‌های مشارکت در آن‌ها.</p></article>
-    </div>
-    <div class="note-box">
-      <p data-i18n="prj.fields">برای هر پروژه: نام، محل اجرا، حوزه فعالیت، وضعیت، شرح و اهداف، ظرفیت، فرصت‌های همکاری و تصاویر.</p>
-      <p class="muted" data-i18n="prj.empty">اطلاعات و تصاویر پروژه‌ها به‌تدریج در همین بخش منتشر می‌شود. برای دریافت اطلاعات یک پروژه مشخص با ما تماس بگیرید.</p>
-    </div>
-  </details></div></section>
 
 <!-- ================= سرمایه‌گذاری ================= -->
-<section id="invest">
-  <div class="wrap"><details class="section-fold" name="page-sections"><summary><span data-i18n="inv.title">فرصت‌های سرمایه‌گذاری</span></summary>
-    <div class="sec-head">
 
-      <div class="rule"></div>
-      <p data-i18n="inv.lead">TGR با رویکرد توسعه فعالیت‌های اقتصادی، امکان بررسی و مشارکت در فرصت‌های سرمایه‌گذاری تجاری، صنعتی و خدماتی را فراهم می‌کند.</p>
-    </div>
-    <div class="grid g4">
-      <article class="card"><svg><use href="#i-cart"/></svg><h3 data-i18n="inv.1.t">فرصت‌های تجاری</h3><p data-i18n="inv.1.d">طرح‌ها و فعالیت‌های تجاری قابل مشارکت و سرمایه‌گذاری.</p></article>
-      <article class="card"><svg><use href="#i-gear"/></svg><h3 data-i18n="inv.2.t">فرصت‌های صنعتی</h3><p data-i18n="inv.2.d">پروژه‌ها و طرح‌های صنعتی دارای ظرفیت توسعه و سرمایه‌گذاری.</p></article>
-      <article class="card"><svg><use href="#i-support"/></svg><h3 data-i18n="inv.3.t">فرصت‌های خدماتی</h3><p data-i18n="inv.3.d">پروژه‌ها و فعالیت‌های خدماتی قابل مشارکت.</p></article>
-      <article class="card"><svg><use href="#i-money"/></svg><h3 data-i18n="inv.4.t">سرمایه‌گذاری در منطقه آزاد</h3><p data-i18n="inv.4.d">ظرفیت‌ها و فرصت‌های اقتصادی و سرمایه‌گذاری در منطقه آزاد بانه و مریوان.</p></article>
-    </div>
-
-    <div class="formbox">
-      <h3 data-i18n="inv.form.t">فرم درخواست سرمایه‌گذاری</h3>
-      <a class="action-link" href="forms/#investment">درخواست سرمایه‌گذاری ←</a>
-    </div>
-  </details></div></section>
 
 <!-- ================= نمایندگی‌ها ================= -->
-<section id="agency">
-  <div class="wrap"><details class="section-fold" name="page-sections"><summary><span data-i18n="agn.title">نمایندگی‌ها</span></summary>
-    <div class="sec-head">
 
-      <div class="rule"></div>
-      <p data-i18n="agn.lead">شبکه نمایندگان و شرکای تجاری TGR در داخل و خارج از کشور.</p>
-    </div>
-    <div class="grid g3">
-      <article class="card"><svg><use href="#i-pin"/></svg><h3 data-i18n="agn.1.t">نمایندگی‌های داخلی</h3><p data-i18n="agn.1.d">نمایندگان، شرکا و مجموعه‌های همکار TGR در داخل کشور.</p></article>
-      <article class="card"><svg><use href="#i-globe"/></svg><h3 data-i18n="agn.2.t">نمایندگی‌های خارجی</h3><p data-i18n="agn.2.d">نمایندگان و شرکای تجاری شرکت در خارج از کشور.</p></article>
-      <article class="card"><svg><use href="#i-hands"/></svg><h3 data-i18n="agn.3.t">درخواست نمایندگی</h3><p data-i18n="agn.3.d">شرکت‌ها و مجموعه‌های واجد شرایط می‌توانند درخواست همکاری و اخذ نمایندگی خود را ثبت کنند.</p></article>
-    </div>
-
-    <div class="formbox">
-      <h3 data-i18n="agn.form.t">فرم درخواست نمایندگی</h3>
-      <a class="action-link" href="forms/#agency">درخواست نمایندگی ←</a>
-    </div>
-  </details></div></section>
 
 <!-- ================= گالری ================= -->
+<section id="company-media" aria-label="رسانه شرکت">
+  <div class="wrap">
+    <div class="film-wrap">
+
+      <figure class="video-card"><video controls playsinline preload="none" poster="assets/video-preview.webp" width="1280" height="720" aria-labelledby="video-caption"><source src="assets/company-intro.mp4" type="video/mp4"></video><figcaption id="video-caption" data-i18n="media.video">فیلم معرفی شرکت</figcaption></figure>
+    </div>
+    <div class="poster-gallery"><figure><a href="assets/import-process.jpg"><img src="assets/import-process-360.webp" srcset="assets/import-process-360.webp 360w, assets/import-process-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="270" loading="lazy" decoding="async" alt="مراحل ورود و ترخیص خودرو"></a><figcaption data-i18n="media.process">مراحل ورود و ترخیص خودرو</figcaption></figure>
+<figure><a href="assets/freezone-conditions.jpg"><img src="assets/freezone-conditions-360.webp" srcset="assets/freezone-conditions-360.webp 360w, assets/freezone-conditions-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="405" loading="lazy" decoding="async" alt="راهنمای منطقه آزاد"></a><figcaption data-i18n="media.freezone">راهنمای منطقه آزاد</figcaption></figure>
+<figure><a href="assets/after-sales.jpg"><img src="assets/after-sales-360.webp" srcset="assets/after-sales-360.webp 360w, assets/after-sales-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="360" loading="lazy" decoding="async" alt="واردات خودرو و خدمات پس از فروش"></a><figcaption data-i18n="media.after">واردات خودرو و خدمات پس از فروش</figcaption></figure>
+<figure><a href="assets/company-map.jpg"><img src="assets/company-map-360.webp" srcset="assets/company-map-360.webp 360w, assets/company-map-720.webp 720w" sizes="(max-width: 760px) 46vw, 290px" width="720" height="500" loading="lazy" decoding="async" alt="معرفی شرکت و شماره ثبت"></a><figcaption data-i18n="media.company">معرفی شرکت و شماره ثبت</figcaption></figure></div>
+  </div>
+</section>
 <section id="gallery">
   <div class="wrap">
     <div class="sec-head">
@@ -415,37 +325,10 @@
   </details></div></section>
 
 <!-- ================= ثبت سفارش ================= -->
-<section id="order">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 data-i18n="ord.title">درخواست اطلاعات خدمات شرکت</h2>
-      <div class="rule"></div>
-      <p data-i18n="ord.lead">موضوع و مشخصات کالای موردنظر را بنویسید تا از کارشناسان شرکت دربارهٔ خدمات مرتبط بپرسید.</p>
-    </div>
 
-    <div class="formbox wide">
-      <a class="action-link" href="forms/#services">استعلام خدمات بازرگانی ←</a>
-    </div>
-  </div>
-</section>
 
 <!-- ================= منطقه آزاد ================= -->
-<section id="freezone">
-  <div class="wrap"><details class="section-fold" name="page-sections"><summary><span data-i18n="fz.title">منطقه آزاد بانه و مریوان</span></summary>
-    <div class="sec-head">
 
-      <div class="rule"></div>
-      <p data-i18n="fz.lead">دروازه‌ای فعال میان بازار ایران و بازارهای اقلیم کردستان، عراق و کشورهای همسایه.</p>
-    </div>
-    <p class="lead-p" data-i18n="fz.p">منطقه آزاد تجاری–صنعتی بانه و مریوان با دو مرز فعال، معافیت‌های قانونی و زیرساخت‌های تجاری، بستری کم‌ریسک برای واردات، صادرات، ترانزیت و سرمایه‌گذاری فراهم می‌کند.</p>
-    <div class="grid g4">
-      <article class="card"><svg><use href="#i-chart"/></svg><h3 data-i18n="fz.1.t">ظرفیت‌های تجاری و اقتصادی</h3><p data-i18n="fz.1.d">دسترسی به بازار مصرف منطقه‌ای و امکان تجارت با کشورهای همسایه.</p></article>
-      <article class="card"><svg><use href="#i-truck"/></svg><h3 data-i18n="fz.2.t">ظرفیت‌های ترانزیتی و مرزی</h3><p data-i18n="fz.2.d">دو گذرگاه مرزی فعال و مسیرهای زمینی به اقلیم کردستان و عراق.</p></article>
-      <article class="card"><svg><use href="#i-money"/></svg><h3 data-i18n="fz.3.t">مزیت‌های سرمایه‌گذاری</h3><p data-i18n="fz.3.d">معافیت مالیاتی، تسهیل تشریفات گمرکی، ورود موقت و صادرات مجدد کالا.</p></article>
-      <article class="card"><svg><use href="#i-users"/></svg><h3 data-i18n="fz.4.t">ظرفیت‌های نمایشگاهی</h3><p data-i18n="fz.4.d">برگزاری و حضور در رویدادها و نمایشگاه‌های تجاری منطقه‌ای.</p></article>
-    </div>
-  </details></div>
-</section>
 
 <!-- ================= تماس ================= -->
 <section class="service-section"><div class="wrap"><h2>مقالات و راهنماهای بازرگانی</h2><div class="guide-grid"><article><a href="guides/#import"><strong>راهنمای واردات خودرو به منطقه آزاد بانه و مریوان</strong></a><p>از استعلام کتبی ضوابط تا تحویل، برای هر مرحله یک مدرک قابل پیگیری نگه دارید.</p></article><article><a href="guides/#trade"><strong>مزایای فعالیت تجاری در منطقه آزاد بانه و مریوان</strong></a><p>نزدیکی به بازار عراق زمانی مزیت عملی است که مسیر حمل، مجوز و شریک تجاری با نوع کالا هماهنگ باشند.</p></article><article><a href="guides/#choice"><strong>راهنمای انتخاب خودرو برای واردات به منطقه آزاد بانه و مریوان</strong></a><p>بودجه خرید تنها بخشی از هزینه مالکیت است. مشخصات همان تیپ را با کاربری و دسترسی به خدمات بسنجید.</p></article></div><a href="guides/">مشاهده همه راهنماها</a></div></section><section id="company"><div class="wrap"><details class="section-fold" name="page-sections"><summary><span>اطلاعات شرکت</span></summary><div class="company-facts"><img src="assets/logo-header.webp" alt="نشان شرکت" width="72" height="72"><div><strong>شرکت تجارت گستر روژمان (سهامی خاص)</strong><p>شماره ثبت ۱۹۱ · منطقه آزاد بانه و مریوان، کردستان، ایران</p><p><span data-i18n="abt.f4">شناسه ملی</span> · <bdi dir="ltr">۱۴۰۱۵۶۲۵۴۴۷</bdi></p><a href="mailto:TGRozhman.co@gmail.com">TGRozhman.co@gmail.com</a> · <a href="https://tgrmarivan.github.io/" dir="ltr">tgrmarivan.github.io</a><p><a href="tel:+989184179890"><bdi>09184179890</bdi></a> <a href="https://wa.me/989184179890">واتساپ</a> · <a href="tel:+989188750830"><bdi>09188750830</bdi></a> <a href="https://wa.me/989188750830">واتساپ</a> · <a href="tel:+989122155299"><bdi>09122155299</bdi></a></p></div><img src="assets/site-qr.svg" width="96" height="96" alt="کد QR صفحه اصلی شرکت"></div></details></div></section><section id="contact">
@@ -542,9 +425,9 @@
         <h4 data-i18n="foot.links">دسترسی سریع</h4>
         <ul>
           <li><a href="#about"    data-i18n="nav.about">درباره ما</a></li>
-          <li><a href="#services" data-i18n="nav.services">خدمات</a></li>
-          <li><a href="#fields"   >حوزه فعالیت شرکت</a></li>
-          <li><a href="#invest"   data-i18n="nav.invest">فرصت‌های سرمایه‌گذاری</a></li>
+          <li><a href="trade/#services" data-i18n="nav.services">خدمات</a></li>
+          <li><a href="trade/#fields"   >حوزه فعالیت شرکت</a></li>
+          <li><a href="partnerships/#invest"   data-i18n="nav.invest">فرصت‌های سرمایه‌گذاری</a></li>
           <li><a href="#gallery"  data-i18n="nav.gallery">گالری تصاویر</a></li>
           <li><a href="forms/">درخواست‌ها و فرم‌ها</a></li><li><a href="forms/#services"    data-i18n="nav.order">پرسش دربارهٔ خدمات</a></li>
         </ul>
