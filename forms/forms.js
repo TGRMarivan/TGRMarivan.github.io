@@ -30,3 +30,75 @@ document.addEventListener('input',markEnteredValues);
 document.addEventListener('change',markEnteredValues);
 document.addEventListener('reset',()=>requestAnimationFrame(markEnteredValues));
 window.addEventListener('pageshow',markEnteredValues);
+
+const businessAreas = {
+  "vehicles": [
+    "خودرو و ماشین‌آلات",
+    "Vehicles & machinery",
+    "ئۆتۆمبێل و ئامێر",
+    "السيارات والآليات",
+    "Автомобили и техника"
+  ],
+  "industry": [
+    "صنایع و مواد اولیه",
+    "Industry & raw materials",
+    "پیشەسازی و مادەی خاو",
+    "الصناعة والمواد الأولية",
+    "Промышленность и сырьё"
+  ],
+  "appliances": [
+    "لوازم خانگی و تجهیزات",
+    "Home appliances & equipment",
+    "کەلوپەلی ماڵ و ئامێر",
+    "الأجهزة المنزلية والمعدات",
+    "Бытовая техника и оборудование"
+  ],
+  "consumer": [
+    "کالاهای اساسی و مصرفی",
+    "Essential & consumer goods",
+    "کاڵای بنەڕەتی و بەکاربەری",
+    "السلع الأساسية والاستهلاكية",
+    "Продовольствие и товары первой необходимости"
+  ],
+  "health": [
+    "تجهیزات پزشکی و سلامت",
+    "Medical & health",
+    "ئامێری پزیشکی و تەندروستی",
+    "المعدات الطبية والصحية",
+    "Медицина и здоровье"
+  ],
+  "construction": [
+    "ساختمان و عمران",
+    "Construction & infrastructure",
+    "بیناسازی و ئاوەدانی",
+    "البناء والإعمار",
+    "Строительство"
+  ],
+  "agriculture": [
+    "کشاورزی",
+    "Agriculture",
+    "کشتوکاڵ",
+    "الزراعة",
+    "Сельское хозяйство"
+  ],
+  "supply-chain": [
+    "تجارت و زنجیره تأمین",
+    "Trade & supply chain",
+    "بازرگانی و زنجیرەی دابین",
+    "التجارة وسلسلة التوريد",
+    "Торговля и цепочка поставок"
+  ]
+};
+const area = new URLSearchParams(location.search).get('area');
+if (Object.hasOwn(businessAreas, area)) {
+  const group = document.getElementById('or-group');
+  const translations = businessAreas[area];
+  function fillArea() {
+    if (group.value && !translations.includes(group.value)) return;
+    const language = ['fa', 'en', 'ku', 'ar', 'ru'].indexOf(window.autoLanguage);
+    group.value = translations[language] || translations[0];
+    markEnteredValues();
+  }
+  fillArea();
+  window.addEventListener('auto-language-change', fillArea);
+}

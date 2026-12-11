@@ -1774,7 +1774,7 @@ window.TGR_NEWS = [
     var division = document.body.dataset.division;
     document.title = division ? t(division) + ' | ' + t('brand.name') : t('meta.title');
     var md = $('meta[name="description"]');
-    if (md) md.setAttribute('content', t(({mediaHub:'mediaDesc',profileTitle:'profileDesc'})[division] || (division ? division + 'Text' : 'meta.desc')));
+    if (md) md.setAttribute('content', t(({'nav.fields':'fld.lead',mediaHub:'mediaDesc',profileTitle:'profileDesc'})[division] || (division ? division + 'Text' : 'meta.desc')));
 
     $$('.langs button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === code));
