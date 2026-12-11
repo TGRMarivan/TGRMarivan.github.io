@@ -12,6 +12,13 @@ window.TGR_I18N = {};
 
 /* ============================== فارسی ============================== */
 window.TGR_I18N.fa = {
+  "mediaHub": "پوسترها و گالری تصاویر",
+  "profileTitle": "معرفی شرکت",
+  "mediaDesc": "راهنمای تصویری واردات، خدمات پس از فروش و حوزه‌های فعالیت شرکت",
+  "profileDesc": "اطلاعات ثبتی، اهداف و اخبار شرکت تجارت گستر روژمان",
+  "adviceLine": "مشاوره واردات خودرو",
+  "officeLine": "تماس با شرکت",
+
   "formsLink": "درخواست‌ها و فرم‌ها", "guidesLink": "راهنماهای بازرگانی", "langLabel": "انتخاب زبان",
   "trade": "خدمات و تأمین کالا",
   "partnerships": "سرمایه‌گذاری و همکاری",
@@ -316,6 +323,13 @@ window.TGR_I18N.fa = {
 
 /* ============================== English ============================== */
 window.TGR_I18N.en = {
+  "mediaHub": "Posters and gallery",
+  "profileTitle": "Company profile",
+  "mediaDesc": "Import guides, after-sales support and business activities",
+  "profileDesc": "Registration, mission and company news",
+  "adviceLine": "Vehicle import consultation",
+  "officeLine": "Company phones",
+
   "formsLink": "Enquiries and forms", "guidesLink": "Trade guides", "langLabel": "Language",
   "trade": "Trade and sourcing",
   "partnerships": "Investment and partnerships",
@@ -620,6 +634,13 @@ window.TGR_I18N.en = {
 
 /* ============================== کوردی ============================== */
 window.TGR_I18N.ku = {
+  "mediaHub": "پۆستەر و گەلەری وێنە",
+  "profileTitle": "ناساندنی کۆمپانیا",
+  "mediaDesc": "ڕێنمای وێنەیی هاوردە و خزمەتگوزارییەکان",
+  "profileDesc": "تۆمار، ئامانج و هەواڵەکانی کۆمپانیا",
+  "adviceLine": "ڕاوێژکاری هاوردەی ئۆتۆمبێل",
+  "officeLine": "پەیوەندی بە کۆمپانیا",
+
   "formsLink": "داواکاری و فۆرمەکان", "guidesLink": "ڕێنمای بازرگانی", "langLabel": "زمان",
   "trade": "خزمەتگوزاری و دابینکردنی کاڵا",
   "partnerships": "وەبەرهێنان و هاوکاری",
@@ -924,6 +945,13 @@ window.TGR_I18N.ku = {
 
 /* ============================== العربية ============================== */
 window.TGR_I18N.ar = {
+  "mediaHub": "الملصقات ومعرض الصور",
+  "profileTitle": "نبذة عن الشركة",
+  "mediaDesc": "دليل الاستيراد وخدمات ما بعد البيع ومجالات العمل",
+  "profileDesc": "بيانات التسجيل والأهداف وأخبار الشركة",
+  "adviceLine": "استشارة لاستيراد السيارات",
+  "officeLine": "الاتصال بالشركة",
+
   "formsLink": "الطلبات والنماذج", "guidesLink": "أدلة التجارة", "langLabel": "اللغة",
   "trade": "الخدمات وتوريد السلع",
   "partnerships": "الاستثمار والشراكات",
@@ -1228,6 +1256,13 @@ window.TGR_I18N.ar = {
 
 /* ============================== Русский ============================== */
 window.TGR_I18N.ru = {
+  "mediaHub": "Плакаты и галерея",
+  "profileTitle": "О компании",
+  "mediaDesc": "Импорт, обслуживание и направления работы",
+  "profileDesc": "Регистрация, цели и новости компании",
+  "adviceLine": "Консультация по импорту автомобиля",
+  "officeLine": "Телефоны компании",
+
   "formsLink": "Запросы и формы", "guidesLink": "Торговые руководства", "langLabel": "Язык",
   "trade": "Торговля и снабжение",
   "partnerships": "Инвестиции и партнёрство",
@@ -1548,51 +1583,51 @@ window.TGR_I18N.ru = {
 
 /* ---------- تصاویر ثابت شرکت ---------- */
 window.TGR_GALLERY_FIXED = [
-  { src: 'assets/home/passenger-vehicles.jpg', cat: 'auto',
+  { src: '../assets/home/passenger-vehicles.jpg', cat: 'auto',
     cap: 'واردات ماشین‌های سواری و هیبریدی',
     alt: 'واردات ماشین‌های سواری و هیبریدی، تأمین قطعات یدکی و خدمات پس از فروش — تجارت گستر روژمان' },
 
-  { src: 'assets/home/heavy-machinery.jpg', cat: 'auto',
+  { src: '../assets/home/heavy-machinery.jpg', cat: 'auto',
     cap: 'ماشین سنگین، راهسازی و کشاورزی',
     alt: 'واردات ماشین‌آلات سنگین راهسازی و ماشین‌آلات کشاورزی از برندهای جهانی' },
 
-  { src: 'assets/home/health.jpg', cat: 'health',
+  { src: '../assets/home/health.jpg', cat: 'health',
     cap: 'محصولات دارویی و سلامت‌محور',
     alt: 'واردات، تأمین و توزیع محصولات دارویی، تجهیزات پزشکی و کالاهای سلامت‌محور' },
 
-  { src: 'assets/home/home-appliances.jpg', cat: 'home',
+  { src: '../assets/home/home-appliances.jpg', cat: 'home',
     cap: 'لوازم خانگی و تجهیزات الکترونیکی',
     alt: 'واردات لوازم خانگی و تجهیزات الکترونیکی از برترین برندهای جهانی' },
 
-  { src: 'assets/home/petrochemical.jpg', cat: 'industry',
+  { src: '../assets/home/petrochemical.jpg', cat: 'industry',
     cap: 'مواد اولیه پتروشیمی و پلیمری',
     alt: 'تأمین تخصصی مواد اولیه پتروشیمی و گریدهای پلیمری برای صنایع' },
 
-  { src: 'assets/home/construction.jpg', cat: 'build',
+  { src: '../assets/home/construction.jpg', cat: 'build',
     cap: 'مصالح پروژه‌های صنعتی و عمرانی',
     alt: 'تأمین مصالح ساختمانی و تجهیزات پروژه‌های صنعتی و عمرانی' },
 
-  { src: 'assets/home/food.jpg', cat: 'food',
+  { src: '../assets/home/food.jpg', cat: 'food',
     cap: 'کالاهای اساسی و مواد غذایی',
     alt: 'واردات و صادرات کالاهای اساسی و مواد غذایی' },
 
-  { src: 'assets/home/trading.jpg', cat: 'trade',
+  { src: '../assets/home/trading.jpg', cat: 'trade',
     cap: 'بازرگانی و واردات و صادرات کالای مجاز',
     alt: 'بازرگانی، واردات و صادرات انواع کالاهای مجاز با شبکه گسترده جهانی' },
 
-  { src: 'assets/home/customs.jpg', cat: 'trade',
+  { src: '../assets/home/customs.jpg', cat: 'trade',
     cap: 'ترانزیت، حق‌العمل‌کاری گمرکی و ترخیص',
     alt: 'خدمات ترانزیت کالا، حق‌العمل‌کاری گمرکی و ترخیص کالا' },
 
-  { src: 'assets/home/tenders.jpg', cat: 'invest',
+  { src: '../assets/home/tenders.jpg', cat: 'invest',
     cap: 'مناقصات و مزایدات دولتی و خصوصی',
     alt: 'شرکت در مناقصات و مزایدات دولتی و خصوصی و جذب سرمایه‌گذار' },
 
-  { src: 'assets/home/investment.jpg', cat: 'invest',
+  { src: '../assets/home/investment.jpg', cat: 'invest',
     cap: 'مشارکت و سرمایه‌گذاری در پروژه‌ها',
     alt: 'مشارکت و سرمایه‌گذاری در پروژه‌های تجاری، صنعتی و خدماتی' },
 
-  { src: 'assets/home/representation.jpg', cat: 'invest',
+  { src: '../assets/home/representation.jpg', cat: 'invest',
     cap: 'اخذ و اعطای نمایندگی',
     alt: 'اخذ و اعطای نمایندگی شرکت‌های داخلی و خارجی و ایجاد شعبه' }
 ];
@@ -1734,7 +1769,7 @@ window.TGR_NEWS = [
     var division = document.body.dataset.division;
     document.title = division ? t(division) + ' | ' + t('brand.name') : t('meta.title');
     var md = $('meta[name="description"]');
-    if (md) md.setAttribute('content', t(division ? division + 'Text' : 'meta.desc'));
+    if (md) md.setAttribute('content', t(({mediaHub:'mediaDesc',profileTitle:'profileDesc'})[division] || (division ? division + 'Text' : 'meta.desc')));
 
     $$('.langs button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === code));

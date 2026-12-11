@@ -234,3 +234,18 @@ footer .company-facts {background:transparent}
 }
 .reading-controls .section-menu nav {display:grid;gap:.3rem;margin-block-start:.4rem}
 .reading-controls .section-menu nav a,.reading-controls summary {padding:.45rem .8rem;min-height:44px}
+
+.reading-brand {display:flex;align-items:center;gap:.65rem;flex-basis:100%;font-size:clamp(1.05rem,3vw,1.45rem);font-weight:800;color:#0c203b;text-decoration:none}
+.reading-brand img {border-radius:50%}
+.phone-directory {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;
+  width:min(100%,70rem);margin:1rem auto 0;padding:1.2rem .75rem;
+  border-top:1px solid #476079;text-align:center;
+}
+.phone-directory > div {display:flex;flex-wrap:wrap;justify-content:center;align-content:start;gap:.25rem .8rem}
+footer .phone-directory strong {flex-basis:100%;color:#f0d7a8;font-size:.95rem}
+footer .phone-directory a {display:inline-flex;align-items:center;min-height:44px;font:550 1rem/1.5 Vazirmatn,sans-serif;letter-spacing:.03em;text-decoration:underline;text-underline-offset:.35em}
+@media(max-width:850px) {
+  .phone-directory {grid-template-columns:1fr;gap:.5rem}
+  .phone-directory > div+div {border-top:1px solid #476079;padding-top:.7rem}
+}

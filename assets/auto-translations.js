@@ -907,3 +907,6 @@ Object.assign(window.autoTranslations, {
     "Инвестиции и партнёрство"
   ]
 });
+window.autoTranslations["پوسترها و گالری تصاویر"] = ["پۆستەر و گەلەری وێنە", "الملصقات ومعرض الصور", "Posters and gallery", "Плакаты и галерея"];
+window.autoTranslations["معرفی شرکت"] = ["ناساندنی کۆمپانیا", "نبذة عن الشركة", "Company profile", "О компании"];
+window.autoTranslations["تماس با شرکت"] = ["پەیوەندی بە کۆمپانیا", "الاتصال بالشركة", "Company phones", "Телефоны компании"];
