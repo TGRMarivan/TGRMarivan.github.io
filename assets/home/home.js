@@ -61,7 +61,7 @@ window.TGR_I18N.fa = {
   'nav.home': 'صفحه اصلی',
   'nav.about': 'درباره ما',
   'nav.services': 'خدمات',
-  'nav.fields': 'حوزه فعالیت',
+  'nav.fields': 'حوزه فعالیت شرکت',
   'nav.projects': 'پروژه‌ها',
   'nav.invest': 'فرصت‌های سرمایه‌گذاری',
   'nav.agency': 'نمایندگی‌ها',
