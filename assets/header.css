@@ -206,3 +206,7 @@ body :is(button,summary,a) {transition:background-color .15s,color .15s,border-c
   html {scroll-behavior:auto}
   *,*::before,*::after {animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
+.quote-freshness {display:flex;align-items:baseline;flex-wrap:wrap;gap:.2rem .65rem;color:var(--muted);font-size:.85rem}
+.quote-freshness[hidden],.quote-freshness [hidden] {display:none}
+#individualQuoteTimes {display:flex;flex-wrap:wrap;gap:.2rem 1rem}
+#individualQuoteTimes small {margin-inline-start:.35rem;font:inherit}

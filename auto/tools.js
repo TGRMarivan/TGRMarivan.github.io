@@ -10,7 +10,15 @@
   let quotes = {};
   let busy = false;
   function showQuotes() {
-    for (const [key, quote] of Object.entries(quotes)) {
+    if (!refresh) return;
+    const displayedTimes = [];
+    for (const key of ['usd','eur','iqd']) {
+      const quote = quotes[key];
+      if (!quote) {
+        document.getElementById(key).textContent = '—';
+        document.getElementById(key+'Time').textContent = '—';
+        continue;
+      }
       const field = document.getElementById(key);
       if (!field) continue;
       const unit = document.createElement('span');
@@ -18,8 +26,16 @@
       unit.textContent = ' ' + text('ریال');
       field.replaceChildren(format(quote.price), unit);
       const time = new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'short', timeStyle:'short', timeZone:'Asia/Tehran'}).format(new Date(quote.timestamp));
-      document.getElementById(key+'Time').textContent = time + (quote.stale || Date.now()-Date.parse(quote.timestamp)>3600000 ? ' · '+text('آخرین نرخ ثبت‌شده') : '');
+      const caption = time + (quote.stale || Date.now()-Date.parse(quote.timestamp)>3600000 ? ' · '+text('آخرین نرخ ثبت‌شده') : '');
+      document.getElementById(key+'Time').textContent = caption;
+      displayedTimes.push(caption);
     }
+    const shared = displayedTimes.length === 3 && new Set(displayedTimes).size === 1;
+    document.querySelector('.quote-freshness').hidden = !displayedTimes.length;
+    const common = document.getElementById('commonQuoteTime');
+    common.hidden = !shared;
+    common.textContent = shared ? displayedTimes[0] : '';
+    document.getElementById('individualQuoteTimes').hidden = shared;
   }
   async function load() {
     if (busy) return;
@@ -32,14 +48,16 @@
       if (!response.ok) throw Error();
       const {data} = await response.json();
       const rates = data.categories.currency;
+      const next = {};
       let found = 0;
       for (const key of ['usd','eur','iqd']) {
         const q = rates.find(row => row.symbol === key.toUpperCase()+'_IRR_FREE' && row.market==='iran_free');
         if (!q || !['IRT','IRR'].includes(q.currency) || !(q.unit_size>0) || !(q.price>0) || !Number.isFinite(Date.parse(q.timestamp))) continue;
-        quotes[key] = {price:q.price*(q.currency==='IRT'?10:1)/q.unit_size,timestamp:q.timestamp,stale:q.stale};
+        next[key] = {price:q.price*(q.currency==='IRT'?10:1)/q.unit_size,timestamp:q.timestamp,stale:q.stale};
         found++;
       }
       if (!found) throw Error();
+      quotes = next;
       showQuotes();
       if (quotes.usd && box && !box.dataset.edited) box.elements.usdRate.value = String(quotes.usd.price);
       if (status) status.textContent = text(found===3 ? 'زمان نمایش، زمان اعلام منبع است. بررسی خودکار هر یک دقیقه انجام می‌شود.' : 'برخی نرخ‌ها هنوز از منبع دریافت نشده‌اند.');
