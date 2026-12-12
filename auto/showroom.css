@@ -151,3 +151,9 @@ html[dir="ltr"] select { background-position: right 18px center, right 13px cent
 .plate-body select{display:block;background:white;width:100%;font:inherit;padding:.45rem;border:1px solid #acbdca;color:#0c203b;border-radius:.5rem}
 .plate-body output:not(:empty){display:block;background:#edf4f8;border-inline-start:3px solid #b89446;padding:1rem;margin-block:1rem}
 @media(max-width:550px){.plate-grid{grid-template-columns:1fr;gap:.45rem}.plate-body{padding:.5rem}}
+
+/* Match the two selection controls and the three reading links on the imports page. */
+.selection-tools #brands { padding-bottom:0; }
+.vehicle-flow > .library-links > a { min-height:50px; padding:.7rem 1rem; line-height:1.55; }
+.vehicle-flow > .library-links > a > b { line-height:1; }
+.vehicle-flow > .library-links > a > svg { width:1.35rem; height:1.35rem; }
