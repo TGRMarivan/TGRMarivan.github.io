@@ -1,9 +1,20 @@
-function routeLegacyForm() {
-  if (!['#request','#calculator'].includes(location.hash)) return;
-  const target = new URL('../forms/',location.href);
+const movedSections = {
+  "process": "guide/",
+  "posters": "guide/",
+  "services": "guide/",
+  "conditions": "guide/",
+  "intro": "guide/",
+  "magazine": "magazine/",
+  "request": "../forms/",
+  "calculator": "../forms/"
+};
+function routeLegacySection() {
+  const path = movedSections[location.hash.slice(1)];
+  if (typeof path !== 'string') return;
+  const target = new URL(path,location.href);
   target.search = location.search;
   target.hash = location.hash;
   location.replace(target);
 }
-routeLegacyForm();
-window.addEventListener('hashchange', routeLegacyForm);
+routeLegacySection();
+window.addEventListener('hashchange', routeLegacySection);
