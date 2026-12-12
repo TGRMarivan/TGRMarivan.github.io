@@ -913,3 +913,5 @@ window.autoTranslations["حوزه فعالیت شرکت"] = ["بوارەکانی
 window.autoTranslations["تأمین قطعات یدکی در دست توسعه است."] = ["دابینکردنی پارچەی یەدەگ لە قۆناغی گەشەپێدانە.", "توفير قطع الغيار قيد التطوير.", "Spare parts sourcing is under development.", "Поставка запчастей находится в разработке."];
 window.autoTranslations["در برنامهٔ واردات"] = ["لە پلانی هاوردەکردندا", "ضمن خطة الاستيراد", "Planned imports", "Планы по импорту"];
 window.autoTranslations["گوشی موبایل، پارچه و لوازم خانگی ال‌جی و سامسونگ"] = ["مۆبایل، قوماش و کەلوپەلی ماڵی LG و Samsung", "الهواتف المحمولة والأقمشة والأجهزة المنزلية من إل جي وسامسونج", "Mobile phones, fabrics and LG and Samsung home appliances", "Мобильные телефоны, ткани и бытовая техника LG и Samsung"];
+window.autoTranslations["سهامی خاص"] = ["هاوبەشی تایبەت", "مساهمة خاصة", "Private joint-stock company", "Закрытое акционерное общество"];
+window.autoTranslations["اطلاعات شرکت"] = ["زانیاریی کۆمپانیا","بيانات الشركة","Company details","Сведения о компании"];
