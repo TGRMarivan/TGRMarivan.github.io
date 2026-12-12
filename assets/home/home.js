@@ -1737,7 +1737,7 @@ window.TGR_NEWS = [
         var p = n.parentNode;
         while (p && p !== root) {
           var tag = p.nodeName;
-          if (p.classList?.contains('cp') || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TITLE' ||
+          if (tag === 'SCRIPT' || tag === 'STYLE' || tag === 'TITLE' ||
               (p.classList && p.classList.contains('tgr-mark'))) return NodeFilter.FILTER_REJECT;
           p = p.parentNode;
         }
