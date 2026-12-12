@@ -1,0 +1,75 @@
+body .trade-utility,body .trade-utility .utility-inner{background:#081e38;border:0;border-radius:0;color:white;padding-block:0}
+.trade-clock{color:white}
+.trade-clock .calendar-switch,.trade-header .lang-picker summary{background:#0b2643;color:white;border:1px solid #ffffff80}
+.trade-header .lang-picker summary:hover,.trade-clock .calendar-switch:hover{background:#214363;color:white}
+.trade-header .identity-stack{display:flex;width:100%;align-items:center;justify-content:space-between}
+.trade-header .topbar :is(.brand,.identity){width:auto}
+.trade-header .topbar :is(.brand,.identity) img{border-radius:50%;border:0;outline:none;box-shadow:none;padding:0;background:none;clip-path:circle(49%);width:clamp(50px,6vw,80px)}
+.trade-header .topbar :is(.brand .btxt,.identity>span){background:none;padding:0;text-shadow:0 2px 6px #000}
+.trade-header .topbar :is(small,.bsub){display:none}
+.trade-header .topbar .legal-kind{display:block;color:#ffedc5;font-size:.78em}
+.trade-header .topbar{background:linear-gradient(90deg,#051b35b0,transparent 37%,#051b35ed 87%)}
+.trade-header .lang-picker .langs{right:auto;left:0}
+.trade-header :is(.mast,.nav){background:#fff;box-shadow:0 3px 14px #0c203b12}
+.trade-header :is(.mast,.nav)>.wrap{min-height:54px;padding-block:5px}
+.trade-header :is(.nav-toggle,.section-menu summary){background:transparent;border-color:transparent;color:#0c203b}
+.trade-header :is(.mast,.nav) .desktop-paths{background:none;gap:clamp(10px,2vw,32px)}
+.trade-header .desktop-paths :is(a,summary){background:white;border:0;color:#0c203b;font-weight:650;cursor:pointer;padding:.55rem .65rem;text-decoration:none}
+.trade-header .desktop-paths :is(a,summary):hover{background:#edf4f8;color:#112a45}
+.branch{position:relative}
+.branch>div{position:absolute;top:110%;right:0;width:235px;box-shadow:0 10px 24px #081e3822;background:white;padding:.5rem;border-radius:.6rem;z-index:1}
+.trade-header .branch>div a{display:block}
+#home{padding:0;background:#faf9f6}
+body #home .hero-grid{display:flex;position:relative;align-items:center;min-height:clamp(330px,32vw,508px);max-width:1640px;width:100%;isolation:isolate;direction:rtl}
+#home .hero-copy{width:42%;padding:2rem 3% 2rem 0;text-align:right}
+#home h1{font-size:clamp(2rem,4.6vw,4.7rem);line-height:1.32;font-family:Vazirmatn,Tahoma,sans-serif;font-weight:900;color:#0c203b;margin:0}
+#home h1 span{color:#98701e}
+#home .hero-copy p{font-size:clamp(1rem,1.48vw,1.4rem);line-height:1.95;margin-block:1rem}
+#home .slider{position:absolute;left:0;top:0;width:66%;height:100%;border:0;border-radius:0;box-shadow:none;background:transparent;z-index:-1}
+#home .slides{height:100%;aspect-ratio:auto;mask-image:linear-gradient(to right,#000 65%,transparent 100%)}
+#home .slide:first-child img{object-fit:cover}
+#home .slide:not(:first-child) img{width:80%;margin-right:auto;display:block;background:transparent}
+#home .slider:has(.slide:not(:first-child).is-active) .slides{mask-image:none}
+#home .slider :is(.dots,.slider-btn){position:absolute;bottom:8px;background:#ffffffed;border-radius:2rem}
+#home .slider .dots{left:44%;right:auto;transform:translateX(-50%);width:max-content;padding-inline:12px}
+#home .slider .prev{right:22%}
+#home .slideshow-pause{left:12px;right:auto}
+#home .hero-actions a{font-size:.92rem;padding:.55rem .88rem}
+#home .hero-actions [data-ui]{background:#0c203b;color:white;border-radius:.5rem;text-decoration:none}
+#home .hero-actions :is(.primary-route,.secondary-route){background:transparent;color:#18324b;border:0;padding:.3rem;font-weight:600;text-decoration:underline;text-underline-offset:5px}
+.sectors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.6vw,28px);margin-block:1.6rem}
+.sectors a{overflow:hidden;background:white;display:grid;grid-template-columns:auto 1fr;align-items:center;text-align:center;border-radius:10px;color:#0c203b;text-decoration:none;box-shadow:0 5px 16px #0e254216;transition:box-shadow .2s}
+.sectors a:hover{box-shadow:0 7px 22px #0e254237}
+.sectors img{grid-column:1/-1;width:100%;height:auto}
+.sectors svg{width:1.55rem;height:1.55rem;color:#986a18;grid-area:2/1;margin-inline-start:1rem}
+.sectors strong{padding:.75rem .45rem;font-size:clamp(.85rem,1.5vw,1.22rem)}
+#company-media .film-wrap{align-items:center;grid-template-columns:1fr 1.25fr}
+#company-media .profile{grid-area:1/1}
+.profile p{line-height:2}
+.profile .resource-links{display:flex;flex-wrap:wrap;gap:.45rem}
+.profile .resource-links a{font-size:.88rem;padding:.45rem}
+html[dir=ltr] #home .hero-copy{direction:ltr;text-align:left}
+@media(max-width:760px){
+.trade-header .topbar .wrap{padding-block:8px}
+.trade-header .topbar :is(.wordmark,.identity>span){font-size:clamp(.76rem,3.55vw,1rem)}
+.trade-header .lang-picker summary{font-size:.74rem;white-space:nowrap;padding:.45rem}
+.trade-header .identity-stack{gap:4px}
+.trade-header .topbar :is(.brand,.identity) img{width:45px}
+body #home .hero-grid{flex-direction:column;min-height:0}
+#home .hero-copy{width:100%;padding:1.1rem 4%}
+#home .hero-copy p{margin-block:.45rem;max-width:none;font-size:.93rem}
+#home .slider{position:relative;order:-1;width:100%;height:auto;z-index:0}
+#home .slides{mask-image:none;aspect-ratio:2;height:auto}
+#home .slide:not(:first-child) img{width:100%}
+#home .slider .prev{right:8px}
+#home .slider .dots{left:50%}
+.sectors{grid-template-columns:1fr 1fr;margin-block:.8rem}
+.sectors svg{margin-inline-start:.5rem;width:1.18rem}
+#company-media .film-wrap{grid-template-columns:1fr}
+}
+body .trade-header .topbar :is(.brand .bsub,.identity small){display:none}
+body .trade-header .desktop-paths details.branch>summary,body .trade-header .nav .nav-toggle{background:white;border-color:transparent;color:#0c203b}
+body .trade-header .desktop-paths details.branch>summary:hover,body .trade-header .nav .nav-toggle:hover{background:#edf4f8}
+body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;max-width:1640px}
+#home .hero-actions [data-ui]:hover{background:#245272}
+@media(max-width:760px){#home .hero-actions{gap:.4rem}#home .hero-actions a{font-size:.8rem}#home .hero-actions [data-ui]{padding:.5rem}}
