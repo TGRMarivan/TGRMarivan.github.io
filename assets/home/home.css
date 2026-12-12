@@ -625,3 +625,7 @@ html[dir="ltr"] .nav .wrap {flex-direction:row-reverse}
 .field-request {display:inline-flex;align-items:center;min-height:44px;font-weight:650;color:#23465c;text-decoration:underline;text-underline-offset:.35em}
 .field-request:hover {color:#81591d}
 .focus-areas .guide,.area-entry {margin-block:1.5rem}
+
+#import-plans {scroll-margin-block-start:1rem}
+#import-plans:target {border-inline-start-color:#81591d;background:#e6eff6}
+#import-plans strong {display:block;font-size:1.12rem}
