@@ -58,3 +58,24 @@
  #plates .plate-contact a{width:100%}
 }
 @media(prefers-reduced-motion:reduce){#plates .plate-topic summary,#plates .plate-topic summary::after{transition:none}}
+
+#choose .choice-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.55rem}
+#choose button{font:inherit;font-weight:650;cursor:pointer;min-height:44px;padding:.45rem 1rem;border-radius:.5rem;border:1px solid #acc1ce;background:white;color:#21445e}
+#choose button[type=submit]{background:#214862;color:#fff;border-color:#214862}
+#choose button:hover{background:#edf4f8}
+#choose button[type=submit]:hover{background:#112e49}
+#choose output:not(:empty){border-inline-start:4px solid #315f7b;border-radius:.5rem;margin:0;padding:.85rem 1rem;line-height:1.9;background:#edf5fa;color:#233e51}
+#choose output strong{display:block;font-size:1.075rem;line-height:1.65;margin:0 0 .35rem}
+#choose output.choice-error{color:#862b22;background:#fff5f1;border-color:#a03c32}
+#choose select[aria-invalid=true]{border-color:#a03c32}
+#choose :is(select,button,output):focus-visible{outline:2px solid #28577b;outline-offset:3px}
+@media(max-width:600px){#choose select{font-size:1rem}#choose button{flex:1 1 auto;padding-inline:.65rem}}
+#plates #choose{scroll-margin-block-start:-10px}
+#plates .plate-contact{gap:.65rem;flex-wrap:wrap}
+#plates .plate-contact .choice-cars[hidden]{display:none}
+#plates .plate-contact .choice-cars{border:1px solid #acc1ce;background:#edf5fa;color:#173c56}
+#plates .plate-contact .choice-cars:hover{background:#dcebf4}
+@media(max-width:600px){
+ #plates .plate-contact{padding:.75rem .9rem}
+ #plates .plate-contact a{flex:1 1 8rem;padding:.45rem .25rem;font-size:.86rem;text-align:center;gap:.25rem;line-height:1.55}
+}
