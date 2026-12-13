@@ -6,7 +6,23 @@
   const fields = [...form.querySelectorAll('select')];
   const output = form.querySelector('output');
   const text = s => window.autoText ? window.autoText(s) : s;
-  let validating = false;
+  const submit = form.querySelector('[type=submit]');
+  const edit = form.querySelector('.edit-choice');
+  const next = form.querySelector('.next-choice');
+  let step = 'questions';
+
+  function setStep(finished) {
+    for (const field of fields) field.closest('label').hidden = finished;
+    submit.hidden = finished;
+    edit.hidden = next.hidden = !finished;
+    form.classList.toggle('showing-result', finished);
+  }
+
+  function goTo(element) {
+    element.focus({preventScroll: true});
+    panel.scrollIntoView({block:'start', behavior:'instant'});
+    reveal(element);
+  }
 
   function reveal(element) {
     requestAnimationFrame(() => {
@@ -22,19 +38,22 @@
     });
   }
 
-  function show() {
+  function render() {
     const missing = fields.find(field => !field.value);
-    cars.hidden = !panel.open || Boolean(missing);
-    fields.forEach(field => {
-      if (validating && !field.value) field.setAttribute('aria-invalid', 'true');
+    if (step === 'result' && missing) step = 'questions';
+    if (step === 'error' && !missing) step = 'questions';
+    const finished = step === 'result';
+    setStep(finished);
+    cars.hidden = !panel.open || !finished;
+    for (const field of fields) {
+      if (step === 'error' && !field.value) field.setAttribute('aria-invalid', 'true');
       else field.removeAttribute('aria-invalid');
-    });
-    output.classList.toggle('choice-error', Boolean(validating && missing));
-    if (missing) {
-      output.textContent = validating ? text('لطفاً به هر سه سؤال پاسخ دهید.') : '';
-      return missing;
     }
-    validating = false;
+    output.classList.toggle('choice-error', step === 'error');
+    if (!finished) {
+      output.textContent = step === 'error' ? text('لطفاً به هر سه سؤال پاسخ دهید.') : '';
+      return;
+    }
     const [where, trips, resale] = fields.map(field => field.value);
     const national = where === '14' || trips === '17' || resale === '19';
     const reason = where === '14' ? 'بیشتر رانندگی شما خارج از منطقه است.'
@@ -50,28 +69,29 @@
   }
 
   panel.addEventListener('toggle', () => {
-    show();
+    render();
     if (panel.open && location.hash !== '#choose') reveal(panel);
   });
   form.addEventListener('change', () => {
-    if (!show()) reveal(output);
+    if (step === 'result') step = 'questions';
+    render();
   });
   form.addEventListener('submit', event => {
     event.preventDefault();
-    validating = true;
-    const target = show() || output;
-    target.focus({preventScroll: true});
-    reveal(target);
+    const missing = fields.find(field => !field.value);
+    step = missing ? 'error' : 'result';
+    render();
+    goTo(missing || output);
   });
-  form.addEventListener('reset', () => {
-    validating = false;
-    queueMicrotask(() => {
-      show();
-      fields[0].focus({preventScroll: true});
-      reveal(fields[0]);
-    });
-  });
-  window.addEventListener('auto-language-change', show);
-  window.addEventListener('pageshow', show);
-  show();
+  function returnToQuestions() {
+    step = 'questions';
+    render();
+    goTo(fields[0]);
+  }
+  edit.addEventListener('click', returnToQuestions);
+  // Clear the recommendation immediately, even before native reset clears the selects.
+  form.addEventListener('reset', returnToQuestions);
+  window.addEventListener('auto-language-change', render);
+  window.addEventListener('pageshow', render);
+  render();
 })();

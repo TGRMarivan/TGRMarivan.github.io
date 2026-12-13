@@ -79,3 +79,11 @@
  #plates .plate-contact{padding:.75rem .9rem}
  #plates .plate-contact a{flex:1 1 8rem;padding:.45rem .25rem;font-size:.86rem;text-align:center;gap:.25rem;line-height:1.55}
 }
+#choose .showing-result output{order:-2;font-size:1rem}
+#choose .showing-result output strong{font-size:1.18rem;margin-block-end:.6rem}
+#choose .next-choice{order:-1;grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.65rem;background:#1b415d;color:#fff;padding:.65rem 1rem;min-height:48px;border-radius:.55rem;font-weight:700}
+#choose .next-choice:hover{background:#102e47;text-decoration:none}
+#choose .next-choice b{font-size:1.35rem}
+[dir=ltr] #choose .next-choice b{transform:rotate(180deg)}
+#choose .showing-result button{flex:1}
+#choose .choice-error{order:-1}
