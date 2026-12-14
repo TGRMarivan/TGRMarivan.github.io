@@ -74,3 +74,26 @@ html[dir=ltr] #home .slide.slide--poster .poster-open::after {right:auto;left:4p
   #home .slide.slide--poster .poster-open::after {right:55px;left:auto;bottom:-33px}
   html[dir=ltr] #home .slide.slide--poster .poster-open::after {left:55px;right:auto}
 }
+
+/* Refine the stretched edge into a natural, soft photographic transition.
+   Apply the softness only to the extended background, never the main art. */
+#home .slide.slide--poster {
+  --art-width:86%;--edge-width:16%;--fade-start:85%;
+}
+#home .slide.slide--poster::before {
+  background-size:650% 100%;
+  filter:blur(9px);
+  opacity:.88;
+}
+html:not([dir=ltr]) #home .slide:is(:nth-child(3),:nth-child(7)){
+  --art-width:100%;--fade-start:74%;--edge-width:0%;
+}
+@media(max-width:760px){
+  #home .slide.slide--poster,html[dir=ltr] #home .slide.slide--poster{
+    --art-width:94%;--edge-width:8%;--fade-start:93%;
+  }
+  #home .slide.slide--poster::before {background-size:1400% 100%;filter:blur(5px)}
+  html:not([dir=ltr]) #home .slide:is(:nth-child(3),:nth-child(7)){
+    --art-width:100%;--fade-start:84%;--edge-width:0%;
+  }
+}
