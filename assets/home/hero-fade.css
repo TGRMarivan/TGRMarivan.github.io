@@ -117,7 +117,7 @@ html[dir=ltr] #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-chi
 @media(max-width:760px) {
   #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)),
   html[dir=ltr] #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)) {
-    --art-width:94%;--edge-width:6%;
+    --art-width:90%;--edge-width:10%;
   }
   #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6))::before {
     background-size:1400% 100%;filter:blur(3px);
