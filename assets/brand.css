@@ -155,3 +155,11 @@ html[dir=ltr] #home .slider:has(.slide--poster.is-active) .slideshow-pause{left:
  html[dir=ltr] #home .slider:has(.slide--poster.is-active) .slideshow-pause{right:55px;left:auto}
  #home .slide.slide--poster .poster-open{inset-block-end:2.65rem;padding-bottom:1.75rem}
 }
+
+/* Allocate the full mobile artwork area to the unmodified poster.
+   Keep the zoom affordance in the controls row rather than on the image. */
+@media(max-width:760px){
+ #home .slide.slide--poster .poster-open{padding-bottom:0}
+ #home .slide.slide--poster .poster-open::after{bottom:-2.25rem;left:auto;right:55px;pointer-events:auto}
+ html[dir=ltr] #home .slide.slide--poster .poster-open::after{left:55px;right:auto}
+}
