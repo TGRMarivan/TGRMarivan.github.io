@@ -1,0 +1,9 @@
+/* Width only: never select the approved first and second slides. */
+@media(min-width:761px){
+  #home .slide:nth-child(n+3) img{
+    width:var(--tgr-poster-width,96%);
+    height:100%;
+    margin:0 auto 0 0;
+    object-fit:fill;
+  }
+}
