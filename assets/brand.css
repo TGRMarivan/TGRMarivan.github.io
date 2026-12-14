@@ -88,3 +88,33 @@ body .trade-header .desktop-paths details.branch>summary:hover,body .trade-heade
 body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;max-width:1640px}
 #home .hero-actions [data-ui]:hover{background:#245272}
 @media(max-width:760px){#home .hero-actions{gap:.4rem}#home .hero-actions a{font-size:.8rem}#home .hero-actions [data-ui]{padding:.5rem}}
+
+/* TGR visual system: retain the approved hero composition; adapt controls
+   to reading direction and preserve complete information artwork. */
+#home .slider-btn{touch-action:manipulation}
+#home .slider-btn:focus-visible,#home .dots button:focus-visible,#home .slideshow-pause:focus-visible{outline:2px solid #98701e;outline-offset:3px}
+#home .slide.slide--poster .poster-open{inset-block-end:3rem}
+html[dir=ltr] #home .slider .prev{left:14px;right:auto}
+html[dir=ltr] #home .slider .next{right:22%;left:auto}
+.division-hero .tgr-visual-frame{display:grid;place-items:center;min-width:0;background:linear-gradient(120deg,#f3f1ea,#faf9f6);border-radius:.7rem;overflow:hidden;padding:.25rem;cursor:zoom-in}
+.division-hero .tgr-visual-frame img{display:block;width:100%;height:auto;max-height:21rem;object-fit:contain;mask-image:none}
+.division-hero .tgr-visual-frame:focus-visible{outline:2px solid #98701e;outline-offset:3px}
+@media(max-width:760px){
+#home .slide.slide--poster .poster-open{inset-block-end:2.5rem}
+html[dir=ltr] #home .slider .next{right:8px;left:auto}
+html[dir=ltr] #home .slider .prev{left:8px;right:auto}
+#home .slider .dots{gap:6px;padding-inline:8px}
+}
+@media(max-width:680px){.division-hero .tgr-visual-frame img{max-height:none}}
+/* Native modal, with original-image fallback and optional actual-size reading. */
+.tgr-poster-dialog{border:1px solid #d5c7a6;border-radius:.75rem;padding:0;width:min(94vw,1200px);max-width:94vw;max-height:92vh;background:#faf9f6;color:#0c203b;overflow:hidden}
+.tgr-poster-dialog[open]{display:flex;flex-direction:column}
+.tgr-poster-dialog::backdrop{background:rgb(8 23 41 / 78%)}
+.tgr-poster-toolbar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding:.65rem;background:#fff;border-bottom:1px solid #e0d9c9}
+.tgr-poster-toolbar button,.tgr-poster-toolbar a{font:inherit;font-size:.85rem;line-height:1.5;color:#0c203b;background:#f4f3ef;border:1px solid #d5c7a6;border-radius:.35rem;padding:.45rem .7rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.tgr-poster-toolbar .tgr-poster-close{margin-inline-start:auto}
+.tgr-poster-toolbar :is(button,a):focus-visible{outline:2px solid #98701e;outline-offset:2px}
+.tgr-poster-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:.65rem;text-align:center;direction:ltr}
+.tgr-poster-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;object-fit:contain;margin:auto}
+.tgr-poster-scroll.is-zoomed img{max-width:none;max-height:none;width:auto;height:auto;margin:0}
+.tgr-poster-caption{font-size:.9rem;line-height:1.6;padding:.5rem .75rem;margin:0;text-align:start}

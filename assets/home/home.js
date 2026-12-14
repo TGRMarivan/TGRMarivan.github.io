@@ -1924,7 +1924,7 @@ window.TGR_NEWS = [
     });
     function start() {
       stop();
-      if (paused || hovered || focused || touching || document.hidden || motion.matches) return;
+      if (paused || hovered || focused || touching || document.hidden || motion.matches || document.querySelector('.tgr-poster-dialog[open]')) return;
       timer = setTimeout(function () { next(); start(); }, slides[idx].classList.contains('slide--poster') ? POSTER_DELAY : DELAY);
     }
     function stop() { if (timer) { clearTimeout(timer); timer = null; } }
@@ -1934,6 +1934,15 @@ window.TGR_NEWS = [
     $('.slider-btn.prev').addEventListener('click', function () { prev(); restart(); });
 
     var slider = $('.slider');
+    function direction() {
+      var rtl = document.documentElement.dir === 'rtl';
+      $('.slider-btn.prev').textContent = rtl ? '›' : '‹';
+      $('.slider-btn.next').textContent = rtl ? '‹' : '›';
+    }
+    new MutationObserver(direction).observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+    direction();
+    window.addEventListener('tgr-poster-open', stop);
+    window.addEventListener('tgr-poster-close', start);
     slider.addEventListener('mouseenter', function () { hovered = true; stop(); });
     slider.addEventListener('mouseleave', function () { hovered = false; start(); });
     slider.addEventListener('focusin', function () { focused = true; stop(); });
@@ -1948,13 +1957,16 @@ window.TGR_NEWS = [
     slider.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 45) { (dx < 0) ? next() : prev(); }
+      if (Math.abs(dx) > 45) { (dx < 0) === (document.documentElement.dir !== 'rtl') ? next() : prev(); }
       x0 = null; touching = false; start();
     });
     slider.addEventListener('touchcancel', function () { x0 = null; touching = false; start(); });
     slider.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft')  { next(); restart(); }
-      if (e.key === 'ArrowRight') { prev(); restart(); }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var rtl = document.documentElement.dir === 'rtl';
+      (e.key === 'ArrowLeft') === rtl ? next() : prev();
+      restart();
     });
 
     go(0); start();
