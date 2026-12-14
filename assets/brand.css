@@ -73,3 +73,12 @@ body .trade-header .desktop-paths details.branch>summary:hover,body .trade-heade
 body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;max-width:1640px}
 #home .hero-actions [data-ui]:hover{background:#245272}
 @media(max-width:760px){#home .hero-actions{gap:.4rem}#home .hero-actions a{font-size:.8rem}#home .hero-actions [data-ui]{padding:.5rem}}
+
+/* Shared masthead breathing room; utility flags, logos and navigation unchanged. */
+.trade-header .topbar > .wrap{padding-block:calc(12px + clamp(7px,.6vw,10.4px));align-items:center}
+@media (max-width:1100px) and (hover:none) and (pointer:coarse){
+  .trade-header .topbar > .wrap{padding-block:16px}
+}
+@media (max-width:760px){
+  .trade-header .topbar > .wrap{padding-block:11px}
+}
