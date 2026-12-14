@@ -69,9 +69,19 @@ jobs:
                   await page.waitForTimeout(150);
                   await page.locator('#home .slide.is-active img').evaluate(img=>img.decode().catch(()=>{}));
                   if(i>=3 && i<=5){
-                    const styles=await page.locator('#home .slide.is-active').evaluate(el=>({slideMask:getComputedStyle(el).maskImage,imageMask:getComputedStyle(el.querySelector('img')).maskImage,imageFilter:getComputedStyle(el.querySelector('img')).filter,edgeMask:getComputedStyle(el,'::before').maskImage}));
-                    console.log('CLEAR_POSTER',viewport.width,i,JSON.stringify(styles));
-                    if(styles.slideMask!=='none'||styles.imageMask!=='none'||styles.imageFilter!=='none'||styles.edgeMask==='none')issues.push('Poster clarity failed '+JSON.stringify(styles));
+                    await page.locator('#home .slide.is-active canvas[data-edge="continuous"]').waitFor({state:'visible',timeout:5000});
+                    const styles=await page.locator('#home .slide.is-active').evaluate(el=>{
+                      const img=el.querySelector('img'),canvas=el.querySelector('canvas'),ctx=canvas.getContext('2d');
+                      const w=canvas.width,h=canvas.height,art=Math.round(el.querySelector('.poster-open').getBoundingClientRect().width*w/el.getBoundingClientRect().width);
+                      const rtl=document.documentElement.dir!=='ltr',seam=rtl?art:w-art;
+                      const px=ctx.getImageData(seam-1,0,2,h).data;
+                      let max=0;for(let p=0;p<px.length;p+=8)for(let k=0;k<4;k++)max=Math.max(max,Math.abs(px[p+k]-px[p+4+k]));
+                      const outer=ctx.getImageData(rtl?w-1:0,0,1,h).data;
+                      let alpha=0;for(let p=3;p<outer.length;p+=4)alpha=Math.max(alpha,outer[p]);
+                      return {slideMask:getComputedStyle(el).maskImage,imageMask:getComputedStyle(img).maskImage,imageFilter:getComputedStyle(img).filter,oldStrip:getComputedStyle(el,'::before').display,seamDifference:max,outerAlpha:alpha};
+                    });
+                    console.log('CONTINUOUS_POSTER',viewport.width,i,JSON.stringify(styles));
+                    if(styles.slideMask!=='none'||styles.imageMask!=='none'||styles.imageFilter!=='none'||styles.oldStrip!=='none'||styles.seamDifference>1||styles.outerAlpha!==0)issues.push('Poster continuity failed '+JSON.stringify(styles));
                   }
                   await page.screenshot({path:path.join(output,viewport.width+'-slide-'+i+'.png')});
                   if(i>=3 && i<=5) await page.locator('#home').screenshot({path:path.join(output,viewport.width+'-hero-'+i+'.png')});
