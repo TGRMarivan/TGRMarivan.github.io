@@ -1,0 +1,35 @@
+name: TGR official logo and responsive header QA
+on:
+  push:
+    branches: [qa/official-poster-logo-20261214]
+    paths: ['.github/workflows/tgr-official-logo-qa.yml','qa-logo-compose.py','qa-logo-browser.py']
+permissions:
+  contents: write
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow playwright
+      - run: python -m playwright install --with-deps chromium
+      - run: python qa-logo-compose.py
+      - run: |
+          python -m http.server 8000 > /tmp/tgr-http.log 2>&1 &
+          python qa-logo-browser.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-logo-and-header-review
+          path: qa-output/
+      - name: Save candidate only on review branch
+        if: success()
+        run: |
+          git config user.name "TGR QA"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add index.html assets/brand.css assets/home/*-official-logo.webp
+          git commit -m "Correct only four poster emblems using official artwork"
+          git push origin HEAD:qa/official-poster-logo-20261214
