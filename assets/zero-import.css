@@ -52,7 +52,3 @@
 
 #plates #conditions{scroll-margin-block-start:-12px}
 .zero-poster .zero-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-
-/* Informational posters must never be cropped or faded. */
-#posters .poster-gallery .zero-poster .zero-open,#plates .zero-poster .zero-open{aspect-ratio:auto;overflow:visible}
-#posters .poster-gallery .zero-poster img,#plates .zero-poster img{height:auto;max-width:100%;object-fit:contain;mask-image:none}
