@@ -143,3 +143,15 @@ html[dir=ltr] #home .slideshow-pause{right:12px;left:auto}
 .tgr-poster-dialog{max-height:92dvh}
 .tgr-poster-scroll img{max-height:70dvh}
 .tgr-poster-scroll.is-zoomed img{width:var(--tgr-image-width,auto);max-width:none;max-height:none}
+
+/* Information artwork remains unobstructed; place controls below its image. */
+#home .slider:has(.slide--poster.is-active) .slideshow-pause{top:auto;bottom:2px;left:8px;right:auto;min-width:36px;min-height:36px;padding:0;z-index:6}
+html[dir=ltr] #home .slider:has(.slide--poster.is-active) .slideshow-pause{left:auto;right:8px}
+#home .slide.slide--poster .poster-open::after{bottom:0;left:.3rem;transform:none;display:grid;opacity:.95}
+#home .slide.slide--poster .poster-open{inset-block-end:3.25rem;padding-bottom:1.75rem}
+#home .slider:has(.slide--poster.is-active) .dots{bottom:8px}
+@media(max-width:760px){
+ #home .slider:has(.slide--poster.is-active) .slideshow-pause{bottom:2px;left:55px;right:auto;min-height:32px;min-width:32px}
+ html[dir=ltr] #home .slider:has(.slide--poster.is-active) .slideshow-pause{right:55px;left:auto}
+ #home .slide.slide--poster .poster-open{inset-block-end:2.65rem;padding-bottom:1.75rem}
+}
