@@ -89,7 +89,37 @@
   ]
 }
 </script>
-<link rel="canonical" href="https://tgrmarivan.github.io/"><link rel="stylesheet" href="assets/header.css"><script defer src="assets/header.js"></script><script defer src="assets/home/section-routes.js"></script><link rel="stylesheet" href="assets/brand.css"><link rel="stylesheet" href="assets/home/poster-width.css?v=1"><script defer src="assets/home/poster-width.js?v=1"></script><script defer src="assets/brand.js"></script></head>
+<link rel="canonical" href="https://tgrmarivan.github.io/"><link rel="stylesheet" href="assets/header.css"><script defer src="assets/header.js"></script><script defer src="assets/home/section-routes.js"></script><link rel="stylesheet" href="assets/brand.css"><style id="tgr-six-poster-size">
+/* Only slides 2–7. Slide 1 and the title remain unchanged. */
+@media(min-width:761px){
+  #home .slides > .slide:nth-child(n+2) > img{
+    width:var(--tgr-poster-width,96%) !important;
+    height:100%;margin:0 auto 0 0;
+    object-fit:fill;
+  }
+}
+</style><script id="tgr-six-poster-align">
+document.addEventListener('DOMContentLoaded',()=>{
+  const hero=document.querySelector('#home'),title=hero?.querySelector('.hero-copy h1'),slider=hero?.querySelector('.slider');
+  if(!title||!slider)return;
+  let queued=false;
+  function align(){
+    queued=false;
+    const rect=slider.getBoundingClientRect();
+    const word=Array.from(title.querySelectorAll('span')).find(s=>s.textContent.trim()==='جهان');
+    if(!word||!rect.width){slider.style.removeProperty('--tgr-poster-width');return;}
+    const target=word.getBoundingClientRect().left;
+    const width=Math.min(rect.width,Math.max(rect.width*.8,target-rect.left));
+    slider.style.setProperty('--tgr-poster-width',width+'px');
+  }
+  function schedule(){if(!queued){queued=true;requestAnimationFrame(align);}}
+  if('ResizeObserver' in window){const ro=new ResizeObserver(schedule);ro.observe(title);ro.observe(slider);}
+  new MutationObserver(schedule).observe(title,{childList:true,subtree:true,characterData:true});
+  window.addEventListener('resize',schedule,{passive:true});
+  document.fonts?.ready.then(schedule);
+  align();
+});
+</script><script defer src="assets/brand.js"></script></head>
 <body>
 
 <a class="skip-link" href="#main" data-i18n="skip">رفتن به محتوای اصلی</a>
