@@ -106,3 +106,6 @@ body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;m
 @media (max-width:360px){
   .trade-header .topbar{--tgr-name-scale:1}
 }
+
+/* Preserve exact proportions of official emblems in slides 4–7. */
+#home .slider .slides > .slide:nth-child(n+4) > img{object-fit:contain;object-position:left center}
