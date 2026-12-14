@@ -70,6 +70,71 @@ jobs:
               assert.deepEqual(errors,[]);
               await ctx.close();
             }
+            // Broader site smoke checks, including the actual carousel controls.
+            const routes=['/','/auto/','/auto/catalogue/','/auto/guide/','/auto/magazine/','/auto/plates/','/company/','/fields/','/forms/','/guides/','/help/','/media/','/partnerships/','/trade/','/vehicle-imports.html'];
+            const base='http://127.0.0.1:8765';
+            const issues=[];
+            for(const width of [320,390,430,760,768,820,980,1280,1440,1920]){
+              const ctx=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});
+              await ctx.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('data:')?r.continue():r.abort());
+              const p=await ctx.newPage();
+              p.on('pageerror',e=>issues.push(width+' JS '+e.message));
+              p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)issues.push(width+' HTTP '+r.status()+' '+r.url());});
+              await p.goto(base+'/',{waitUntil:'domcontentloaded'});
+              await p.evaluate(()=>localStorage.setItem('tgr_lang','fa'));
+              await p.reload({waitUntil:'domcontentloaded'});
+              await p.locator('#home h1 span').waitFor();
+              await p.evaluate(()=>document.fonts.ready);
+              await p.waitForTimeout(100);
+              for(let i=0;i<7;i++){
+                await p.locator('#home .dots button').nth(i).click();
+                await p.locator('#home .slide.is-active img').evaluate(img=>img.decode());
+                const m=await p.locator('#home').evaluate(el=>{
+                  const img=el.querySelector('.slide.is-active img'),r=img.getBoundingClientRect(),t=el.querySelector('h1 span').getBoundingClientRect(),s=getComputedStyle(img);
+                  return {right:r.right,target:t.left,width:r.width,sliderWidth:el.querySelector('.slider').getBoundingClientRect().width,overflow:document.documentElement.scrollWidth-innerWidth,mask:s.maskImage,filter:s.filter};
+                });
+                console.log('RESPONSIVE',width,i+1,JSON.stringify(m));
+                if(m.overflow>8)issues.push('Overflow '+width+' '+i);
+                if(i>0&&width>760&&Math.abs(m.right-m.target)>1.5)issues.push('Alignment '+width+' '+i+' '+JSON.stringify(m));
+                if(i>0&&(m.mask!=='none'||m.filter!=='none'))issues.push('Unexpected effect '+width+' '+i);
+              }
+              await p.locator('#home .dots button').first().click();
+              await p.locator('#home .slider-btn.next').click();
+              assert.equal(await p.locator('#home .dots button').nth(1).getAttribute('aria-current'),'true');
+              await p.locator('#home .slider-btn.prev').click();
+              assert.equal(await p.locator('#home .dots button').first().getAttribute('aria-current'),'true');
+              await p.locator('#home .slider').focus();
+              await p.keyboard.press('ArrowLeft');
+              assert.equal(await p.locator('#home .dots button').nth(1).getAttribute('aria-current'),'true');
+              await p.locator('#home .slideshow-pause').click();
+              assert.equal(await p.locator('#home .slideshow-pause').getAttribute('aria-pressed'),'true');
+              await p.locator('#home .slideshow-pause').click();
+              assert.equal(await p.locator('#home .slideshow-pause').getAttribute('aria-pressed'),'false');
+              await ctx.close();
+            }
+            for(const width of [390,980,1440]){
+              const ctx=await browser.newContext({viewport:{width,height:1000},reducedMotion:'reduce'});
+              await ctx.route('**/*',r=>r.request().url().startsWith(base)||r.request().url().startsWith('data:')?r.continue():r.abort());
+              const p=await ctx.newPage();
+              p.on('pageerror',e=>issues.push(width+' JS '+e.message));
+              p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)issues.push(width+' HTTP '+r.status()+' '+r.url());});
+              for(const lang of ['fa','ku','ar','en','ru']){
+                await p.goto(base+'/');
+                await p.evaluate(l=>localStorage.setItem('tgr_lang',l),lang);
+                for(const route of routes){
+                  const res=await p.goto(base+route,{waitUntil:'domcontentloaded'});
+                  await p.waitForTimeout(80);
+                  if(!res||res.status()!==200)issues.push('Page '+width+' '+lang+' '+route);
+                  const m=await p.evaluate(()=>({dir:document.documentElement.dir,overflow:document.documentElement.scrollWidth-innerWidth}));
+                  if(m.overflow>8)issues.push('Page overflow '+width+' '+lang+' '+route);
+                  if(route!=='/vehicle-imports.html'&&m.dir!==(['en','ru'].includes(lang)?'ltr':'rtl'))issues.push('Direction '+width+' '+lang+' '+route);
+                  console.log('PAGE',width,lang,route,JSON.stringify(m));
+                }
+              }
+              await ctx.close();
+            }
+            console.log('EXTENDED_ISSUES',JSON.stringify(issues));
+            assert.deepEqual(issues,[]);
             await browser.close();
             console.log('ALL CHECKS PASSED');
           })().catch(e=>{console.error(e);process.exit(1)});
