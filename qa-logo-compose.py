@@ -48,7 +48,7 @@ html.write_text(after)
 # slides and all existing headers and controls stay untouched.
 css=Path("assets/brand.css")
 original_css=css.read_text()
-css.write_text(original_css+'\n/* Preserve exact proportions of official emblems in slides 4–7. */\n#home .slides > .slide:nth-child(n+4) > img{object-fit:contain;object-position:left center}\n')
+css.write_text(original_css+'\n/* Preserve exact proportions of official emblems in slides 4–7. */\n#home .slider .slides > .slide:nth-child(n+4) > img{object-fit:contain;object-position:left center}\n')
 out=Path("qa-output");out.mkdir(exist_ok=True)
 (out/"logo-compositing.json").write_text(json.dumps(report,indent=2))
 for name,_,_ in specs:
