@@ -1,0 +1,104 @@
+name: TGR isolated browser QA
+on:
+  push:
+    branches: [tgr-poster-clear-edge-qa]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    if: github.ref == 'refs/heads/tgr-poster-clear-edge-qa'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tgr-qa" playwright@1.52.0
+          "$RUNNER_TEMP/tgr-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Run read-only browser checks
+        shell: bash
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 > "$RUNNER_TEMP/tgr-server.log" 2>&1 &
+          mkdir -p "$RUNNER_TEMP/tgr-qa/screenshots"
+          cat > "$RUNNER_TEMP/tgr-qa/check.cjs" <<'JS'
+          const { chromium } = require('playwright');
+          const path = require('node:path');
+          const base = 'http://127.0.0.1:8765';
+          const routes = ['/'];
+          const languages = ['fa','ku','ar','en','ru'];
+          const output = path.join(__dirname,'screenshots');
+          (async () => {
+            const browser = await chromium.launch({headless:true});
+            const issues = [];
+            for (const viewport of [{width:390,height:844},{width:1440,height:900}]) {
+              const context = await browser.newContext({viewport,reducedMotion:'reduce'});
+              await context.route('**/*',route => route.request().url().startsWith(base) || route.request().url().startsWith('data:') ? route.continue() : route.abort());
+              const page = await context.newPage();
+              let label = '';
+              page.on('pageerror', e => issues.push(label + ' JS: ' + e.message));
+              page.on('response', r => {if(r.url().startsWith(base) && r.status()>=400)issues.push(label+' HTTP '+r.status()+' '+r.url());});
+              for(const route of routes) {
+                for(const lang of languages) {
+                  label = viewport.width+' '+route+' '+lang;
+                  try {
+                    await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+                    await page.evaluate(code=>localStorage.setItem('tgr_lang',code),lang);
+                    await page.goto(base+route,{waitUntil:'domcontentloaded'});
+                    await page.waitForTimeout(120);
+                    const metrics=await page.evaluate(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir,width:document.documentElement.scrollWidth,inner:innerWidth}));
+                    if(route!=='/vehicle-imports.html') {
+                      const want=['en','ru'].includes(lang)?'ltr':'rtl';
+                      if(metrics.dir!==want)issues.push(label+' language direction '+JSON.stringify(metrics));
+                    }
+                    if(metrics.width>metrics.inner+8)issues.push(label+' horizontal overflow '+JSON.stringify(metrics));
+                    if(route==='/' && lang==='fa')await page.screenshot({path:path.join(output,viewport.width+'-home.png'),fullPage:false});
+                    console.log('VIEW',label,JSON.stringify(metrics));
+                  }catch(e){issues.push(label+' '+e.message)}
+                }
+              }
+              await page.evaluate(()=>localStorage.setItem('tgr_lang','fa'));
+              await page.goto(base+'/',{waitUntil:'domcontentloaded'});
+              const slides=page.locator('#home .slide');
+              if(await slides.count()===7){
+                for(let i=0;i<7;i++){
+                  await page.locator('#home .dots button').nth(i).click();
+                  await page.waitForTimeout(150);
+                  await page.locator('#home .slide.is-active img').evaluate(img=>img.decode().catch(()=>{}));
+                  if(i>=3 && i<=5){
+                    const styles=await page.locator('#home .slide.is-active').evaluate(el=>({slideMask:getComputedStyle(el).maskImage,imageMask:getComputedStyle(el.querySelector('img')).maskImage,imageFilter:getComputedStyle(el.querySelector('img')).filter,edgeMask:getComputedStyle(el,'::before').maskImage}));
+                    console.log('CLEAR_POSTER',viewport.width,i,JSON.stringify(styles));
+                    if(styles.slideMask!=='none'||styles.imageMask!=='none'||styles.imageFilter!=='none'||styles.edgeMask==='none')issues.push('Poster clarity failed '+JSON.stringify(styles));
+                  }
+                  await page.screenshot({path:path.join(output,viewport.width+'-slide-'+i+'.png')});
+                  if(i>=2){
+                    const link=page.locator('#home .slide.is-active .poster-open');
+                    await link.click();
+                    const dialog=page.locator('.tgr-poster-dialog');
+                    if(!(await dialog.isVisible()))issues.push(viewport.width+' poster '+i+' modal not open');
+                    else {
+                      await dialog.locator('.tgr-poster-zoom').click();
+                      await page.screenshot({path:path.join(output,viewport.width+'-poster-'+i+'.png')});
+                      await dialog.locator('.tgr-poster-close').click();
+                    }
+                  }
+                }
+              }else issues.push('Unexpected home slide count');
+              await context.close();
+            }
+            await browser.close();
+            console.log('ISSUES',JSON.stringify(issues,null,2));
+            if(issues.length)process.exitCode=1;
+          })().catch(e=>{console.error(e);process.exitCode=1});
+          JS
+          node "$RUNNER_TEMP/tgr-qa/check.cjs"
+      - name: Store browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tgr-browser-screenshots
+          path: ${{ runner.temp }}/tgr-qa/screenshots
+          retention-days: 7
