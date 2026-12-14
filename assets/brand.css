@@ -26,10 +26,27 @@ body #home .hero-grid{display:flex;position:relative;align-items:center;min-heig
 #home h1 span{color:#98701e}
 #home .hero-copy p{font-size:clamp(1rem,1.48vw,1.4rem);line-height:1.95;margin-block:1rem}
 #home .slider{position:absolute;left:0;top:0;width:66%;height:100%;border:0;border-radius:0;box-shadow:none;background:transparent;z-index:-1}
-#home .slides{height:100%;aspect-ratio:auto;mask-image:linear-gradient(to right,#000 65%,transparent 100%)}
+#home .slides{height:100%;aspect-ratio:auto}
+#home .slide:first-child{mask-image:linear-gradient(to right,#000 65%,transparent 100%)}
 #home .slide:first-child img{object-fit:cover}
 #home .slide:not(:first-child) img{width:80%;margin-right:auto;display:block;background:transparent}
-#home .slider:has(.slide:not(:first-child).is-active) .slides{mask-image:none}
+#home .slide{transition:opacity .8s ease,visibility 0s linear .8s}
+#home .slide.is-active{transition:opacity .8s ease,visibility 0s}
+/* The approved first slide retains its original layout and mask.
+   Decorative photographs may fade; informational artwork must stay intact. */
+#home .slide.slide--scenic img{width:100%;margin:0;object-fit:cover;mask-image:linear-gradient(to right,#000 66%,#000e 74%,transparent 100%)}
+#home .slide.slide--poster{background:linear-gradient(to right,#f1f0eb 0%,#faf9f6 84%)}
+#home .slide.slide--poster .poster-open{position:absolute;inset:0 20% 2.8rem 0;display:block;cursor:zoom-in}
+#home .slide.slide--poster .poster-open img{width:100%;height:100%;margin:0;object-fit:contain;mask-image:none}
+#home .slide.slide--poster .poster-open:focus-visible{outline:2px solid #98701e;outline-offset:-3px}
+#home .slide.slide--poster .poster-open::after{content:"+";position:absolute;bottom:.4rem;left:.4rem;display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:50%;background:#fff;color:#0c203b;font:700 1.2rem/1 system-ui;box-shadow:0 1px 5px #0c203b33;pointer-events:none}
+@media(max-width:760px){
+#home .slide.slide--scenic img{mask-image:none;object-fit:contain}
+#home .slide.slide--poster{background:#faf9f6}
+#home .slide.slide--poster .poster-open{inset:0 0 2.3rem}
+}
+@media(prefers-reduced-motion:reduce){#home .slide{transition:none!important}}
+
 #home .slider :is(.dots,.slider-btn){position:absolute;bottom:8px;background:#ffffffed;border-radius:2rem}
 #home .slider .dots{left:44%;right:auto;transform:translateX(-50%);width:max-content;padding-inline:12px}
 #home .slider .prev{right:22%}
@@ -73,3 +90,76 @@ body .trade-header .desktop-paths details.branch>summary:hover,body .trade-heade
 body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;max-width:1640px}
 #home .hero-actions [data-ui]:hover{background:#245272}
 @media(max-width:760px){#home .hero-actions{gap:.4rem}#home .hero-actions a{font-size:.8rem}#home .hero-actions [data-ui]{padding:.5rem}}
+
+/* TGR visual system: retain the approved hero composition; adapt controls
+   to reading direction and preserve complete information artwork. */
+#home .slider-btn{touch-action:manipulation}
+#home .slider-btn:focus-visible,#home .dots button:focus-visible,#home .slideshow-pause:focus-visible{outline:2px solid #98701e;outline-offset:3px}
+#home .slide.slide--poster .poster-open{inset-block-end:3rem}
+html[dir=ltr] #home .slider .prev{left:14px;right:auto}
+html[dir=ltr] #home .slider .next{right:22%;left:auto}
+.division-hero .tgr-visual-frame{display:grid;place-items:center;min-width:0;background:linear-gradient(120deg,#f3f1ea,#faf9f6);border-radius:.7rem;overflow:hidden;padding:.25rem;cursor:zoom-in}
+.division-hero .tgr-visual-frame img{display:block;width:100%;height:auto;max-height:21rem;object-fit:contain;mask-image:none}
+.division-hero .tgr-visual-frame:focus-visible{outline:2px solid #98701e;outline-offset:3px}
+@media(max-width:760px){
+#home .slide.slide--poster .poster-open{inset-block-end:2.5rem}
+html[dir=ltr] #home .slider .next{right:8px;left:auto}
+html[dir=ltr] #home .slider .prev{left:8px;right:auto}
+#home .slider .dots{gap:6px;padding-inline:8px}
+}
+@media(max-width:680px){.division-hero .tgr-visual-frame img{max-height:none}}
+/* Native modal, with original-image fallback and optional actual-size reading. */
+.tgr-poster-dialog{border:1px solid #d5c7a6;border-radius:.75rem;padding:0;width:min(94vw,1200px);max-width:94vw;max-height:92vh;background:#faf9f6;color:#0c203b;overflow:hidden}
+.tgr-poster-dialog[open]{display:flex;flex-direction:column}
+.tgr-poster-dialog::backdrop{background:rgb(8 23 41 / 78%)}
+.tgr-poster-toolbar{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;padding:.65rem;background:#fff;border-bottom:1px solid #e0d9c9}
+.tgr-poster-toolbar button,.tgr-poster-toolbar a{font:inherit;font-size:.85rem;line-height:1.5;color:#0c203b;background:#f4f3ef;border:1px solid #d5c7a6;border-radius:.35rem;padding:.45rem .7rem;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
+.tgr-poster-toolbar .tgr-poster-close{margin-inline-start:auto}
+.tgr-poster-toolbar :is(button,a):focus-visible{outline:2px solid #98701e;outline-offset:2px}
+.tgr-poster-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;padding:.65rem;text-align:center;direction:ltr}
+.tgr-poster-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;object-fit:contain;margin:auto}
+.tgr-poster-scroll.is-zoomed img{max-width:none;max-height:none;width:auto;height:auto;margin:0}
+.tgr-poster-caption{font-size:.9rem;line-height:1.6;padding:.5rem .75rem;margin:0;text-align:start}
+
+/* Keep the original Persian hero geometry; mirror the composition for LTR.
+   The fade stays on the individual scenic image, never on a text poster. */
+@media(min-width:761px){
+html[dir=ltr] body #home .hero-grid{direction:ltr}
+html[dir=ltr] #home .hero-copy{padding:2rem 0 2rem 3%}
+html[dir=ltr] #home .slider{left:auto;right:0}
+html[dir=ltr] #home .slide:first-child{mask-image:linear-gradient(to left,#000 65%,transparent 100%)}
+html[dir=ltr] #home .slide.slide--scenic img{mask-image:linear-gradient(to left,#000 66%,#000e 74%,transparent 100%)}
+html[dir=ltr] #home .slide.slide--poster{background:linear-gradient(to left,#f1f0eb 0%,#faf9f6 84%)}
+html[dir=ltr] #home .slide.slide--poster .poster-open{inset-inline-start:20%;inset-inline-end:0}
+html[dir=ltr] #home .slider .dots{left:56%}
+html[dir=ltr] #home .slider .prev{left:22%;right:auto}
+html[dir=ltr] #home .slider .next{right:14px;left:auto}
+html[dir=ltr] #home .slideshow-pause{right:12px;left:auto}
+}
+@media(max-width:760px){
+#home .slide:first-child{mask-image:none}
+#home .slide.slide--poster .poster-open{inset-inline:0}
+}
+.tgr-poster-dialog{max-height:92dvh}
+.tgr-poster-scroll img{max-height:70dvh}
+.tgr-poster-scroll.is-zoomed img{width:var(--tgr-image-width,auto);max-width:none;max-height:none}
+
+/* Information artwork remains unobstructed; place controls below its image. */
+#home .slider:has(.slide--poster.is-active) .slideshow-pause{top:auto;bottom:2px;left:8px;right:auto;min-width:36px;min-height:36px;padding:0;z-index:6}
+html[dir=ltr] #home .slider:has(.slide--poster.is-active) .slideshow-pause{left:auto;right:8px}
+#home .slide.slide--poster .poster-open::after{bottom:0;left:.3rem;transform:none;display:grid;opacity:.95}
+#home .slide.slide--poster .poster-open{inset-block-end:3.25rem;padding-bottom:1.75rem}
+#home .slider:has(.slide--poster.is-active) .dots{bottom:8px}
+@media(max-width:760px){
+ #home .slider:has(.slide--poster.is-active) .slideshow-pause{bottom:2px;left:55px;right:auto;min-height:32px;min-width:32px}
+ html[dir=ltr] #home .slider:has(.slide--poster.is-active) .slideshow-pause{right:55px;left:auto}
+ #home .slide.slide--poster .poster-open{inset-block-end:2.65rem;padding-bottom:1.75rem}
+}
+
+/* Allocate the full mobile artwork area to the unmodified poster.
+   Keep the zoom affordance in the controls row rather than on the image. */
+@media(max-width:760px){
+ #home .slide.slide--poster .poster-open{padding-bottom:0}
+ #home .slide.slide--poster .poster-open::after{bottom:-2.25rem;left:auto;right:55px;pointer-events:auto}
+ html[dir=ltr] #home .slide.slide--poster .poster-open::after{left:55px;right:auto}
+}

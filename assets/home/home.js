@@ -1890,7 +1890,7 @@ window.TGR_NEWS = [
   ------------------------------------------------------------------ */
   var slides = $$('.slide'), dotsBox = $('.dots');
   if (slides.length && dotsBox) {
-    var idx = 0, timer = null, DELAY = 5500;
+    var idx = 0, timer = null, DELAY = 5500, POSTER_DELAY = 12000;
 
     slides.forEach(function (_, i) {
       var b = document.createElement('button');
@@ -1905,6 +1905,8 @@ window.TGR_NEWS = [
       slides.forEach(function (s, i) {
         s.classList.toggle('is-active', i === idx);
         s.setAttribute('aria-hidden', String(i !== idx));
+        s.inert = i !== idx;
+        s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = i === idx ? 0 : -1; });
       });
       $$('button', dotsBox).forEach(function (d, i) {
         d.setAttribute('aria-current', String(i === idx));
@@ -1913,43 +1915,62 @@ window.TGR_NEWS = [
     function next() { go(idx + 1); }
     function prev() { go(idx - 1); }
     var pause = $('.slideshow-pause');
-    var paused = false;
+    var paused = false, hovered = false, focused = false, touching = false;
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
     pause.addEventListener('click', function () {
       paused = !paused;
       pause.setAttribute('aria-pressed', String(paused));
       pause.textContent = paused ? '▶' : 'Ⅱ';
+      direction();
       if (paused) stop(); else start();
     });
     function start() {
-      if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      stop(); timer = setInterval(next, DELAY);
+      stop();
+      if (paused || hovered || focused || touching || document.hidden || motion.matches || document.querySelector('.tgr-poster-dialog[open]')) return;
+      timer = setTimeout(function () { next(); start(); }, slides[idx].classList.contains('slide--poster') ? POSTER_DELAY : DELAY);
     }
-    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function stop() { if (timer) { clearTimeout(timer); timer = null; } }
     function restart() { start(); }
 
     $('.slider-btn.next').addEventListener('click', function () { next(); restart(); });
     $('.slider-btn.prev').addEventListener('click', function () { prev(); restart(); });
 
     var slider = $('.slider');
-    slider.addEventListener('mouseenter', stop);
-    slider.addEventListener('mouseleave', start);
-    slider.addEventListener('focusin', stop);
-    slider.addEventListener('focusout', start);
+    function direction() {
+      var rtl = document.documentElement.dir === 'rtl';
+      var playLabels={fa:'پخش اسلایدها',en:'Play slideshow',ckb:'لێدانی سلایدەکان',ar:'تشغيل العرض',ru:'Продолжить показ'};
+      pause.setAttribute('aria-label',paused?(playLabels[document.documentElement.lang]||playLabels.fa):t('pause'));
+      $('.slider-btn.prev').textContent = rtl ? '›' : '‹';
+      $('.slider-btn.next').textContent = rtl ? '‹' : '›';
+    }
+    new MutationObserver(direction).observe(document.documentElement, { attributes: true, attributeFilter: ['dir','lang'] });
+    direction();
+    window.addEventListener('tgr-poster-open', stop);
+    window.addEventListener('tgr-poster-close', start);
+    slider.addEventListener('mouseenter', function () { hovered = true; stop(); });
+    slider.addEventListener('mouseleave', function () { hovered = false; start(); });
+    slider.addEventListener('focusin', function () { focused = true; stop(); });
+    slider.addEventListener('focusout', function (e) { focused = slider.contains(e.relatedTarget); start(); });
+    if (motion.addEventListener) motion.addEventListener('change', start);
     document.addEventListener('visibilitychange', function () {
       document.hidden ? stop() : start();
     });
 
     var x0 = null;
-    slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; touching = true; stop(); }, { passive: true });
     slider.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0;
-      if (Math.abs(dx) > 45) { (dx < 0) ? next() : prev(); }
-      x0 = null; start();
+      if (Math.abs(dx) > 45) { (dx < 0) === (document.documentElement.dir !== 'rtl') ? next() : prev(); }
+      x0 = null; touching = false; start();
     });
+    slider.addEventListener('touchcancel', function () { x0 = null; touching = false; start(); });
     slider.addEventListener('keydown', function (e) {
-      if (e.key === 'ArrowLeft')  { next(); restart(); }
-      if (e.key === 'ArrowRight') { prev(); restart(); }
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      var rtl = document.documentElement.dir === 'rtl';
+      (e.key === 'ArrowLeft') === rtl ? next() : prev();
+      restart();
     });
 
     go(0); start();

@@ -160,3 +160,6 @@ html[dir="ltr"] select { background-position: right 18px center, right 13px cent
 .vehicle-flow > .library-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 @media(max-width:1150px){.vehicle-flow > .library-links{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.vehicle-flow > .library-links{grid-template-columns:1fr}}
+
+/* Preserve the entire product photograph on narrow screens. */
+@media(max-width:620px){.stage .stage-photo{object-fit:contain;background:var(--wash);aspect-ratio:16/9}}

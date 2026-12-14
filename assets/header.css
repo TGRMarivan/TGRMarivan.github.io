@@ -376,3 +376,8 @@ html[dir] .trade-header .nav .wrap {flex-direction:row}
 @media(min-width:1080px) {
   .trade-header .mast .desktop-paths {min-width:0}
 }
+
+/* A readable poster is more important than a cropped thumbnail. */
+#posters .poster-gallery figure:not(.zero-poster)>a{cursor:zoom-in;overflow:hidden;background:linear-gradient(125deg,#f1f0eb,#faf9f6)}
+#posters .poster-gallery figure:not(.zero-poster)>a img{object-fit:contain;mask-image:none}
+@media(max-width:700px){#posters .poster-gallery figure:not(.zero-poster)>a{aspect-ratio:auto}#posters .poster-gallery figure:not(.zero-poster)>a img{height:auto}}
