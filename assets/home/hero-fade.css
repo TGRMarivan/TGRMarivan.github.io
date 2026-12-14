@@ -98,35 +98,23 @@ html:not([dir=ltr]) #home .slide:is(:nth-child(3),:nth-child(7)){
   }
 }
 
-/* Three reported posters: preserve the entire original artwork.
-   Reflect the outer image edge at the exact same scale, then fade only the
-   reflection. This avoids an abrupt blurred strip or a mismatched seam.
-   Reflection is a noninteractive decorative layer behind the opaque artwork. */
+/* Preserve the entire poster; render a color-only extension as one surface. */
 #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)),
-html[dir=ltr] #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)) {
-  --art-width:86%;
-  --reflection-fade:16.279%;
-  mask-image:none;-webkit-mask-image:none;filter:none;overflow:hidden;
+html[dir=ltr] #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)){
+  --art-width:86%;mask-image:none;-webkit-mask-image:none;filter:none;overflow:hidden;
 }
-#home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)) .poster-open img {
+#home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6))::before{
+  content:none;display:none;
+}
+#home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)) .poster-open img{
   mask-image:none;-webkit-mask-image:none;filter:none;opacity:1;
 }
-#home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6))::before {
-  width:var(--art-width);left:calc(var(--art-width) - .5px);right:auto;
-  background-size:100% 100%;background-position:center;
-  transform:scaleX(-1);transform-origin:center;
-  filter:none;opacity:1;clip-path:none;
-  mask-image:linear-gradient(to left,#000 0%,#000 0.6%,#000b 4%,#0004 10%,transparent var(--reflection-fade));
-  -webkit-mask-image:linear-gradient(to left,#000 0%,#000 0.6%,#000b 4%,#0004 10%,transparent var(--reflection-fade));
+#home .slide .tgr-continuous-poster{
+  position:absolute;inset:0 0 var(--control-strip);width:100%;height:calc(100% - var(--control-strip));display:block;pointer-events:none;z-index:1;
 }
-html[dir=ltr] #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6))::before {
-  left:auto;right:calc(var(--art-width) - .5px);
-  mask-image:linear-gradient(to right,#000 0%,#000 0.6%,#000b 4%,#0004 10%,transparent var(--reflection-fade));
-  -webkit-mask-image:linear-gradient(to right,#000 0%,#000 0.6%,#000b 4%,#0004 10%,transparent var(--reflection-fade));
-}
-@media(max-width:760px) {
+@media(max-width:760px){
   #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)),
-  html[dir=ltr] #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)) {
-    --art-width:90%;--reflection-fade:11.111%;
+  html[dir=ltr] #home .slide.slide--poster:is(:nth-child(4),:nth-child(5),:nth-child(6)){
+    --art-width:90%;
   }
 }
