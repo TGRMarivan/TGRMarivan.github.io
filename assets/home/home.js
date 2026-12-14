@@ -1905,6 +1905,7 @@ window.TGR_NEWS = [
       slides.forEach(function (s, i) {
         s.classList.toggle('is-active', i === idx);
         s.setAttribute('aria-hidden', String(i !== idx));
+        s.inert = i !== idx;
         s.querySelectorAll('a,button').forEach(function (el) { el.tabIndex = i === idx ? 0 : -1; });
       });
       $$('button', dotsBox).forEach(function (d, i) {
@@ -1920,6 +1921,7 @@ window.TGR_NEWS = [
       paused = !paused;
       pause.setAttribute('aria-pressed', String(paused));
       pause.textContent = paused ? '▶' : 'Ⅱ';
+      direction();
       if (paused) stop(); else start();
     });
     function start() {
@@ -1936,10 +1938,12 @@ window.TGR_NEWS = [
     var slider = $('.slider');
     function direction() {
       var rtl = document.documentElement.dir === 'rtl';
+      var playLabels={fa:'پخش اسلایدها',en:'Play slideshow',ckb:'لێدانی سلایدەکان',ar:'تشغيل العرض',ru:'Продолжить показ'};
+      pause.setAttribute('aria-label',paused?(playLabels[document.documentElement.lang]||playLabels.fa):t('pause'));
       $('.slider-btn.prev').textContent = rtl ? '›' : '‹';
       $('.slider-btn.next').textContent = rtl ? '‹' : '›';
     }
-    new MutationObserver(direction).observe(document.documentElement, { attributes: true, attributeFilter: ['dir'] });
+    new MutationObserver(direction).observe(document.documentElement, { attributes: true, attributeFilter: ['dir','lang'] });
     direction();
     window.addEventListener('tgr-poster-open', stop);
     window.addEventListener('tgr-poster-close', start);

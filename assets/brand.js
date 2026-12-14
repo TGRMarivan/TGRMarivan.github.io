@@ -58,13 +58,14 @@
  document.body.append(dialog);
  const zoom=dialog.querySelector('.tgr-poster-zoom'), original=dialog.querySelector('.tgr-poster-original'), close=dialog.querySelector('.tgr-poster-close'), scroll=dialog.querySelector('.tgr-poster-scroll'), img=scroll.querySelector('img'), caption=dialog.querySelector('.tgr-poster-caption');
  let opener=null;
- function labels(){return words[document.documentElement.lang]||words.fa}
+ img.addEventListener('load',()=>{if(img.naturalWidth)img.style.setProperty('--tgr-image-width',img.naturalWidth+'px')});
+ function labels(){const code=document.documentElement.lang.toLowerCase();return words[code]||words[code.split('-')[0]]||words.fa}
  function update(){const w=labels();zoom.textContent=scroll.classList.contains('is-zoomed')?w[2]:w[1];original.textContent=w[3];close.textContent=w[4];}
  function reset(){scroll.classList.remove('is-zoomed');zoom.setAttribute('aria-pressed','false');scroll.scrollTop=0;scroll.scrollLeft=0;update()}
  zoom.addEventListener('click',()=>{const on=scroll.classList.toggle('is-zoomed');zoom.setAttribute('aria-pressed',String(on));scroll.scrollTop=0;scroll.scrollLeft=0;update()});
  close.addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
- dialog.addEventListener('close',()=>{img.removeAttribute('src');reset();if(opener&&opener.isConnected)opener.focus();opener=null;window.dispatchEvent(new Event('tgr-poster-close'))});
+ dialog.addEventListener('close',()=>{img.removeAttribute('src');img.style.removeProperty('--tgr-image-width');reset();if(opener&&opener.isConnected)opener.focus();opener=null;window.dispatchEvent(new Event('tgr-poster-close'))});
  new MutationObserver(update).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});update();
  document.addEventListener('click',e=>{
   if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!(e.target instanceof Element))return;
@@ -72,10 +73,12 @@
   if(!a||a.hasAttribute('download'))return;
   const url=new URL(a.href,location.href);
   if(url.origin!==location.origin||!/[.](png|jpe?g|webp|avif)$/i.test(url.pathname))return;
+  if(dialog.open)return;
+  try{dialog.showModal()}catch{return}
   e.preventDefault();opener=a;reset();
   const picture=a.querySelector('img');const figure=a.closest('figure');const name=figure?.querySelector('figcaption>span:first-child')?.textContent?.trim()||picture?.alt||figure?.querySelector('figcaption')?.textContent?.trim()||a.textContent.trim()||labels()[0];
   caption.textContent=name;img.alt=name;original.href=url.href;img.src=url.href;
-  dialog.showModal();close.focus();
+  close.focus();
   window.dispatchEvent(new Event('tgr-poster-open'));
  });
 })();

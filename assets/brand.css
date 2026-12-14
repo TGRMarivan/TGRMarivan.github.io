@@ -26,10 +26,12 @@ body #home .hero-grid{display:flex;position:relative;align-items:center;min-heig
 #home h1 span{color:#98701e}
 #home .hero-copy p{font-size:clamp(1rem,1.48vw,1.4rem);line-height:1.95;margin-block:1rem}
 #home .slider{position:absolute;left:0;top:0;width:66%;height:100%;border:0;border-radius:0;box-shadow:none;background:transparent;z-index:-1}
-#home .slides{height:100%;aspect-ratio:auto;mask-image:linear-gradient(to right,#000 65%,transparent 100%)}
+#home .slides{height:100%;aspect-ratio:auto}
+#home .slide:first-child{mask-image:linear-gradient(to right,#000 65%,transparent 100%)}
 #home .slide:first-child img{object-fit:cover}
 #home .slide:not(:first-child) img{width:80%;margin-right:auto;display:block;background:transparent}
-#home .slider:has(.slide:not(:first-child).is-active) .slides{mask-image:none}
+#home .slide{transition:opacity .8s ease,visibility 0s linear .8s}
+#home .slide.is-active{transition:opacity .8s ease,visibility 0s}
 /* The approved first slide retains its original layout and mask.
    Decorative photographs may fade; informational artwork must stay intact. */
 #home .slide.slide--scenic img{width:100%;margin:0;object-fit:cover;mask-image:linear-gradient(to right,#000 66%,#000e 74%,transparent 100%)}
@@ -118,3 +120,26 @@ html[dir=ltr] #home .slider .prev{left:8px;right:auto}
 .tgr-poster-scroll img{display:block;width:auto;height:auto;max-width:100%;max-height:70vh;object-fit:contain;margin:auto}
 .tgr-poster-scroll.is-zoomed img{max-width:none;max-height:none;width:auto;height:auto;margin:0}
 .tgr-poster-caption{font-size:.9rem;line-height:1.6;padding:.5rem .75rem;margin:0;text-align:start}
+
+/* Keep the original Persian hero geometry; mirror the composition for LTR.
+   The fade stays on the individual scenic image, never on a text poster. */
+@media(min-width:761px){
+html[dir=ltr] body #home .hero-grid{direction:ltr}
+html[dir=ltr] #home .hero-copy{padding:2rem 0 2rem 3%}
+html[dir=ltr] #home .slider{left:auto;right:0}
+html[dir=ltr] #home .slide:first-child{mask-image:linear-gradient(to left,#000 65%,transparent 100%)}
+html[dir=ltr] #home .slide.slide--scenic img{mask-image:linear-gradient(to left,#000 66%,#000e 74%,transparent 100%)}
+html[dir=ltr] #home .slide.slide--poster{background:linear-gradient(to left,#f1f0eb 0%,#faf9f6 84%)}
+html[dir=ltr] #home .slide.slide--poster .poster-open{inset-inline-start:20%;inset-inline-end:0}
+html[dir=ltr] #home .slider .dots{left:56%}
+html[dir=ltr] #home .slider .prev{left:22%;right:auto}
+html[dir=ltr] #home .slider .next{right:14px;left:auto}
+html[dir=ltr] #home .slideshow-pause{right:12px;left:auto}
+}
+@media(max-width:760px){
+#home .slide:first-child{mask-image:none}
+#home .slide.slide--poster .poster-open{inset-inline:0}
+}
+.tgr-poster-dialog{max-height:92dvh}
+.tgr-poster-scroll img{max-height:70dvh}
+.tgr-poster-scroll.is-zoomed img{width:var(--tgr-image-width,auto);max-width:none;max-height:none}
