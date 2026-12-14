@@ -82,3 +82,27 @@ body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;m
 @media (max-width:760px){
   .trade-header .topbar > .wrap{padding-block:11px}
 }
+
+/* Final responsive masthead sizing. Keep all other shared surfaces unchanged. */
+.trade-header .topbar{
+  --tgr-name-base:clamp(1rem,2vw,1.55rem);
+  --tgr-name-scale:1.10;
+  --tgr-logo-size:clamp(55px,6.6vw,88px);
+}
+.trade-header .topbar > .wrap{padding-block:calc(18px + clamp(7px,.6vw,10.4px))}
+.trade-header .topbar :is(.brand,.identity){min-width:0}
+.trade-header .topbar .lang-picker{flex:none}
+.trade-header .topbar :is(.brand,.identity) img{width:var(--tgr-logo-size);height:auto}
+.trade-header .topbar :is(.wordmark,.identity>span){font-size:calc(var(--tgr-name-base) * var(--tgr-name-scale))}
+.trade-header .topbar .legal-kind{font-size:calc(var(--tgr-name-base) * .78)}
+@media (min-width:761px) and (max-width:1100px) and (hover:none) and (pointer:coarse){
+  .trade-header .topbar{--tgr-name-scale:1.05;--tgr-logo-size:clamp(52.5px,6.3vw,84px)}
+  .trade-header .topbar > .wrap{padding-block:14px}
+}
+@media (max-width:760px){
+  .trade-header .topbar{--tgr-name-base:clamp(.76rem,3.55vw,1rem);--tgr-name-scale:1.05;--tgr-logo-size:47.25px}
+  .trade-header .topbar > .wrap{padding-block:10px}
+}
+@media (max-width:360px){
+  .trade-header .topbar{--tgr-name-scale:1}
+}
