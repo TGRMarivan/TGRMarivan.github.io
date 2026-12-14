@@ -1,0 +1,84 @@
+name: TGR poster width only QA
+on:
+  push:
+    branches: [tgr-poster-width-only-qa]
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/tgr-qa" playwright@1.52.0
+          "$RUNNER_TEMP/tgr-qa/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Compare original and resized posters
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/tgr-qa/screenshots" "$RUNNER_TEMP/tgr-original"
+          git archive a6c4a3a67ede8ae2b76c2193be6540204bcc7ae5 | tar -x -C "$RUNNER_TEMP/tgr-original"
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/tgr-current.log 2>&1 &
+          python3 -m http.server 8766 --directory "$RUNNER_TEMP/tgr-original" --bind 127.0.0.1 >/tmp/tgr-original.log 2>&1 &
+          cat > "$RUNNER_TEMP/tgr-qa/check.cjs" <<'JS'
+          const {chromium}=require('playwright');
+          const path=require('node:path');
+          const assert=require('node:assert/strict');
+          const output=path.join(__dirname,'screenshots');
+          (async()=>{
+            const browser=await chromium.launch();
+            for(const width of [390,980,1440]){
+              const ctx=await browser.newContext({viewport:{width,height:1100},reducedMotion:'reduce'});
+              await ctx.route('**/*',r=>/^http:\/\/127\.0\.0\.1:876[56]\//.test(r.request().url())||r.request().url().startsWith('data:')?r.continue():r.abort());
+              const before=await ctx.newPage(),after=await ctx.newPage();
+              const errors=[];after.on('pageerror',e=>errors.push(e.message));
+              for(const [p,port] of [[before,8766],[after,8765]]){
+                await p.goto('http://127.0.0.1:'+port+'/',{waitUntil:'domcontentloaded'});
+                await p.evaluate(()=>localStorage.setItem('tgr_lang','fa'));
+                await p.reload({waitUntil:'domcontentloaded'});
+                await p.locator('#home h1 span').waitFor();
+                await p.evaluate(()=>document.fonts.ready);
+                await p.waitForTimeout(200);
+                if(await p.locator('#home .slideshow-pause').getAttribute('aria-pressed')!=='true')await p.locator('#home .slideshow-pause').click();
+              }
+              for(let i=0;i<7;i++){
+                for(const p of [before,after]){
+                  await p.locator('#home .dots button').nth(i).click();
+                  await p.locator('#home .slide.is-active img').evaluate(img=>img.decode());
+                  await p.waitForTimeout(900);
+                }
+                const measure=p=>p.locator('#home').evaluate(el=>{
+                  const img=el.querySelector('.slide.is-active img'),r=img.getBoundingClientRect(),t=el.querySelector('h1 span').getBoundingClientRect(),s=getComputedStyle(img);
+                  return {x:r.x,y:r.y,w:r.width,h:r.height,right:r.right,target:t.left,fit:s.objectFit,filter:s.filter,mask:s.maskImage};
+                });
+                const a=await measure(before),b=await measure(after);
+                console.log('WIDTH',width,i+1,JSON.stringify({before:a,after:b}));
+                if(i<2||width===390)assert.deepEqual(a,b,'First two or stacked phone layout changed');
+                else {
+                  assert.ok(Math.abs(b.right-b.target)<=1.5,'Poster does not align with gold word');
+                  assert.ok(b.w>a.w,'Poster did not become wider');
+                  assert.equal(b.filter,'none');assert.equal(b.mask,'none');
+                }
+                await after.locator('#home').screenshot({path:path.join(output,width+'-slide-'+(i+1)+'.png')});
+              }
+              assert.deepEqual(errors,[]);
+              await ctx.close();
+            }
+            await browser.close();
+            console.log('ALL CHECKS PASSED');
+          })().catch(e=>{console.error(e);process.exit(1)});
+          JS
+          node "$RUNNER_TEMP/tgr-qa/check.cjs"
+      - name: Store previews
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: poster-width-previews
+          path: ${{ runner.temp }}/tgr-qa/screenshots
+          retention-days: 7
