@@ -11,7 +11,7 @@
   // configuration exists in the model family, subject to trim verification.
   // [people, budget segment, city preference, family preference, cargo preference]
   const profiles = {
-    outlander: [7,2,2,5,0], lc300: [7,3,1,4,0], 'lc79-double': [5,3,0,1,4],
+    crown: [5,3,3,4,0], outlander: [7,2,2,5,0], lc300: [7,3,1,4,0], 'lc79-double': [5,3,0,1,4],
     'santa-fe': [5,2,2,5,0], prado150: [7,3,1,4,0], 'lc79-single': [2,3,0,0,5],
     x5: [5,3,2,4,0], g63: [5,3,1,2,0], elantra: [5,1,5,2,0],
     nx250: [5,3,3,4,0], ux300h: [5,3,5,2,0], sportage: [5,2,3,5,0],
@@ -51,7 +51,7 @@
     name.textContent = card.querySelector('h3').textContent.trim();
     const specs = document.createElement('span');
     specs.textContent = t(card.dataset.body) + ' · ' + t(card.dataset.fuel);
-    const capacity = card.querySelector('.spec dd')?.textContent.match(/([۰-۹٫]+) (لیتر|کیلووات‌ساعت)/);
+    const capacity = card.dataset.measure?.match(/([۰-۹٫]+) (لیتر|کیلووات‌ساعت)/);
     if (capacity) {
       const decimal = capacity[1].replace(/[۰-۹]/g,n => '۰۱۲۳۴۵۶۷۸۹'.indexOf(n)).replace('٫','.');
       const number = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits:2}).format(+decimal);

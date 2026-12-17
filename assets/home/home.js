@@ -52,6 +52,7 @@ window.TGR_I18N.fa = {
     'soc.t': 'ما را دنبال کنید',
     'soc.ig': 'اینستاگرام',
     'cal.switch': 'تغییر تقویم',
+    'timeZone': 'به وقت تهران', 'galleryFilter': 'دسته‌بندی تصاویر',
     'cal.hint': 'تغییر تقویم اصلی بین شمسی و میلادی',
     'cal.jalali': 'شمسی',
     'cal.greg': 'میلادی',
@@ -369,6 +370,7 @@ window.TGR_I18N.en = {
     'soc.t': 'Follow us',
     'soc.ig': 'Instagram',
     'cal.switch': 'Switch calendar',
+    'timeZone': 'Tehran time', 'galleryFilter': 'Image categories',
     'cal.hint': 'Switch the main calendar between Persian and Gregorian',
     'cal.jalali': 'Persian',
     'cal.greg': 'Gregorian',
@@ -686,6 +688,7 @@ window.TGR_I18N.ku = {
     'soc.t': 'شوێنمان بکەون',
     'soc.ig': 'ئینستاگرام',
     'cal.switch': 'گۆڕینی ڕۆژژمێر',
+    'timeZone': 'بە کاتی تاران', 'galleryFilter': 'پۆلەکانی وێنە',
     'cal.hint': 'گۆڕینی ڕۆژژمێری سەرەکی لە نێوان کۆچی و زایینی',
     'cal.jalali': 'کۆچی',
     'cal.greg': 'زایینی',
@@ -1003,6 +1006,7 @@ window.TGR_I18N.ar = {
     'soc.t': 'تابعونا',
     'soc.ig': 'إنستغرام',
     'cal.switch': 'تغيير التقويم',
+    'timeZone': 'بتوقيت طهران', 'galleryFilter': 'فئات الصور',
     'cal.hint': 'تبديل التقويم الرئيسي بين الشمسي والميلادي',
     'cal.jalali': 'الشمسي',
     'cal.greg': 'الميلادي',
@@ -1320,6 +1324,7 @@ window.TGR_I18N.ru = {
     'soc.t': 'Мы в соцсетях',
     'soc.ig': 'Instagram',
     'cal.switch': 'Сменить календарь',
+    'timeZone': 'Время Тегерана', 'galleryFilter': 'Категории изображений',
     'cal.hint': 'Переключение основного календаря: персидский или григорианский',
     'cal.jalali': 'Персидский',
     'cal.greg': 'Григорианский',
@@ -1712,6 +1717,10 @@ window.TGR_NEWS = [
   var DICT = window.TGR_I18N || {};
   var FALL = window.TGR_FALLBACK || {};
   var current = 'fa';
+  // Use the page's original metadata when returning to Persian.
+  var pageTitle = document.title;
+  var md = $('meta[name="description"]');
+  var pageDescription = md && md.content;
 
 
   /* ------------------------------------------------------------------
@@ -1773,9 +1782,51 @@ window.TGR_NEWS = [
     return '';
   }
 
+  const extraLabels = {
+  "مشاوره واردات خودرو": ["ڕاوێژی هاوردەی ئۆتۆمبێل", "استشارة استيراد السيارات", "Vehicle import advice", "Консультация по ввозу авто"],
+  "تماس با شرکت ←": ["پەیوەندی بە کۆمپانیا ←", "تواصل مع الشركة ←", "Contact the company →", "Связаться с компанией →"],
+  "شرکت تجارت گستر روژمان (سهامی خاص)": ["کۆمپانیای تیجارەت گۆستەر ڕۆژمان (پشکداری تایبەت)", "شركة تجارت گستر روژمان (مساهمة خاصة)", "Tejarat Gostar Rozhman (Private Joint Stock)", "Tejarat Gostar Rozhman (частная акционерная компания)"],
+  "شماره ثبت ۱۹۱ · منطقه آزاد بانه و مریوان، کردستان، ایران": ["ژمارەی تۆمار ١٩١ · ناوچەی ئازادی بانە و مەریوان، کوردستان، ئێران", "رقم التسجيل ١٩١ · منطقة بانه ومريوان الحرة، كردستان، إيران", "Registration 191 · Baneh and Marivan Free Zone, Kurdistan, Iran", "Рег. № 191 · Свободная зона Бане и Мериван, Курдистан, Иран"],
+  "استعلام خدمات بازرگانی ←": ["پرسیاری بازرگانی ←", "استعلام تجاري ←", "Trade enquiry →", "Запрос по услугам →"],
+  "درخواست سرمایه‌گذاری ←": ["داوای وەبەرهێنان ←", "طلب استثمار ←", "Investment enquiry →", "Заявка на инвестиции →"],
+  "درخواست نمایندگی ←": ["داوای نوێنەرایەتی ←", "طلب وكالة ←", "Agency enquiry →", "Заявка на представительство →"],
+  "واردات ماشین‌های سواری و هیبریدی": ["هاوردەی ئۆتۆمبێلی سواری و هایبرید", "استيراد السيارات السياحية والهجينة", "Passenger and hybrid car imports", "Импорт легковых и гибридных авто"],
+  "چرا شرکت تجارت گستر روژمان؟": ["بۆچی تیجارەت گۆستەر ڕۆژمان؟", "لماذا تجارت گستر روژمان؟", "Why Tejarat Gostar Rozhman?", "Почему Tejarat Gostar Rozhman?"],
+  "پیگیری فرایندهای بازرگانی و واردات با اطلاع‌رسانی مرحله‌به‌مرحله.": ["بەدواداچوون و ئاگادارکردنەوە لە هەر قۆناغی بازرگانی و هاوردە.", "متابعة إجراءات التجارة والاستيراد وإبلاغك بكل مرحلة.", "Updates at each stage of trade and import procedures.", "Информирование на каждом этапе торговли и ввоза."],
+  "توجه به نیاز و بودجه مشتری در انتخاب خودرو و کالا.": ["هەڵبژاردن بە پێی پێداویستی و بودجەی کڕیار.", "اختيار السلع والسيارات وفق احتياجاتك وميزانيتك.", "Goods and vehicles selected to suit your needs and budget.", "Подбор товаров и автомобилей по потребностям и бюджету."],
+  "تمرکز بر ارتباطات تجاری با بازار عراق و اقلیم کردستان.": ["سەرنج لە بازرگانی لەگەڵ عێراق و هەرێمی کوردستان.", "التركيز على التجارة مع العراق وإقليم كردستان.", "A focus on trade with Iraq and the Kurdistan Region.", "Основное направление торговли — Ирак и Иракский Курдистан."],
+  "امکان پیگیری درخواست برای خودروهای صفر، کارکرده و سفارش‌های اختصاصی.": ["بەدواداچوونی داواکاری بۆ ئۆتۆمبێلی نوێ، بەکارهاتوو و تایبەت.", "متابعة طلبات السيارات الجديدة والمستعملة والخاصة.", "Follow-up on enquiries for new, used and custom vehicles.", "Сопровождение запросов на новые авто, авто с пробегом и индивидуальные заказы."],
+  "توجه به اسناد، ضوابط روز، خدمات پس از فروش و تأمین قطعات.": ["گرنگیدان بە بەڵگەنامەکان، یاسای ئێستا، خزمەتگوزاری دوای فرۆشتن و پارچە.", "الاهتمام بالوثائق واللوائح الحالية وخدمة ما بعد البيع وتوفر القطع.", "Attention to documentation, current rules, after-sales support and parts availability.", "Проверка документов, текущих правил, условий сервиса и доступности запчастей."],
+  "اطلاعات شرکت": ["زانیاریی کۆمپانیا", "بيانات الشركة", "Company details", "Реквизиты компании"],
+  "واتساپ": ["WhatsApp", "WhatsApp", "WhatsApp", "WhatsApp"],
+  "متن کامل حوزه فعالیت شرکت": ["هەموو بوارەکانی کاری کۆمپانیا", "نطاق أنشطة الشركة بالكامل", "Full scope of business", "Все направления деятельности"],
+  "کلیه فعالیت‌های بازرگانی شامل واردات، صادرات، خرید و فروش و توزیع انواع کالاهای مجاز بازرگانی؛ واردات و صادرات انواع خودروهای سواری و برقی، ماشین‌آلات سبک و سنگین، قطعات یدکی خودرو و تجهیزات وابسته؛ واردات و صادرات مواد اولیه صنعتی، محصولات پتروشیمی، مواد شیمیایی مجاز، پلیمرها و فرآورده‌های وابسته؛ واردات و صادرات لوازم خانگی، تجهیزات الکترونیکی، تجهیزات صنعتی و کالاهای مصرفی مجاز.": ["بازرگانی کاڵای ڕێپێدراو، لەوانە هاوردە و هەناردە، کڕین و فرۆشتن و دابەشکردن. هاوردە و هەناردەی ئۆتۆمبێلی سواری و کارەبایی، ئامێری سووک و قورس، پارچە و کەلوپەلی ئۆتۆمبێل، ماددەی خاوی پیشەسازی، پترۆکیمیا، ماددەی کیمیایی ڕێپێدراو، پۆلیمەر و بەرهەمەکانی، کەلوپەلی ماڵ و ئەلیکترۆنی و ئامێری پیشەسازی و کاڵای بەکارهێنانی ڕێپێدراو.", "تجارة السلع المصرح بها بما في ذلك الاستيراد والتصدير والشراء والبيع والتوزيع. يشمل الاستيراد والتصدير سيارات الركوب والسيارات الكهربائية والآلات الخفيفة والثقيلة وقطع الغيار ومعداتها والمواد الصناعية الأولية والبتروكيماويات والكيماويات المصرح بها والبوليمرات ومشتقاتها والأجهزة المنزلية والإلكترونية والمعدات الصناعية والسلع الاستهلاكية المصرح بها.", "Trade in permitted goods, including import, export, purchasing, sales and distribution. Imports and exports cover passenger and electric cars, light and heavy machinery, vehicle parts and related equipment, industrial raw materials, petrochemicals, permitted chemicals, polymers and derivatives, appliances, electronics, industrial equipment and permitted consumer goods.", "Импорт, экспорт, закупка, продажа и дистрибуция разрешённых товаров. Ввоз и вывоз легковых машин и электромобилей, лёгкой и тяжёлой техники, автозапчастей и оборудования, промышленного сырья, нефтехимии, разрешённой химической продукции, полимеров и производных, бытовой техники, электроники, промышленного оборудования и разрешённых потребительских товаров."],
+  "صادرات، واردات و توزیع انواع کالاهای اساسی و مصرفی خانوار شامل مواد غذایی، بهداشتی و آشامیدنی.": ["هاوردە، هەناردە و دابەشکردنی کاڵای سەرەکیی ماڵ، خواردن و کەلوپەلی پاکوخاوێنی و خواردنەوە.", "تصدير واستيراد وتوزيع السلع المنزلية الأساسية والاستهلاكية والأغذية ومنتجات النظافة والمشروبات.", "Import, export and distribution of household essentials, food, hygiene products and beverages.", "Импорт, экспорт и дистрибуция товаров первой необходимости, продуктов, средств гигиены и напитков."],
+  "صادرات و واردات انواع تجهیزات پزشکی، دارویی و سلامت‌محور.": ["هاوردە و هەناردەی ئامێری پزیشکی و دەرمانی و تەندروستی.", "استيراد وتصدير المعدات الطبية والصيدلانية والصحية.", "Import and export of medical, pharmaceutical and healthcare equipment.", "Импорт и экспорт медицинского и фармацевтического оборудования и товаров для здоровья."],
+  "صادرات و واردات انواع مصالح ساختمانی، تجهیزات عمرانی و مواد مورد نیاز در پروژه‌های عمرانی، صنعتی و پروژه‌های مرتبط.": ["هاوردە و هەناردەی کەرەستەی بیناسازی، ئامێر و پێداویستیی پڕۆژەی ئاوەدانی و پیشەسازی.", "تصدير واستيراد مواد ومعدات البناء ولوازم المشاريع المدنية والصناعية.", "Import and export of building materials, construction equipment and supplies for civil and industrial projects.", "Импорт и экспорт стройматериалов, строительной техники и материалов для гражданских и промышленных проектов."],
+  "واردات و صادرات ماشین‌آلات کشاورزی و نهاده‌ها و ادوات کشاورزی شامل انواع کود، بذر، سموم مجاز و تجهیزات مرتبط.": ["هاوردە و هەناردەی ئامێر و کەرەستەی کشتوکاڵ، پەین، تۆو، دەرمانی ڕێپێدراو و کەلوپەلی پەیوەندیدار.", "استيراد وتصدير الآلات والأدوات والمستلزمات الزراعية والأسمدة والبذور والمبيدات المصرح بها والمعدات ذات الصلة.", "Import and export of farm machinery, tools, inputs, fertilisers, seeds, permitted pesticides and related equipment.", "Импорт и экспорт сельхозтехники, инвентаря, удобрений, семян, разрешённых пестицидов и оборудования."],
+  "انجام امور مربوط به ترانزیت کالا، حق‌العمل‌کاری گمرکی، ترخیص کالا، انبارداری، بسته‌بندی، لجستیک و حمل‌ونقل داخلی و بین‌المللی؛ اخذ و اعطای نمایندگی از شرکت‌های داخلی و خارجی؛ مشارکت و سرمایه‌گذاری در پروژه‌های تجاری، صنعتی و خدماتی در داخل و خارج از کشور؛ شرکت در مناقصات و مزایدات دولتی و خصوصی؛ ایجاد شعب و نمایندگی در داخل و خارج از کشور؛ نمایندگی فروش و خدمات پس از فروش خودرو و قطعات آن؛ واردات و صادرات انواع کالاهای خوراکی مجاز.": ["ترانزیت، ناوبژیوانی و ترخیص لە گومرک، کۆگا، پاکەتکردن، لۆجستیک و گواستنەوەی ناوخۆ و نێودەوڵەتی. پێدان و وەرگرتنی نوێنەرایەتی، لق، هاوبەشی و وەبەرهێنان لە بازرگانی، پیشەسازی و خزمەتگوزاری لە ناوخۆ و دەرەوە. بەشداری لە تەندەر و مزایدەی گشتی و تایبەت، نوێنەرایەتی فرۆشتن و خزمەتی دوای فرۆشتنی ئۆتۆمبێل و پارچە و هاوردە و هەناردەی خواردنی ڕێپێدراو.", "الترانزيت والوساطة والتخليص الجمركي والتخزين والتعبئة والخدمات اللوجستية والنقل الداخلي والدولي. منح الوكالات وقبولها وفتح فروع والاستثمار والشراكة في المشاريع التجارية والصناعية والخدمية محليًا ودوليًا. المناقصات والمزادات العامة والخاصة ووكالات البيع وخدمة ما بعد البيع للسيارات وقطعها واستيراد وتصدير الأغذية المسموح بها.", "Transit, customs brokerage and clearance, storage, packing, logistics and domestic and international transport. Agency agreements, branches, joint ventures and investment in trade, industry and services at home and abroad. Public and private tenders and auctions, vehicle and parts sales representation and after-sales service, and trade in permitted foods.", "Транзит, таможенное представительство и оформление, хранение, упаковка, логистика и перевозки в стране и за рубежом. Выдача и получение агентских прав, открытие филиалов, участие и инвестиции в торговые, промышленные и сервисные проекты в стране и за рубежом. Государственные и частные торги, представительство по продажам и сервису авто и запчастей, импорт и экспорт разрешённых пищевых товаров."],
+  "برای پیگیری، مشخصات درخواست و تاریخ ارسال را در همان گفت‌وگوی واتساپ یا ایمیل به شرکت اعلام کنید.": ["بۆ بەدواداچوون وردەکاری و بەرواری ناردنی داواکاری لە هەمان گفتوگۆی واتساپ یان ئیمەیل بنێرە.", "للمتابعة أرسل تفاصيل الطلب وتاريخ الإرسال في محادثة واتساب أو سلسلة البريد نفسها.", "For follow-up, reply in the same WhatsApp chat or email thread with the enquiry details and date sent.", "Для уточнения статуса укажите детали заявки и дату отправки в той же переписке по WhatsApp или электронной почте."],
+  "ماشین سنگین، راهسازی و کشاورزی": ["ئامێری قورس و ڕێگاسازی و کشتوکاڵ", "آليات ثقيلة ومعدات طرق وزراعة", "Heavy, road and farm equipment", "Тяжёлая, дорожная и сельскохозяйственная техника"],
+  "محصولات دارویی و سلامت‌محور": ["بەرهەمی دەرمانی و تەندروستی", "منتجات دوائية وصحية", "Pharmaceutical and health products", "Фармацевтика и товары для здоровья"],
+  "لوازم خانگی و تجهیزات الکترونیکی": ["کەلوپەلی ماڵ و ئەلیکترۆنی", "أجهزة منزلية وإلكترونيات", "Appliances and electronics", "Бытовая техника и электроника"],
+  "مواد اولیه پتروشیمی و پلیمری": ["پترۆکیمیا و پۆلیمەر", "مواد بتروكيماوية وبوليمرات", "Petrochemicals and polymers", "Нефтехимия и полимеры"],
+  "مصالح پروژه‌های صنعتی و عمرانی": ["کەرەستەی پیشەسازی و بیناسازی", "مواد المشاريع الصناعية والإنشائية", "Industrial and construction supplies", "Материалы для промышленности и строительства"],
+  "کالاهای اساسی و مواد غذایی": ["کاڵای سەرەکی و خواردن", "سلع أساسية وأغذية", "Essentials and food", "Товары первой необходимости и продукты"],
+  "بازرگانی و واردات و صادرات کالای مجاز": ["بازرگانی و هاوردە و هەناردەی کاڵای ڕێپێدراو", "تجارة واستيراد وتصدير السلع المسموح بها", "Trade, import and export of permitted goods", "Торговля, ввоз и вывоз разрешённых товаров"],
+  "ترانزیت، حق‌العمل‌کاری گمرکی و ترخیص": ["ترانزیت و ناوبژیوانی و ترخیصی گومرک", "ترانزيت ووساطة وتخليص جمركي", "Transit, customs brokerage and clearance", "Транзит, брокерские услуги и таможенное оформление"],
+  "مناقصات و مزایدات دولتی و خصوصی": ["تەندەر و مزایدەی گشتی و تایبەت", "مناقصات ومزادات عامة وخاصة", "Public and private tenders and auctions", "Государственные и частные торги"],
+  "مشارکت و سرمایه‌گذاری در پروژه‌ها": ["هاوبەشی و وەبەرهێنان لە پڕۆژە", "شراكات واستثمار في المشاريع", "Project partnerships and investment", "Партнёрство и инвестиции в проекты"],
+  "اخذ و اعطای نمایندگی": ["وەرگرتن و پێدانی نوێنەرایەتی", "منح الوكالات وقبولها", "Agency agreements", "Агентские соглашения"]
+};
+  function localLabel(value) {
+    return extraLabels[value]?.[['ku','ar','en','ru'].indexOf(current)] || value;
+  }
+  const labels = Array.from(document.querySelectorAll('[data-extra-label]'),el=>[el,el.textContent]);
   function applyLang(code) {
     if (!DICT[code]) code = 'fa';
     current = code;
+    for (const [el, original] of labels) el.textContent = localLabel(original);
     var meta = DICT[code];
 
     document.documentElement.lang = meta._lang;
@@ -1797,9 +1848,9 @@ window.TGR_NEWS = [
     });
 
     var division = document.body.dataset.division;
-    document.title = division ? t(division) + ' | ' + t('brand.name') : t('meta.title');
-    var md = $('meta[name="description"]');
-    if (md) md.setAttribute('content', t(({'nav.fields':'fld.lead',mediaHub:'mediaDesc',profileTitle:'profileDesc'})[division] || (division ? division + 'Text' : 'meta.desc')));
+    document.title = code === 'fa' ? pageTitle : (division ? t(division) + ' | ' + t('brand.name') : t('meta.title'));
+    var descriptionKey = ({'nav.fields':'fld.lead',mediaHub:'mediaDesc',profileTitle:'profileDesc'})[division];
+    if (md) md.content = code === 'fa' ? pageDescription : t(descriptionKey || (division ? division + 'Text' : 'meta.desc'));
 
     $$('.langs button').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === code));
@@ -1900,8 +1951,33 @@ window.TGR_NEWS = [
       dotsBox.appendChild(b);
     });
 
+    // Load only the requested poster and its successor. Guard against rapid taps.
+    var requestId = 0;
+    function prepare(i) {
+      var slide = slides[i];
+      var image = $('img', slide);
+      image.loading = 'eager';
+      slide.hidden = false;
+      return image;
+    }
     function go(n) {
       idx = (n + slides.length) % slides.length;
+      var id = ++requestId;
+      var image = prepare(idx);
+      if (image.complete && image.naturalWidth) {
+        showSlide();
+        return;
+      }
+      function ready() {
+        image.removeEventListener('load', ready);
+        image.removeEventListener('error', ready);
+        if (id === requestId && image.naturalWidth) showSlide();
+      }
+      image.addEventListener('load', ready);
+      image.addEventListener('error', ready);
+    }
+    function showSlide() {
+      prepare((idx + 1) % slides.length);
       slides.forEach(function (s, i) {
         s.classList.toggle('is-active', i === idx);
         s.setAttribute('aria-hidden', String(i !== idx));
@@ -1913,16 +1989,27 @@ window.TGR_NEWS = [
     function next() { go(idx + 1); }
     function prev() { go(idx - 1); }
     var pause = $('.slideshow-pause');
-    var paused = false;
-    pause.addEventListener('click', function () {
-      paused = !paused;
+    var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var paused = motion.matches;
+    function reflectPause() {
       pause.setAttribute('aria-pressed', String(paused));
       pause.textContent = paused ? '▶' : 'Ⅱ';
-      if (paused) stop(); else start();
+    }
+    reflectPause();
+    motion.addEventListener('change', function () {
+      if (motion.matches) { paused = true; stop(); reflectPause(); }
     });
-    function start() {
-      if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      stop(); timer = setInterval(next, DELAY);
+    pause.addEventListener('click', function () {
+      paused = !paused;
+      reflectPause();
+      if (paused) stop(); else start(true);
+    });
+    function start(explicit) {
+      stop();
+      if (paused || document.hidden || x0 !== null) return;
+      if (explicit !== true && (slider.matches(':focus-within') ||
+          (window.matchMedia('(hover: hover)').matches && slider.matches(':hover')))) return;
+      timer = setInterval(next, DELAY);
     }
     function stop() { if (timer) { clearInterval(timer); timer = null; } }
     function restart() { start(); }
@@ -1934,13 +2021,14 @@ window.TGR_NEWS = [
     slider.addEventListener('mouseenter', stop);
     slider.addEventListener('mouseleave', start);
     slider.addEventListener('focusin', stop);
-    slider.addEventListener('focusout', start);
+    slider.addEventListener('focusout', function () { requestAnimationFrame(function () { start(); }); });
     document.addEventListener('visibilitychange', function () {
       document.hidden ? stop() : start();
     });
 
     var x0 = null;
     slider.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; stop(); }, { passive: true });
+    slider.addEventListener('touchcancel', function () { x0 = null; start(); }, { passive: true });
     slider.addEventListener('touchend', function (e) {
       if (x0 === null) return;
       var dx = e.changedTouches[0].clientX - x0;
@@ -2047,18 +2135,18 @@ window.TGR_NEWS = [
       fig.className = 'gal-item';
       fig.tabIndex = 0;
       fig.setAttribute('role', 'button');
-      fig.setAttribute('aria-label', it.alt || it.cap || '');
+      fig.setAttribute('aria-label', (current === 'fa' ? it.alt : localLabel(it.cap)) || it.cap || '');
 
       var img = document.createElement('img');
       img.src = it.thumb || it.src;
-      img.alt = it.alt || '';
+      img.alt = (current === 'fa' ? it.alt : localLabel(it.cap)) || '';
       img.loading = (i < 4) ? 'eager' : 'lazy';
       img.decoding = 'async';
       fig.appendChild(img);
 
       if (it.cap) {
         var cap = document.createElement('figcaption');
-        cap.textContent = it.cap;
+        cap.textContent = localLabel(it.cap);
         fig.appendChild(cap);
       }
       fig.addEventListener('click', function () { openLb(i); });
@@ -2081,8 +2169,8 @@ window.TGR_NEWS = [
     var it = view[lbIdx];
     if (!it) return;
     lbImg.src = it.src;
-    lbImg.alt = it.alt || '';
-    lbCap.textContent = it.cap || '';
+    lbImg.alt = (current === 'fa' ? it.alt : localLabel(it.cap)) || '';
+    lbCap.textContent = localLabel(it.cap) || '';
   }
   function openLb(i) {
     if (!lb || !view.length) return;

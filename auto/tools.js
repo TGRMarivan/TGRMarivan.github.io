@@ -9,6 +9,16 @@
   const format = n => new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits: 0}).format(n);
   let quotes = {};
   let busy = false;
+  function fresh(quote) {
+    if (!quote || quote.stale) return false;
+    const age = Date.now() - Date.parse(quote.timestamp);
+    return age >= 0 && age <= 3600000;
+  }
+  function fillDollarRate() {
+    if (box && !box.dataset.edited) {
+      box.elements.usdRate.value = fresh(quotes.usd) ? String(quotes.usd.price) : '';
+    }
+  }
   function showQuotes() {
     if (!refresh) return;
     const displayedTimes = [];
@@ -26,7 +36,7 @@
       unit.textContent = ' ' + text('ریال');
       field.replaceChildren(format(quote.price), unit);
       const time = new Intl.DateTimeFormat(document.documentElement.lang, {dateStyle:'short', timeStyle:'short', timeZone:'Asia/Tehran'}).format(new Date(quote.timestamp));
-      const caption = time + (quote.stale || Date.now()-Date.parse(quote.timestamp)>3600000 ? ' · '+text('آخرین نرخ ثبت‌شده') : '');
+      const caption = time + (!fresh(quote) ? ' · '+text('آخرین نرخ ثبت‌شده') : '');
       document.getElementById(key+'Time').textContent = caption;
       displayedTimes.push(caption);
     }
@@ -53,13 +63,15 @@
       for (const key of ['usd','eur','iqd']) {
         const q = rates.find(row => row.symbol === key.toUpperCase()+'_IRR_FREE' && row.market==='iran_free');
         if (!q || !['IRT','IRR'].includes(q.currency) || !(q.unit_size>0) || !(q.price>0) || !Number.isFinite(Date.parse(q.timestamp))) continue;
-        next[key] = {price:q.price*(q.currency==='IRT'?10:1)/q.unit_size,timestamp:q.timestamp,stale:q.stale};
+        const price = q.price * (q.currency==='IRT' ? 10 : 1) / q.unit_size;
+        if (!Number.isFinite(price) || price <= 0) continue;
+        next[key] = {price,timestamp:q.timestamp,stale:q.stale};
         found++;
       }
       if (!found) throw Error();
       quotes = next;
       showQuotes();
-      if (quotes.usd && box && !box.dataset.edited) box.elements.usdRate.value = String(quotes.usd.price);
+      if (!result?.textContent) fillDollarRate();
       if (status) status.textContent = text(found===3 ? 'زمان نمایش، زمان اعلام منبع است. بررسی خودکار هر یک دقیقه انجام می‌شود.' : 'برخی نرخ‌ها هنوز از منبع دریافت نشده‌اند.');
     } catch {
       if (status) {
@@ -94,10 +106,17 @@
   }
   function clear(){result.textContent=''; print.hidden=true;}
   box.addEventListener('input',event=>{event.target.setCustomValidity('');if(event.target.name==='usdRate')box.dataset.edited='1';clear();});
-  box.addEventListener('reset',()=>{clear();for (const el of box.querySelectorAll('input')) el.setCustomValidity('');});
+  box.addEventListener('reset',()=>{
+    clear();
+    delete box.dataset.edited;
+    for (const el of box.querySelectorAll('input')) el.setCustomValidity('');
+  });
   box.addEventListener('submit',event=>{
     event.preventDefault();
-    let values={};
+    if (box.elements.usdRate.value && !box.dataset.edited && !fresh(quotes.usd)) {
+      box.elements.usdRate.value = '';
+    }
+    const values={};
     for (const field of box.querySelectorAll('[name]')) {
       const value=number(field);
       if (!Number.isFinite(value)||value<0||(['value','baseRate'].includes(field.name)&&value===0)) {
@@ -109,7 +128,17 @@
     if (!Number.isSafeInteger(Math.round(total))||!Number.isSafeInteger(Math.round(base))) {result.textContent=text('مبلغ خارج از محدوده محاسبه است.');return;}
     const lines=[[text('ارزش مبنا'),base],[text('عوارض'),duty],[text('پلاک و بیمه'),values.plate],[text('سایر هزینه‌ها'),values.fees],[text('جمع برآورد'),total]];
     result.replaceChildren(...lines.map(([label, amount])=>{const p=document.createElement('p');p.textContent=label+' · '+format(amount)+' '+text('ریال');return p;}));
-    if(values.usdRate>0){const p=document.createElement('p');p.textContent=text('معادل دلار')+' · '+new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:2}).format(total/values.usdRate);result.append(p);}
+    if (values.usdRate > 0) {
+      const usd = total / values.usdRate;
+      const p = document.createElement('p');
+      const amount = new Intl.NumberFormat(document.documentElement.lang, {maximumFractionDigits:2});
+      const converted = usd > 0 && usd < 0.01 ? '< ' + amount.format(0.01) : amount.format(usd);
+      const value = document.createElement('bdi');
+      value.dir = 'ltr';
+      value.textContent = Number.isFinite(usd) ? converted : '—';
+      p.append(text('معادل دلار') + ' · ', value);
+      result.append(p);
+    }
     print.hidden=false;
   });
   print.addEventListener('click',()=>window.print());

@@ -46,7 +46,8 @@ section:has(> .wrap > .section-fold) {padding-block:.45rem}
 .section-fold .sec-head {margin-block:1rem}
 .section-fold .sec-head .rule {display:none}
 #gallery .gal-grid {display:block;max-width:52rem;margin:auto}
-#gallery .gal-item {margin:0}
+#gallery .gal-item {margin:0;aspect-ratio:auto}
+#gallery .gal-item figcaption {position:static;background:#fff;border-top:1px solid var(--line);line-height:1.75}
 #gallery .gal-item img {display:block;aspect-ratio:16/8;width:100%;height:auto;object-fit:contain;background:#f2f4f4}
 .gallery-filter {width:fit-content;max-width:100%;margin:auto}
 .gallery-filter summary {width:fit-content;margin:auto}

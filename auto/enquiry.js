@@ -15,7 +15,7 @@ if (model) {
 }
 form.addEventListener('submit', event => {
   event.preventDefault();
-  const lines = ['درخواست اطلاعات واردات خودرو از تجارت گستر روژمان'];
+  const lines = [window.autoText('درخواست اطلاعات واردات خودرو از تجارت گستر روژمان')];
   for (const field of form.querySelectorAll('[name]')) {
     if (field.disabled || !field.value.trim()) continue;
     const value = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value.trim();
@@ -30,16 +30,19 @@ form.addEventListener('submit', event => {
     : 'https://wa.me/' + channel + '?text=' + body;
   const link = document.createElement('a');
   link.href = destination;
-  link.textContent = email ? 'باز کردن ایمیل' : 'باز کردن واتساپ';
-  feedback.replaceChildren('پیام شما آماده است. ', link);
+  link.textContent = window.autoText(email ? 'باز کردن ایمیل' : 'باز کردن واتساپ');
+  feedback.replaceChildren(window.autoText('پیام را در برنامه انتخابی خود ارسال کنید. سایت درخواست را ذخیره نمی‌کند.') + ' ', link);
   link.click();
 });
 form.elements.model.addEventListener('change', () => {
   const match=Array.from(document.querySelectorAll('#models option')).find(option=>option.value===form.elements.model.value);
-  if(match){form.elements.brand.value=match.dataset.brand;form.elements.body.value=match.dataset.body;form.elements.fuel.value=match.dataset.fuel;}
+  if(match){
+    if (match.dataset.id === 'crown') form.elements.requestType.value = requestTypes.new;
+    form.elements.brand.value=match.dataset.brand;form.elements.brand.setCustomValidity('');form.elements.body.value=match.dataset.body;form.elements.fuel.value=match.dataset.fuel;}
 });
 const requestTypes = {new:'صفر', used:'کارکرده', luxury:'لوکس', pickup:'پیکاپ'};
-if (requestTypes[params.get('category')]) form.elements.requestType.value = requestTypes[params.get('category')];
+if (model?.dataset.id === 'crown') form.elements.requestType.value = requestTypes.new;
+else if (requestTypes[params.get('category')]) form.elements.requestType.value = requestTypes[params.get('category')];
 function updateFields(){
   form.elements.mileage.disabled = form.elements.requestType.value !== 'کارکرده';
   form.elements.mileage.closest('.field').hidden = form.elements.mileage.disabled;
@@ -49,8 +52,3 @@ function updateFields(){
 }
 form.addEventListener('change',updateFields);
 updateFields();
-form.addEventListener('invalid', event=>{
-  const field=event.target;
-  field.setCustomValidity(field.validity.valueMissing?'لطفاً این فیلد ضروری را تکمیل کنید.':'لطفاً مقدار واردشده را بررسی کنید.');
-},true);
-form.addEventListener('input',event=>event.target.setCustomValidity(''));

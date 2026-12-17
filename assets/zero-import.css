@@ -50,5 +50,13 @@
 @media(min-width:701px){#posters .poster-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}#posters .poster-gallery figure:not(.zero-poster)>a{aspect-ratio:2/1}}
 @media(max-width:370px){.zero-actions{grid-template-columns:1fr}}
 
-#plates #conditions{scroll-margin-block-start:-12px}
-.zero-poster .zero-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#plates #conditions{scroll-margin-block-start:5rem}
+.zero-poster .zero-reader,.zero-poster .poster-context{
+ display:block;white-space:normal;font-size:.96rem;font-weight:450;line-height:1.9;
+ margin-block-start:.45rem;color:#203e56;max-width:85ch;
+}
+.zero-poster .poster-context{color:#425a6c;font-size:.9rem}
+.zero-poster .zero-reader{
+ background:#f2f7fa;border-inline-start:3px solid #b59757;border-radius:.3rem;
+ padding:.65rem 1rem;
+}

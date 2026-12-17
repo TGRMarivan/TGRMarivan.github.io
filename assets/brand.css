@@ -109,3 +109,20 @@ body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;m
 
 /* Preserve exact proportions of official emblems in slides 4–7. */
 #home .slider .slides > .slide:nth-child(n+4) > img{object-fit:contain;object-position:left center}
+
+/* Preserve the complete sedan photo, including its wider framing. */
+#crown > img,.vehicle-flow .feature-car img[src$="crown-sedan.webp"]{
+ object-fit:contain;background:#f4f6f7;
+}
+#carlist .car{scroll-margin-block-start:5rem}
+#carlist .car:target{border-color:#a88b4d;box-shadow:0 0 0 2px #b69a5836}
+.vehicle-flow .feature-car{min-width:0}
+.vehicle-flow .feature-car a div{min-width:0;overflow-wrap:anywhere}
+@media(min-width:701px){
+ .vehicle-flow .featured{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(min-width:1024px){
+ .vehicle-flow .featured{grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem}
+ .vehicle-flow .feature-car a div{padding:.8rem 1rem 1rem}
+ .vehicle-flow .feature-car h3{font-size:1.08rem;line-height:1.65}
+}

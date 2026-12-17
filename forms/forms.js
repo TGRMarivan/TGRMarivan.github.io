@@ -1,4 +1,37 @@
 'use strict';
+// Reject blank required answers and unusable phone numbers before preparing a message.
+function validateContact(field) {
+  if (!field.required || field.disabled || !field.matches('input,textarea')) return;
+  const value = field.value.trim();
+  let issue = '';
+  if (!value) issue = 'لطفاً این فیلد ضروری را تکمیل کنید.';
+  else if (field.type === 'tel') {
+    const phone = value.replace(/[\s()\-]/g, '');
+    if (!/^\+?[0-9۰-۹٠-٩]{7,15}$/.test(phone)) issue = 'شماره تماس باید بین ۷ تا ۱۵ رقم داشته باشد.';
+  }
+  field.setCustomValidity(issue ? window.autoText(issue) : '');
+}
+for (const form of document.querySelectorAll('form[data-mailto], #requestForm')) {
+  function checkFields() {
+    for (const field of form.querySelectorAll('input,textarea')) validateContact(field);
+  }
+  form.addEventListener('input', event => {
+    validateContact(event.target);
+    form.querySelector('[role=status]')?.replaceChildren();
+  });
+  form.addEventListener('change', checkFields);
+  form.addEventListener('submit', event => {
+    checkFields();
+    if (!form.reportValidity()) {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+    }
+  }, true);
+  window.addEventListener('auto-language-change', () => {
+    form.querySelector('[role=status]')?.replaceChildren();
+    checkFields();
+  });
+}
 for (const form of document.querySelectorAll('form[data-mailto]')) {
   form.addEventListener('submit', event => {
     event.preventDefault();
@@ -15,7 +48,7 @@ for (const form of document.querySelectorAll('form[data-mailto]')) {
       feedback.setAttribute('role','status');
       form.append(feedback);
     }
-    feedback.replaceChildren(link);
+    feedback.replaceChildren(window.autoText('پیام را در برنامه انتخابی خود ارسال کنید. سایت درخواست را ذخیره نمی‌کند.') + ' ', link);
     link.click();
   });
 }
