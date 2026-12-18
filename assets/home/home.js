@@ -1939,6 +1939,18 @@ window.TGR_NEWS = [
   /* ------------------------------------------------------------------
      ۳) اسلایدر
   ------------------------------------------------------------------ */
+  // Retry a failed sector thumbnail once, including failures before this deferred script ran.
+  $$('.sectors img').forEach(function (image) {
+    function retry() {
+      image.removeEventListener('error', retry);
+      const url = new URL(image.src);
+      url.searchParams.set('retry', '1');
+      setTimeout(function () { image.src = url.href; }, 750);
+    }
+    image.addEventListener('error', retry);
+    if (image.complete && !image.naturalWidth) retry();
+  });
+
   var slides = $$('.slide'), dotsBox = $('.dots');
   if (slides.length && dotsBox) {
     var idx = 0, timer = null, DELAY = 5500;
