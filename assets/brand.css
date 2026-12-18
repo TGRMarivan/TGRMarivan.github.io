@@ -117,3 +117,66 @@ body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;m
  .vehicle-flow .feature-car a div{padding:.8rem 1rem 1rem}
  .vehicle-flow .feature-car h3{font-size:1.08rem;line-height:1.65}
 }
+
+/* One compact utility panel on phones. Keep the 11 flags together. */
+@media screen and (max-width:760px) {
+  body .trade-utility{padding-block:4px}
+  body .trade-utility .utility-inner{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:0;
+    padding:0 clamp(8px,2.4vw,14px);
+    border:1px solid #ffffff38;
+    border-radius:.55rem;
+    background:#0e2946;
+  }
+  .utility-inner .market-flags{
+    display:flex;
+    flex-wrap:nowrap;
+    max-width:none;
+    justify-content:space-between;
+    gap:0;
+    padding-block:5px;
+    border-bottom:1px solid #ffffff24;
+  }
+  .utility-inner .market-flags img{
+    width:min(6.6%,22px);
+    height:auto;
+    aspect-ratio:4/3;
+    object-fit:contain;
+  }
+  .utility-inner .trade-clock{
+    display:grid;
+    grid-template-columns:minmax(0,max-content) auto auto;
+    align-items:center;
+    justify-content:space-between;
+    gap:2px .4rem;
+    padding-block:4px;
+    font-size:clamp(.7rem,3.15vw,.81rem);
+    line-height:1.45;
+    text-align:center;
+  }
+  .utility-inner .trade-clock time{
+    grid-column:auto;
+    min-width:0;
+    unicode-bidi:plaintext;
+    text-wrap:balance;
+  }
+  .utility-inner .trade-clock span{white-space:nowrap;color:#e3edf6}
+  .utility-inner .trade-clock button{justify-self:end}
+}
+
+@media screen and (max-width:480px) {
+  html:lang(ru) .utility-inner .trade-clock{grid-template-columns:1fr auto}
+  html:lang(ru) .utility-inner .trade-clock time{grid-column:1;justify-self:start}
+  html:lang(ru) .utility-inner .trade-clock span{grid-column:1;justify-self:start}
+  html:lang(ru) .utility-inner .trade-clock button{grid-area:1/2/3/3}
+}
+
+/* Widen only the desktop flag and calendar row. */
+@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  body .trade-utility .utility-inner{
+    width:96%;
+    max-width:1440px;
+  }
+}
