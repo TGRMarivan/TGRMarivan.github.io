@@ -180,3 +180,15 @@ body #home .hero-grid.wrap:not(.reading,.forms-page,.utility-inner){width:100%;m
     max-width:1440px;
   }
 }
+
+/* Align the desktop Earth banner with the flags, revealing more of the horizon. */
+@media screen and (min-width:1024px) and (hover:hover) and (pointer:fine) {
+  body .illustrated-header .topbar > .wrap:not(.utility-inner) {
+    box-sizing:border-box;
+    width:96%;
+    max-width:1440px;
+    padding-inline:.65rem;
+    padding-block:calc(var(--tgr-header-padding) * var(--tgr-header-scale) + clamp(8px, 2vh, 21px));
+  }
+  .illustrated-header > .trade-panorama {object-position:center 3%}
+}
