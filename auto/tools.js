@@ -101,8 +101,20 @@
   }
   if (!box) return;
   function number(field) {
-    const raw=field.value.trim().replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٬,]/g,'').replace(/٫/g,'.');
-    return !raw && !field.required ? 0 : /^\d+(\.\d+)?$/.test(raw) ? Number(raw) : NaN;
+    const raw = field.value.trim()
+      .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+      .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+      .replace(/٫/g, '.');
+    if (!raw) return field.required ? NaN : 0;
+    // Only strip verified thousands groups in amounts. Rates in percent use
+    // a single decimal separator, so 12,5 must never become 125.
+    if (field.name !== 'percent') {
+      if (/^[1-9]\d{0,2}(,\d{3})+(\.\d+)?$/.test(raw)) return Number(raw.replace(/,/g, ''));
+      if (/^[1-9]\d{0,2}(٬\d{3})+([.,،]\d+)?$/.test(raw)) {
+        return Number(raw.replace(/٬/g, '').replace(/[,،]/, '.'));
+      }
+    }
+    return /^\d+([.,،]\d+)?$/.test(raw) ? Number(raw.replace(/[,،]/, '.')) : NaN;
   }
   function clear(){result.textContent=''; print.hidden=true;}
   box.addEventListener('input',event=>{event.target.setCustomValidity('');if(event.target.name==='usdRate')box.dataset.edited='1';clear();});

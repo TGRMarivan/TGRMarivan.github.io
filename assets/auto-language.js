@@ -16,7 +16,7 @@
     }
   }
   // Keep the original label searchable even when a visitor arrives in another language.
-  for (const label of document.querySelectorAll('.car .variant, #brandfilter option')) label.dataset.original=label.textContent;
+  for (const label of document.querySelectorAll('.car .variant, #brandfilter option, #models option, #req-brand option')) label.dataset.original=label.textContent;
   function change(code) {
     window.autoLanguage=keys.includes(code)?code:'fa';
     document.documentElement.lang=code==='ku'?'ckb':window.autoLanguage;
