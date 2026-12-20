@@ -2134,6 +2134,23 @@ window.TGR_NEWS = [
   }
   document.getElementById('gallery-prev')?.addEventListener('click', function(){stepGallery(-1);});
   document.getElementById('gallery-next')?.addEventListener('click', function(){stepGallery(1);});
+  // A gallery result can point to an image not currently in the DOM.
+  if (galGrid) {
+    function showLinkedPhoto() {
+      const match = /^#photo-(\d+)$/.exec(location.hash);
+      if (!match || !all[Number(match[1]) - 1]) return;
+      activeCat = 'all';
+      galleryIndex = Number(match[1]) - 1;
+      renderGallery();
+      galGrid.scrollIntoView();
+    }
+    window.addEventListener('hashchange', showLinkedPhoto);
+    window.addEventListener('pageshow', showLinkedPhoto);
+    document.addEventListener('click', event => {
+      const link = event.target.closest('#site-results a');
+      if (link && link.hash === location.hash && link.pathname === location.pathname) showLinkedPhoto();
+    });
+  }
   function renderGallery() {
     if (!galGrid) return;
     renderFilters();
