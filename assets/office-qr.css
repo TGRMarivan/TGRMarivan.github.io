@@ -1,0 +1,9 @@
+.tgr-site-code{max-width:62rem;margin:18px auto;padding:16px 10px 0;display:flex;align-items:center;justify-content:center;gap:18px;border-top:1px solid #e6b75a55;text-align:start;box-sizing:border-box}
+.tgr-site-code img{display:block;width:111px;height:111px;flex:none;border-radius:6px;outline:1px solid #dfb86c;background:white}
+.tgr-site-code a{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:16px;max-width:100%;text-decoration:none;color:#f5f7fb}
+.tgr-site-code a:focus-visible{outline:2px solid #f1c161;outline-offset:6px}
+.tgr-site-code bdi{font:600 15px/1.6 Arial,sans-serif;color:#f6cb73;text-decoration:underline;text-underline-offset:4px}
+.tgr-site-code span{display:none;font-size:15px}
+.tgr-site-code :is(strong,bdi){display:block}
+html:lang(fa) .tgr-site-code .fa,html:lang(en) .tgr-site-code .en,html:lang(ru) .tgr-site-code .ru,html:lang(ar) .tgr-site-code .ar,html:lang(ckb) .tgr-site-code .ku,html:lang(ku) .tgr-site-code .ku{display:block;font-weight:600;line-height:1.75;color:#f2f6fa}
+@media print{footer .tgr-site-code{break-inside:avoid}footer .tgr-site-code bdi,footer .tgr-site-code span{color:#102d50!important}}
