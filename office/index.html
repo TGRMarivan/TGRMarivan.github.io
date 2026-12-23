@@ -9,7 +9,7 @@
 <link rel="manifest" href="./app.webmanifest">
 <link rel="apple-touch-icon" href="../assets/tgr-logo.png">
 <link rel="icon" href="../assets/tgr-logo.png">
-<title>راه‌اندازی دفتر روژمان</title>
+<title>راه‌اندازی دفتر روژمان • ۲</title>
 <style>
 *{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:#102544;font:15px/2 system-ui,Tahoma,sans-serif;color:#142847;padding:19px}
 main{width:min(430px,100%);background:#fff;text-align:center;padding:27px 23px;border-radius:22px}
@@ -22,7 +22,7 @@ label:focus-within{outline:2px solid #cb9321}section{padding:9px 13px;background
 </style></head>
 <body><main>
 <img alt="روژمان" src="../assets/tgr-logo.png">
-<h1>راه‌اندازی دفتر روژمان</h1>
+<h1>راه‌اندازی دفتر روژمان • ۲</h1>
 <p>این صفحه فقط برای نصب است. فایل برنامه و اسناد شما به سایت ارسال نمی‌شوند.</p>
 <section id="instructions"><p>در آیفون، این صفحه را با Safari باز کنید. از منوی اشتراک‌گذاری، <bdi>Add to Home Screen</bdi> را انتخاب کنید. اگر گزینه <bdi>Open as Web App</bdi> را دیدید، آن را روشن بگذارید.</p><p>سپس از آیکون «دفتر روژمان» وارد شوید و فایل رمزدار برنامه را از Files انتخاب کنید.</p></section>
 <p id="msg" role="status">بررسی حافظه دستگاه…</p>
@@ -32,7 +32,7 @@ label:focus-within{outline:2px solid #cb9321}section{padding:9px 13px;background
 </main>
 <script>
 (async()=>{
- const digest='7869133407c555f37422b8c10f8b3a799c15eedc8a1ac6c17ba221b5d2209770'
+ const digest='d3c37ba9dd96a37c1f958808dfd602f11a32cb764e2d7c697a8bcd0df4cee8ca',previous='7869133407c555f37422b8c10f8b3a799c15eedc8a1ac6c17ba221b5d2209770'
  const standalone=window.navigator.standalone||matchMedia('(display-mode:standalone)').matches
  const phone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
  const msg=document.getElementById('msg'),pick=document.getElementById('pick'),field=document.getElementById('package'),status=document.getElementById('offline')
@@ -48,6 +48,10 @@ label:focus-within{outline:2px solid #cb9321}section{padding:9px 13px;background
  let c
  async function run(buffer,save){
   const check=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),b=>b.toString(16).padStart(2,'0')).join('')
+  if(check===previous&&!save){
+    msg.textContent='نسخه ۱ در این دستگاه موجود است. ابتدا در همان نسخه پشتیبان رمزدار بگیرید. برای ارتقا، فایل جدید ویرایش ۲ را انتخاب کنید.'
+    const b=document.createElement('button');b.textContent='باز کردن نسخه قبلی';b.style.cssText='padding:10px;font:inherit;border:0;border-radius:8px;cursor:pointer';b.onclick=()=>{document.open();document.write(new TextDecoder().decode(buffer));document.close()};msg.after(b);return false
+  }
   if(check!==digest)throw Error('wrong')
   if(save)await c.put(url,new Response(buffer,{headers:{'Content-Type':'application/octet-stream'}}))
   const html=new TextDecoder().decode(buffer)
@@ -56,9 +60,9 @@ label:focus-within{outline:2px solid #cb9321}section{padding:9px 13px;background
  try{
   c=await caches.open(name)
   const existing=await c.match(url)
-  if(existing){await run(await existing.arrayBuffer(),false);return}
+  if(existing){if(await run(await existing.arrayBuffer(),false)!==false)return}
  }catch(e){if(!c){msg.textContent='ذخیره روی دستگاه در دسترس نیست. حالت خصوصی مرورگر را ببندید.';return}}
- pick.style.display='block';msg.textContent='فقط برای اولین راه‌اندازی، فایل را انتخاب کنید.'
+ pick.style.display='block';if(!document.querySelector('button'))msg.textContent='فقط برای اولین راه‌اندازی، فایل را انتخاب کنید.'
  field.onchange=async()=>{
   const f=field.files[0];if(!f)return
   msg.textContent='در حال بررسی فایل روی دستگاه…'
