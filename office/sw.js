@@ -1,4 +1,4 @@
-const shell='rozhman-office-shell-v22'
+const shell='rozhman-office-shell-v23'
 const root=new URL('./',self.location.href).href
 const urls=['./','./app.webmanifest','../assets/tgr-logo.png'].map(p=>new URL(p,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
