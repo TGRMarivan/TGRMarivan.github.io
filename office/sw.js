@@ -1,9 +1,9 @@
-const shell='rozhman-office-shell-v23'
+const shell='rozhman-office-shell-v24-kartex'
 const root=new URL('./',self.location.href).href
 const urls=['./','./app.webmanifest','../assets/tgr-logo.png'].map(p=>new URL(p,root).href)
 self.addEventListener('install',e=>e.waitUntil((async()=>{
  const c=await caches.open(shell)
- await c.addAll(urls)
+ await c.addAll(urls.map(url=>new Request(url,{cache:'reload'})))
  await self.skipWaiting()
 })()))
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()))
