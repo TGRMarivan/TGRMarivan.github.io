@@ -9,28 +9,102 @@
 <link rel="manifest" href="./app.webmanifest">
 <link rel="apple-touch-icon" href="../assets/tgr-logo.png">
 <link rel="icon" href="../assets/tgr-logo.png">
-<title>راه‌اندازی دفتر روژمان</title>
+<title>دفتر روژمان | نصب دفتر و کارتکس</title>
 <style>
-*{box-sizing:border-box}body{margin:0;display:grid;place-items:center;min-height:100vh;min-height:100dvh;background:#102544;font:15px/2 system-ui,Tahoma,sans-serif;color:#142847;padding:19px}
-main{width:min(430px,100%);background:#fff;text-align:center;padding:27px 23px;border-radius:22px}
-img{width:78px;border-radius:50%}h1{font-size:22px;margin:0}p{margin:8px 0;font-size:14px}
-small{display:block;color:#546782;margin-top:12px}
-label{display:block;background:#255ade;color:white;padding:11px 8px;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:18px}
-input{position:absolute;width:1px;height:1px;opacity:0}
-label:focus-within{outline:2px solid #cb9321}section{padding:9px 13px;background:#eff4fc;border-radius:12px;text-align:right;margin:14px 0}
-#msg{color:#995818}#offline{color:#137660}bdi{font-size:13px;font-weight:600}
+*{box-sizing:border-box}html{background:#0d2038}body{margin:0;min-height:100vh;min-height:100dvh;padding:clamp(12px,4vw,36px) 14px;display:grid;place-items:center;background:radial-gradient(ellipse at 75% 4%,#23486b,transparent 58%),#0d2038;font:15px/1.82 system-ui,Tahoma,sans-serif;color:#142847}
+[hidden]{display:none!important}main{width:min(490px,100%);background:#fff;border-radius:22px;box-shadow:0 12px 50px #06142655;overflow:hidden}
+header{display:flex;align-items:center;gap:15px;padding:24px 24px 19px;border-bottom:1px solid #e6ebf0;background:linear-gradient(120deg,#f3f8fc,white)}
+img{width:72px;height:72px;border-radius:50%;border:1px solid #e6eaf0}h1{font-size:23px;margin:0;line-height:1.55}header p{margin:3px 0 0;font-size:13px;color:#516785}
+article{padding:21px 24px 22px}p{margin:0;font-size:14px}small{display:block;color:#465974;font-size:13px;line-height:1.9;margin-top:8px}a{color:#174c95;text-underline-offset:3px}
+.action{display:flex;align-items:center;justify-content:center;gap:8px;position:relative;text-decoration:none;width:100%;border:1px solid #2557c7;border-radius:12px;font:inherit;font-weight:650;padding:11px 6px;cursor:pointer;background:#2357c8;color:white;min-height:49px}
+.action:focus-visible,label:focus-within{outline:3px solid #d5ab45;outline-offset:3px}.action:hover{background:#1949ae}
+.action svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#pick{background:#eff4ff;color:#1848a5;border-color:#c3d4f1}#pick:hover{background:#e5edfc}
+#pick:has(input:disabled){opacity:.62}input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#instructions{padding:13px 15px;background:#f3f6f9;border-radius:12px;margin:16px 0}#instructions b{font-size:15px}#instructions p{color:#304663;margin:4px 0}
+#install{background:#102e50;border-color:#102e50;margin-top:10px}
+#enter{background:#fff;color:#1949a0;border-color:#ccd9ed;margin-top:12px}
+#msg{color:#864616;font-size:13px;margin:10px 0 0}#msg:empty{margin:0}#offline{color:#1b715d}
+footer{padding:12px 22px 15px;border-top:1px solid #e6ebf0;background:#fafbfd;color:#60718a;font-size:12px;line-height:1.9}bdi{font-size:.94em;font-weight:600}
+@media(max-width:410px){article{padding:17px}header{padding:18px 17px 14px;gap:11px}img{width:60px;height:60px}h1{font-size:21px}footer{padding:10px 17px}}
 </style></head>
 <body><main>
-<img alt="روژمان" src="../assets/tgr-logo.png">
-<h1>راه‌اندازی دفتر روژمان</h1>
-<p>این صفحه فقط برای نصب است. فایل برنامه و اسناد شما به سایت ارسال نمی‌شوند.</p>
-<section id="instructions"><p>در آیفون، این صفحه را با Safari باز کنید. از منوی اشتراک‌گذاری، <bdi>Add to Home Screen</bdi> را انتخاب کنید. اگر گزینه <bdi>Open as Web App</bdi> را دیدید، آن را روشن بگذارید.</p><p>سپس از آیکون «دفتر روژمان» وارد شوید و فایل رمزدار برنامه را از Files انتخاب کنید.</p></section>
-<p id="msg" role="status">بررسی حافظه دستگاه…</p>
-<label id="pick" style="display:none">انتخاب فایل برنامه از دستگاه<input id="package" type="file"></label>
-<small>ابتدا فایل اصلی دفتر (TGR.html یا دفتر روژمان رمزدار.html) را انتخاب کنید. برای افزودن کارتکس، بعد از ورود دکمه «کارتکس» را بزنید.</small>
+<header><img alt="لوگوی روژمان" src="../assets/tgr-logo.png"><div><h1>دفتر روژمان</h1><p>اسناد بازرگانی و کارتکس خودرو در یک برنامه</p></div></header>
+<article>
+<div id="obtain" hidden>
+<a class="action" id="download" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>دانلود بستهٔ کامل دفتر و کارتکس</a>
+<small>برای دانلود، در همین مرورگر با حساب مجاز شرکت <a href="https://github.com/login" target="_blank" rel="noopener noreferrer">وارد گیت‌هاب شوید</a>. فایل ZIP را بدون استخراج ذخیره کنید.</small>
+</div>
+<section id="instructions"><b id="device">نصب روی کامپیوتر</b><p id="steps">در Chrome یا Edge، گزینهٔ نصب برنامه را از نوار نشانی یا منوی مرورگر بزنید. سپس فایل ZIP را در برنامه انتخاب کنید.</p>
+<button type="button" class="action" id="install" hidden>نصب دفتر روژمان</button></section>
+<label class="action" id="pick" hidden><input type="file" id="package" disabled><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 19V5h7l2 3h9v11zM4 12h16"/></svg>انتخاب فایل ZIP از دستگاه</label>
+<small id="hint" hidden>فقط بار اول، همان ZIP را انتخاب کنید. اگر فایل دفتر قدیمی را دارید، نسخهٔ ۲٫۳ با فرمت HTML هم پذیرفته می‌شود.</small>
+<button type="button" class="action" id="enter" hidden>ورود به نسخهٔ فعلی</button>
+<p id="msg" role="status" aria-live="polite">در حال بررسی حافظهٔ دستگاه…</p>
 <small id="offline"></small>
+</article>
+<footer>فایل برنامه و اسناد شما به سایت ارسال نمی‌شوند. پشتیبان دفتر و کارتکس را جداگانه نگه دارید.</footer>
 </main>
 <script>
+// Reads only the two expected entries, without extracting anything to a filesystem.
+// The caller verifies the exact SHA-256 of both decompressed payloads before use.
+async function readOfficePack(file,cardOnly=false){
+ const fail=()=>{throw Error('wrong')}
+ if(file.size<22||file.size>85000000)fail()
+ const tailLen=Math.min(file.size,65557)
+ const tail=new DataView(await file.slice(file.size-tailLen).arrayBuffer())
+ let end=tailLen-22
+ while(end>=0&&(tail.getUint32(end,true)!==0x06054b50||end+22+tail.getUint16(end+20,true)!==tailLen))end--
+ if(end<0||tail.getUint32(end+4,true)!==0)fail()
+ const n=tail.getUint16(end+10,true),len=tail.getUint32(end+12,true),start=tail.getUint32(end+16,true)
+ if(n<2||n>4||len>8192||len<46*n||start+len!==file.size-tailLen+end)fail()
+ const dir=new DataView(await file.slice(start,start+len).arrayBuffer())
+ const entries=new Map()
+ let p=0,base
+ for(let i=0;i<n;i++){
+  if(p+46>len||dir.getUint32(p,true)!==0x02014b50)fail()
+  let u=(d)=>dir.getUint16(p+d,true),v=(d)=>dir.getUint32(p+d,true)
+  const method=u(10),compressed=v(20),size=v(24),l=u(28),idx=v(42),step=46+l+u(30)+u(32)
+  if(p+step>len||l>300||u(8)&1||![0,8].includes(method))fail()
+  const path=new TextDecoder().decode(new Uint8Array(dir.buffer,p+46,l))
+  const m=/^([A-Za-z0-9._-]+\/)?(TGR\.html|Kartex\.html)?$/.exec(path)
+  if(!m||!path||m[1]==='../'||m[1]==='./')fail()
+  p+=step
+  if(!m[2]){if(size!==0)fail();continue}
+  if(base===undefined)base=m[1]||''
+  if((m[1]||'')!==base||entries.has(m[2])||idx+30+compressed>start)fail()
+  if(size!==(m[2]==='TGR.html'?54937018:8640396))fail()
+  entries.set(m[2],{path,method,compressed,size,idx})
+ }
+ if(p!==len||entries.size!==2)fail()
+ async function unpack(name){
+  const {path,method,compressed,size,idx}=entries.get(name)
+  const head=new DataView(await file.slice(idx,idx+30).arrayBuffer())
+  if(head.getUint32(0,true)!==0x04034b50||head.getUint16(8,true)!==method||head.getUint16(6,true)&1)fail()
+  const l=head.getUint16(26,true),offset=idx+30+l+head.getUint16(28,true)
+  if(l!==path.length||offset+compressed>start||await file.slice(idx+30,idx+30+l).text()!==path)fail()
+  const piece=file.slice(offset,offset+compressed)
+  if(method===0){if(size!==compressed)fail();return piece.arrayBuffer()}
+  let inflater
+  try{inflater=new DecompressionStream('deflate-raw')}catch{throw Error('outdated')}
+  const reader=piece.stream().pipeThrough(inflater).getReader()
+  const result=new Uint8Array(size)
+  let count=0
+  try{
+   while(true){
+    const {value,done}=await reader.read()
+    if(done)break
+    if(count+value.length>size)fail()
+    result.set(value,count);count+=value.length
+   }
+  }catch{reader.cancel().catch(()=>{});fail()}
+  if(count!==size)fail()
+  return result.buffer
+ }
+ const kartex=await unpack('Kartex.html')
+ if(cardOnly)return kartex
+ return {kartex,office:await unpack('TGR.html')}
+}
 const officeToolHash='0a582abe45c8c197c1bf793d1b9c8a2996df70cdce7f2744993ca5930083b205',officeZipHash='545cd475b71e697698b4748b1a10ee24b467c2cbfbd7f44f449cc8ed1cdba718'
 // Only the previously verified 2.3 document receives this launcher. All module bytes stay local.
 function addOfficeTools(source){
@@ -65,7 +139,10 @@ function addOfficeTools(source){
  @media(max-width:740px){#bar .rzLaunch{gap:5px;font-size:13px;padding:6px 9px}#bar .rzLaunch .ic{width:18px}}
  @media(max-width:380px){#bar .rzLaunch .ic{display:none}#bar .search input{font-size:14px}#rzTool .rzTop{padding-inline:10px}}
  @media print{body.rzInside #shell,#rzTool{display:none!important}}`
- let doc=source.replace("connect-src 'none';object-src", "connect-src 'none';frame-src 'self';object-src")
+ const pos=source.indexOf('function officeBack(){')
+ if(pos<0)throw Error('wrong')
+ const pivot=pos+'function officeBack(){'.length
+ let doc=source.slice(0,pivot).replace("connect-src 'none';object-src", "connect-src 'none';frame-src 'self';object-src")
  doc=doc.replace(join,()=>css+join)
  doc=doc.replace("nav('fav','star',S.stars.length)", "nav('fav','star',S.stars.length)+button('kartex','کارتکس خودرو','car-front','rzLaunch')")
  doc=doc.replace("+button('backup','<span>پشتیبان‌گیری</span>'", "+button('kartex','کارتکس','car-front','btn rzLaunch','','کارتکس خودرو')+button('backup','<span>پشتیبان‌گیری</span>'")
@@ -75,10 +152,11 @@ function addOfficeTools(source){
  doc=doc.replace("if(MOD.open)return;if(!vaultKey)return;if(e.key==='Escape')","if(MOD.open)return;if(!vaultKey)return;if(document.getElementById('rzTool')){if(e.key==='Escape')window.rzCloseTool();return}if(e.key==='Escape')")
  doc=doc.replace('با این فایل، نسخه‌های ویرایش‌شده','پشتیبان کارتکس جداست و از منوی خود کارتکس گرفته می‌شود. با این فایل، نسخه‌های ویرایش‌شده')
  doc=doc.replace('واحد بازرگانی • ویرایش ۲٫۳','واحد بازرگانی • ۲٫۳ با پشتیبانی کارتکس')
- const script='<script>('+officeToolBridge.toString()+')("'+officeToolHash+'","'+officeZipHash+'")<\/script>'
- return doc.replace('</body>',()=>script+'</body>')
+ const begin=';('+officeToolBridge.toString()+')("'+officeToolHash+'","'+officeZipHash+'",'+readOfficePack.toString()+');\n'
+ doc=doc.replace('function officeBack(){',()=>begin+'function officeBack(){')
+ return doc+source.slice(pivot)
 }
-function officeToolBridge(rawHash,zipHash){
+function officeToolBridge(rawHash,zipHash,readOfficePack){
  'use strict'
  const host=document.getElementById('shell')
  let pane=null,frame=null,origin=null
@@ -134,62 +212,113 @@ function officeToolBridge(rawHash,zipHash){
    msg.textContent=''
   }catch{msg.textContent=c?'فایل ذخیره‌شده تأیید نشد. فایل اصلی کارتکس را دوباره انتخاب کنید.':'ذخیره در دسترس نیست. حالت خصوصی مرورگر را ببندید و دوباره وارد شوید.'}
   if(!active(el)||!c)return
-  msg.insertAdjacentHTML('beforebegin','<p>فقط بار اول، فایل <bdi dir="ltr">Rozhman-Kartex.zip</bdi> یا فایل HTML داخل آن را از دستگاه انتخاب کنید.</p><label>انتخاب فایل کارتکس<input type="file" id="rzPick" aria-label="انتخاب فایل کارتکس"></label>')
+  msg.insertAdjacentHTML('beforebegin','<p>فقط بار اول، ZIP کامل دفتر و کارتکس یا فایل جداگانهٔ کارتکس را انتخاب کنید.</p><label>انتخاب فایل کارتکس<input type="file" id="rzPick" aria-label="انتخاب فایل کارتکس"></label>')
   msg.insertAdjacentHTML('afterend','<small>فایل روی همین دستگاه می‌ماند. اگر پشتیبان <bdi>.rzk</bdi> دارید، آن را در مرحله بعد بازیابی کنید.</small>')
   const field=el.querySelector('input')
   field.onchange=async()=>{
    const f=field.files[0];if(!f||!active(el))return
    field.disabled=true;msg.textContent='بررسی فایل کارتکس…'
    try{
-    if(f.size>10000000)throw Error('wrong')
-    const data=await validate(await f.arrayBuffer())
+    if(f.size>85000000)throw Error('wrong')
+    const data=await validate(f.size>10000000?await readOfficePack(f,true):await f.arrayBuffer())
     if(!active(el))return
     await c.put(url,new Response(data,{headers:{'Content-Type':'application/octet-stream'}}))
     mount(el,data)
-   }catch(e){msg.textContent=e.message==='wrong'?'این فایل کارتکس تأیید نشد. فایل اصلی ZIP یا HTML را انتخاب کنید.':'ذخیره انجام نشد. فضای خالی دستگاه و دسترسی مرورگر را بررسی کنید.'}
+   }catch(e){msg.textContent=e.message==='outdated'?'مرورگر را به‌روز کنید یا فایل Kartex.html را از ZIP انتخاب کنید.':e.message==='wrong'?'این فایل کارتکس تأیید نشد. فایل اصلی ZIP یا HTML را انتخاب کنید.':'ذخیره انجام نشد. فضای خالی دستگاه و دسترسی مرورگر را بررسی کنید.'}
    finally{field.value='';field.disabled=false}
   }
  }
 }
 
-(async()=>{
- const digest='81a2f46aa2427094f680abe27a128e7d7f9dc7b21e8cd20af907d7037a776662',previous='7869133407c555f37422b8c10f8b3a799c15eedc8a1ac6c17ba221b5d2209770'
+;(async()=>{
+ const digest='81a2f46aa2427094f680abe27a128e7d7f9dc7b21e8cd20af907d7037a776662'
+ const previous=['7869133407c555f37422b8c10f8b3a799c15eedc8a1ac6c17ba221b5d2209770','a65a42fe3d8012132b968cdfcf91343bbac6f17ecdc109c59c611258b4627c2d','8b15c5b54d83aade46b0c2746b3b63c77bc0fcdb10241396ba002e32e21a44af','d3c37ba9dd96a37c1f958808dfd602f11a32cb764e2d7c697a8bcd0df4cee8ca']
+ const id=s=>document.getElementById(s)
  const standalone=window.navigator.standalone||matchMedia('(display-mode:standalone)').matches
  const phone=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
- const msg=document.getElementById('msg'),pick=document.getElementById('pick'),field=document.getElementById('package'),status=document.getElementById('offline')
- if(standalone)document.getElementById('instructions').hidden=true
- if(!phone&&!standalone)document.getElementById('instructions').textContent='در کامپیوتر با Chrome یا Edge به‌روز، فایل برنامه را از همین دستگاه انتخاب کنید. در صورت تمایل از منوی مرورگر، گزینهٔ نصب برنامه را بزنید. برای دسترسی به اسناد بعداً با همان مرورگر و همان حساب مرورگر وارد شوید.'
- if(!standalone&&/Android/.test(navigator.userAgent))document.getElementById('instructions').textContent='در Chrome، از منوی سه‌نقطه گزینه نصب برنامه یا افزودن به صفحه اصلی را بزنید. سپس از آیکون دفتر، فایل اصلی دفتر را انتخاب کنید. اگر نسخهٔ جداگانهٔ کارتکس را دارید، ابتدا از آن پشتیبان بگیرید.'
+ const android=/Android/.test(navigator.userAgent),msg=id('msg'),field=id('package')
+ const addr=new URL(location.href),key=addr.hash.slice(1)
+ const setup=addr.pathname.endsWith('/install.html')||!!key
+ const packageURL=new URL('./local-package',addr).href,cardURL=new URL('./local-kartex-v1',addr).href
+ const sha=async data=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',data)),b=>b.toString(16).padStart(2,'0')).join('')
+ const result=data=>new Response(data,{headers:{'Content-Type':'application/octet-stream'}})
+ const openDoc=doc=>{document.open();document.write(doc);document.close()}
+ let db,installEvent
  if(!isSecureContext||!crypto.subtle||!window.caches){msg.textContent='صفحه را با HTTPS در مرورگر به‌روز باز کنید.';return}
- try{
- const reg=await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
- navigator.serviceWorker.ready.then(()=>status.textContent='صفحه نصب برای دسترسی آفلاین آماده است.')
- }catch{status.textContent='برای باز کردن مجدد این صفحه ممکن است اینترنت لازم باشد.'}
- if(phone&&!standalone){msg.textContent='انتخاب فایل را پس از باز کردن آیکون روی صفحه اصلی انجام دهید.';return}
- const name='rozhman-setup-device-v1',url=new URL('./local-package',location.href).href
- let c
- async function run(buffer,save){
-  const check=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',buffer)),b=>b.toString(16).padStart(2,'0')).join('')
-  if((check===previous||check==='a65a42fe3d8012132b968cdfcf91343bbac6f17ecdc109c59c611258b4627c2d'||check==='8b15c5b54d83aade46b0c2746b3b63c77bc0fcdb10241396ba002e32e21a44af'||check==='d3c37ba9dd96a37c1f958808dfd602f11a32cb764e2d7c697a8bcd0df4cee8ca')&&!save){
-    msg.textContent='نسخه قبلی در این دستگاه موجود است. ابتدا در همان نسخه پشتیبان رمزدار بگیرید. برای ارتقا، فایل جدید ویرایش ۲٫۳ را انتخاب کنید.'
-    const b=document.createElement('button');b.textContent='باز کردن نسخه قبلی';b.style.cssText='padding:10px;font:inherit;border:0;border-radius:8px;cursor:pointer';b.onclick=()=>{document.open();document.write(new TextDecoder().decode(buffer));document.close()};msg.after(b);return false
+ if(!standalone&&!phone){
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvent=e;id('install').hidden=false})
+  id('install').onclick=async()=>{
+   if(!installEvent)return
+   const ev=installEvent;installEvent=null;id('install').hidden=true
+   try{await ev.prompt();await ev.userChoice}catch{}
   }
-  if(check!==digest)throw Error((check===officeToolHash||check===officeZipHash)?'module':'wrong')
-  if(save)await c.put(url,new Response(buffer,{headers:{'Content-Type':'application/octet-stream'}}))
-  const html=addOfficeTools(new TextDecoder().decode(buffer))
-  document.open();document.write(html);document.close()
+ }
+ if(standalone)id('instructions').hidden=true
+ else if(phone){
+  id('device').textContent='نصب روی آیفون'
+  id('steps').innerHTML='در Safari پس از ذخیرهٔ ZIP در Files، به همین صفحه برگردید. از منوی اشتراک‌گذاری، <bdi dir="ltr">Add to Home Screen</bdi> را بزنید. اگر <bdi dir="ltr">Open as Web App</bdi> را دیدید، روشن بگذارید. سپس از آیکون دفتر وارد شوید و همان ZIP را انتخاب کنید.'
+ }else if(android){
+  id('device').textContent='نصب نسخهٔ وب روی اندروید'
+  id('steps').textContent='در Chrome، از منوی سه‌نقطه «نصب برنامه» یا «افزودن به صفحه اصلی» را بزنید. از آیکون دفتر وارد شوید و فایل ZIP را انتخاب کنید. برنامه‌های قبلی را تا انتقال پشتیبان‌ها نگه دارید.'
+ }
+ // Only show the download to a holder of the company link. Access is enforced by GitHub.
+ if(key&&await sha(new TextEncoder().encode(key))==='16b941999a357e6e2162ba021a7829b04b252e5a681c830f16f8708ddfca0b17'){
+  id('download').href='https://github.com/TGRMarivan/'+key+'/archive/refs/heads/Rozhman-Full.zip'
+  id('obtain').hidden=false
  }
  try{
-  c=await caches.open(name)
-  const existing=await c.match(url)
-  if(existing){if(await run(await existing.arrayBuffer(),false)!==false)return}
- }catch(e){if(!c){msg.textContent='ذخیره روی دستگاه در دسترس نیست. حالت خصوصی مرورگر را ببندید.';return}}
- pick.style.display='block';if(!document.querySelector('button'))msg.textContent='فقط برای اولین راه‌اندازی، فایل را انتخاب کنید.'
+  await navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'})
+  navigator.serviceWorker.ready.then(()=>{if(id('offline'))id('offline').textContent='صفحهٔ نصب برای استفادهٔ آفلاین آماده است.'})
+ }catch{id('offline').textContent='باز کردن دوبارهٔ این صفحه ممکن است به اینترنت نیاز داشته باشد.'}
+ if(phone&&!standalone){msg.textContent='انتخاب فایل از داخل آیکون دفتر انجام می‌شود.';return}
+ let cached=null,launch=false
+ try{
+  db=await caches.open('rozhman-setup-device-v1')
+  const existing=await db.match(packageURL)
+  if(existing){
+   const buffer=await existing.arrayBuffer(),check=await sha(buffer)
+   if(check===digest||previous.includes(check)){
+    cached=buffer
+    const latest=check===digest
+    const hasCard=latest&&!!(await db.match(cardURL))
+    launch=latest&&(!setup||standalone&&hasCard)
+    if(launch){openDoc(addOfficeTools(new TextDecoder().decode(cached)));return}
+    id('enter').hidden=false
+    id('enter').onclick=()=>{const doc=new TextDecoder().decode(cached);openDoc(latest?addOfficeTools(doc):doc)}
+    msg.textContent=hasCard?'دفتر و کارتکس قبلاً روی این دستگاه نصب شده‌اند.':latest?'دفتر روی این دستگاه هست. برای افزودن کارتکس، بستهٔ کامل را انتخاب کنید.':'پیش از ارتقا، از داخل نسخهٔ فعلی پشتیبان بگیرید.'
+   }
+  }
+ }catch{
+  if(!db){msg.textContent='حافظهٔ دستگاه در دسترس نیست. حالت خصوصی مرورگر را ببندید و دوباره وارد شوید.';return}
+  if(launch){msg.textContent='برنامه باز نشد. مرورگر را به‌روز کنید و دوباره امتحان کنید.';return}
+ }
+ field.disabled=false;id('pick').hidden=false;id('hint').hidden=false
+ if(!cached)msg.textContent=''
  field.onchange=async()=>{
-  const f=field.files[0];if(!f)return
+  const f=field.files[0];if(!f||field.disabled)return
+  field.disabled=true;id('enter').disabled=true
   msg.textContent='در حال بررسی فایل روی دستگاه…'
-  try{if(f.size>85000000)throw Error('wrong');await run(await f.arrayBuffer(),true)}
-  catch(e){field.value='';msg.textContent=e.message==='module'?'این فایل کارتکس است. ابتدا فایل اصلی دفتر نسخه ۲٫۳ را انتخاب کنید و پس از ورود روی «کارتکس» بزنید.':e.message==='wrong'?'این فایل با نسخه نصب تطابق ندارد. فایل اصلی برنامه را انتخاب کنید.':'ذخیره انجام نشد. فضای خالی دستگاه را بررسی کنید.'}
+  try{
+   if(f.size>85000000||f.size<4)throw Error('wrong')
+   let main,extra=null
+   if(new DataView(await f.slice(0,4).arrayBuffer()).getUint32(0,true)===0x04034b50){
+    if(f.size===8640532&&await sha(await f.arrayBuffer())===officeZipHash)throw Error('module')
+    msg.textContent='در حال آماده‌سازی دفتر و کارتکس…'
+    const pack=await readOfficePack(f)
+    main=pack.office;extra=pack.kartex
+    if(await sha(extra)!==officeToolHash)throw Error('wrong')
+   }else main=await f.arrayBuffer()
+   const check=await sha(main)
+   if(check!==digest)throw Error(check===officeToolHash?'module':'wrong')
+   const rendered=addOfficeTools(new TextDecoder().decode(main))
+   msg.textContent='ذخیرهٔ برنامه روی دستگاه…'
+   if(extra)await db.put(cardURL,result(extra))
+   if(!cached||await sha(cached)!==digest)await db.put(packageURL,result(main))
+   openDoc(rendered)
+  }catch(e){
+   field.value='';field.disabled=false;id('enter').disabled=false
+   msg.textContent=e.message==='module'?'این فایل کارتکس است. ابتدا فایل اصلی دفتر یا ZIP کامل را انتخاب کنید.':e.message==='wrong'?'این فایل با بستهٔ اصلی تطابق ندارد. همان ZIP کامل دفتر و کارتکس را بدون استخراج انتخاب کنید.':e.message==='outdated'?'مرورگر را به‌روز کنید یا ZIP را باز کنید و ابتدا TGR.html و سپس از داخل دفتر Kartex.html را انتخاب کنید.':'برنامه ذخیره نشد. فضای خالی دستگاه و دسترسی مرورگر را بررسی کنید.'
+  }
  }
 })()
 </script></body></html>
